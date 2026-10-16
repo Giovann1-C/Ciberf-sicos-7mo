@@ -103,7 +103,7 @@ txt(s, 0.9, 1.45, 11.5, 0.35, "RETO MR3005C.601   ·   AGO–DIC 2026   ·   PLA
 txt(s, 0.9, 1.95, 11.2, 2.0, ["Celda ciberfísica de", "alimentación robotizada"],
     size=44, font=HF, bold=True, color=LIGHT, spacing=52)
 txt(s, 0.9, 4.35, 10.5, 1.2,
-    ["AGV omnidireccional + brazo colaborativo sobre riel + visión industrial,",
+    ["AMR omnidireccional + brazo colaborativo sobre riel + visión industrial,",
      "coordinados con un CNC Haas.",
      "",
      "16 semanas   ·   36 % de la calificación   ·   0 días de holgura"],
@@ -134,9 +134,9 @@ txt(s, 1.1, 5.02, 11.0, 1.3,
 # ============================================================ 3 · subsistemas
 s = slide()
 head(s, "Tres subsistemas, una celda",
-     "El AGV entrega en una estación de handoff, no en la máquina. Esa división relaja la repetibilidad exigida al SLAM.")
+     "El AMR entrega en una estación de handoff, no en la máquina. Esa división relaja la repetibilidad exigida al SLAM.")
 for i, (t, d, m, col) in enumerate([
-        ("AGV omnidireccional",
+        ("AMR omnidireccional",
          "Cuatro ruedas mecanum. Navega por SLAM 2D con LiDAR y Nav2 sobre ROS 2. Transporta el pallet hasta el handoff con docking por AprilTag.",
          "Repetibilidad ≤ ±10 mm", ORANGE),
         ("Brazo sobre riel lineal",
@@ -168,7 +168,7 @@ txt(s, 4.0, 2.92, 5.2, 0.3, "MQTT  ·  MTConnect :8082  ·  SMB  ·  I/O discret
     size=11, color=TEAL, bold=True, align=PP_ALIGN.CENTER)
 for i, (t, d, acc) in enumerate([
         ("Estación de carga", "pallet de 5 piezas", False),
-        ("AGV mecanum", "SLAM · Nav2 · NXP", True),
+        ("AMR mecanum", "SLAM · Nav2 · NXP", True),
         ("Handoff", "AprilTag · conos", False),
         ("Brazo + riel", "7.º eje · 2.5 m", True),
         ("CNC Haas", "fixture indexado", False)]):
@@ -260,7 +260,7 @@ box(s, 7.15, 2.0, 5.35, 2.3, fill=PALE_C, line=CRIT, lw=2)
 txt(s, 7.45, 2.2, 4.8, 0.35, "Verifiquen los signos antes de energizar", size=14.5,
     font=HF, bold=True, color=CRIT)
 txt(s, 7.45, 2.62, 4.8, 1.55,
-    ["Un signo invertido hace que el AGV se mueva en diagonal cuando se le pide avanzar, y el síntoma se confunde con mala sintonía.",
+    ["Un signo invertido hace que el AMR se mueva en diagonal cuando se le pide avanzar, y el síntoma se confunde con mala sintonía.",
      "",
      "Las mecanum patinan por diseño: la odometría acumula error. Fusionar con IMU y corregir con LiDAR no es opcional."],
     size=12.5, color=INK)
@@ -269,7 +269,7 @@ for i, (n, d, w) in enumerate([
          "Elimina error permanente. Sin derivativo: el encoder mete ruido que la derivada amplifica"),
         ("PD", "Posición del riel y orientación",
          "Amortigua sin introducir error de estado estacionario"),
-        ("PID", "Posición del AGV en docking",
+        ("PID", "Posición del AMR en docking",
          "Necesita precisión y amortiguamiento al mismo tiempo")]):
     y = 4.6 + i * 0.72
     pill(s, 0.75, y, 0.95, 0.56, n, TEAL, size=14)
@@ -283,7 +283,7 @@ txt(s, 0.75, 6.85, 11.75, 0.4,
 s = slide()
 head(s, "El ciclo de operación",
      "Doce estados. La visión no corrige nada: solo vota, y su voto es obligatorio.")
-for i, p in enumerate(["AGV llega al handoff", "Brazo toma la pieza", "Recorre el riel",
+for i, p in enumerate(["AMR llega al handoff", "Brazo toma la pieza", "Recorre el riel",
                        "Deposita en el fixture", "Retrae a pose segura", "Visión verifica"]):
     x = 0.75 + (i % 3) * 4.0
     y = 2.05 + (i // 3) * 1.35
@@ -295,7 +295,7 @@ for i, p in enumerate(["AGV llega al handoff", "Brazo toma la pieza", "Recorre e
 box(s, 0.75, 4.95, 5.85, 1.15, fill=PALE_K, line=OK, lw=2)
 txt(s, 1.05, 5.1, 1.5, 0.35, "PASS", size=15, font=HF, bold=True, color=OK)
 txt(s, 1.05, 5.46, 5.3, 0.55,
-    "El supervisor habilita el ciclo → el CNC maquina → el brazo retira la pieza → el AGV retorna",
+    "El supervisor habilita el ciclo → el CNC maquina → el brazo retira la pieza → el AMR retorna",
     size=12.5, color=INK)
 box(s, 6.85, 4.95, 5.65, 1.15, fill=PALE_C, line=CRIT, lw=2)
 txt(s, 7.15, 5.1, 1.5, 0.35, "FAIL", size=15, font=HF, bold=True, color=CRIT)
@@ -336,9 +336,9 @@ txt(s, 1.05, 6.52, 11.2, 0.5,
 # ============================================================ 10 · presupuesto
 s = slide()
 head(s, "Presupuesto",
-     "La meta de la propuesta era menos de $55,000 para el AGV. El AGV va dentro de meta.")
+     "La meta de la propuesta era menos de $55,000 para el AMR. El AMR va dentro de meta.")
 cd = CategoryChartData()
-cd.categories = ["Celda (2)", "Visión (1)", "Brazo y riel (2)", "AGV (15 materiales)"]
+cd.categories = ["Celda (2)", "Visión (1)", "Brazo y riel (2)", "AMR (15 materiales)"]
 cd.add_series("MXN", (6500, 7800, 30400, 39340))
 gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, I(0.75), I(2.0), I(7.2), I(3.7), cd)
 ch = gf.chart
@@ -373,7 +373,7 @@ for i, (n, d, col) in enumerate([("$84,040", "Materiales", INK),
     txt(s, 8.65, 2.3 + i * 1.18, 3.6, 0.6, n, size=29, font=HF, bold=True, color=col)
     txt(s, 8.65, 2.88 + i * 1.18, 3.6, 0.3, d, size=12.5, color=INK2)
 txt(s, 0.75, 5.95, 11.75, 0.75,
-    "Dónde está el desbordamiento: el riel lineal ($28,000) y la visión ($7,800), que no son parte del AGV. Si hay que recortar, el riel es el candidato — bajar la carrera de 2.5 a 1.5 m y reubicar el handoff.",
+    "Dónde está el desbordamiento: el riel lineal ($28,000) y la visión ($7,800), que no son parte del AMR. Si hay que recortar, el riel es el candidato — bajar la carrera de 2.5 a 1.5 m y reubicar el handoff.",
     size=14, color=INK)
 
 # ============================================================ 11 · riesgos

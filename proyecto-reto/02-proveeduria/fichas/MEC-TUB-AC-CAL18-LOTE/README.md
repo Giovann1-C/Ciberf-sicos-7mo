@@ -6,7 +6,7 @@
 - **Costo unitario:** $366 MXN
 - **Lead time:** 0 semanas
 - **Proveedor:** Marsa
-- **Subsistema:** AGV
+- **Subsistema:** AMR
 
 ## Ficha tecnica
 _(deja aqui el PDF del datasheet)_

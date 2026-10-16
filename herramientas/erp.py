@@ -4,10 +4,10 @@ fabricacion (OF) y hojas viajeras. Formato identico a las plantillas del profe.
 
   python sistema/erp.py estado
   python sistema/erp.py material --categoria MECANICA --tipo Rueda --parte MEC-100 \
-         --desc "Rueda mecanum 100mm" --marca Nexus --costo 1800 --lead 3 --sub AGV
+         --desc "Rueda mecanum 100mm" --marca Nexus --costo 1800 --lead 3 --sub AMR
   python sistema/erp.py po --proveedor "Nexus Robot" --contacto "Ventas" \
          --email ventas@nexus.com --items "MEC-RUE-MECANUM-100:4,INS-LID-2D-360:1"
-  python sistema/erp.py of --parte "AGV Mecanum" --cantidad 1 --entrega 2026-10-18
+  python sistema/erp.py of --parte "AMR Mecanum" --cantidad 1 --entrega 2026-10-18
 """
 import os, sys, csv, argparse, datetime, unicodedata
 
@@ -230,7 +230,7 @@ def cmd_po(a):
     ws["E5"] = "Fecha:"
     ws["E5"].font = neg
     ws["F5"] = hoy.strftime("%d/%m/%Y")
-    ws["A6"] = "Proyecto: Celda ciberfisica AGV + Cobot + Vision (CNC Haas)"
+    ws["A6"] = "Proyecto: Celda ciberfisica AMR + Cobot + Vision (CNC Haas)"
     ws["E6"] = "Terminos:"
     ws["E6"].font = neg
     ws["F6"] = a.terminos
@@ -328,7 +328,7 @@ RUTAS = {
         (30, "Soldadura", "Punteo, verificacion de escuadra y soldadura del bastidor"),
         (40, "Acabado", "Limpieza y esmerilado de cordones"),
         (50, "Inspeccion dimensional", "Escuadra, diagonales y planitud del bastidor"),
-        (60, "Liberacion", "Firma de calidad y entrega al subensamble mecanico del AGV"),
+        (60, "Liberacion", "Firma de calidad y entrega al subensamble mecanico del AMR"),
     ],
 }
 
@@ -463,7 +463,7 @@ def main():
     m.add_argument("--stock", default="0")
     m.add_argument("--lead", default="0")
     m.add_argument("--proveedor", default="POR DEFINIR")
-    m.add_argument("--sub", default="AGV")
+    m.add_argument("--sub", default="AMR")
     m.add_argument("--estado", default="por cotizar")
 
     o = sub.add_parser("po")

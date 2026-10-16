@@ -1,13 +1,13 @@
 # Rueda mecanum — memoria de cargas y Estudio 1 (estático rodillo/pin)
 
 Fecha: 2026-09-09 (rev. B — diametro corregido a 6 in) · Autor: Rodrigo Herrera
-Subsistema: AGV mecanum · Reto MR3005C.601
+Subsistema: AMR mecanum · Reto MR3005C.601
 
 ## 1. Datos de entrada
 
 | Parámetro | Valor | Origen |
 |---|---|---|
-| Masa total AGV (incluye brazo) | 35 kg | estimada, **por confirmar** |
+| Masa total AMR (incluye brazo) | 35 kg | estimada, **por confirmar** |
 | Diámetro de rueda | 6 in = 152.4 mm | diseño |
 | Radio | 76.2 mm | — |
 | Número de rodillos | 10 | diseño |
@@ -123,7 +123,7 @@ Modelo reducido: 1 rodillo + pin + soporte + sector de hub. No mallar la rueda c
 
 ## 8. Pendientes
 
-- [ ] Confirmar masa real del AGV (35 kg es estimacion)
+- [ ] Confirmar masa real del AMR (35 kg es estimacion)
 - [ ] Definir diametro del pin y posicion de rodamientos (cambia el momento por factor 5.6)
 - [ ] Alargar rodillo de 65 a 70 mm (traslape positivo)
 - [ ] Cotizar varilla de acero Ø8 y TPU para banda

@@ -10,7 +10,7 @@ Actualizado: 2026-10-10.
 | 2026-09-30 | Simulación CAM de las 5 piezas del brazo | Prevención (antes de maquinar) | OF-2026-BRZ-001…005 | 0 colisiones | `04-manufactura/cam-brazo/README.md` |
 | 2026-10-01 | FEA de la rueda mecanum V6 (estática, torsión y combinada) | Validación de diseño | Rueda mecanum | Hub con cople de acero: FS 3.9 a carga de diseño (482 N). Punto débil: unión entre capas del PETG (FS ≈ 1.2–1.4 en operación) | `04-fabricacion/simulacion/rueda-mecanum-simulacion-fea.md` |
 | 2026-10-03 | Procedimiento de impresión de rodillos en TPU 95A | Control de proceso | Rodillos mecanum (48 + repuestos) | Orientación vertical sin soportes en la banda de rodadura | `04-fabricacion/impresion-rodillos-tpu.md` |
-| 2026-10-03 | Validación eléctrica NXP ↔ RoboClaw | Prueba funcional | Motor del AGV + batería | Telemetría válida a 23.6 V. Velocidad hasta 5050 qpps | `08-software/control/ensayos/2026-10-03-laboratorio-nxp/` |
+| 2026-10-03 | Validación eléctrica NXP ↔ RoboClaw | Prueba funcional | Motor del AMR + batería | Telemetría válida a 23.6 V. Velocidad hasta 5050 qpps | `08-software/control/ensayos/2026-10-03-laboratorio-nxp/` |
 | 2026-10-06 | Holguras aplicadas al CAD V6 | Diseño para manufactura | Hub y cubiertas | Ensamble reconstruye con 0 errores | `04-fabricacion/banco-tolerancias.md` |
 | 2026-10 | **Banco de tolerancias PETG impreso** | Inspección de proceso (impresión 3D) | Hexágono, cuello del hub, M5, ejes 1/4 in | ⏳ Impreso. **Falta registrar qué medida pasó en cada fila** | `04-fabricacion/banco-tolerancias.md` |
 

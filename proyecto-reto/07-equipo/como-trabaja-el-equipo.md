@@ -122,7 +122,7 @@ Se generan en el formato exacto de las plantillas del profesor:
 ```bash
 python herramientas/erp.py estado
 python herramientas/erp.py po --proveedor "Nexus" --items "MEC-RUE-MECANUM-100:4"
-python herramientas/erp.py of --parte "AGV Mecanum" --cantidad 1 --entrega 2026-10-18
+python herramientas/erp.py of --parte "AMR Mecanum" --cantidad 1 --entrega 2026-10-18
 ```
 
 **Ninguna compra sin orden registrada.** Es lo que nos van a pedir demostrar.

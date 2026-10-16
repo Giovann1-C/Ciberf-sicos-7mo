@@ -6,7 +6,7 @@
 - **Costo unitario:** $12000 MXN
 - **Lead time:** 5 semanas
 - **Proveedor:** POR DEFINIR
-- **Subsistema:** AGV
+- **Subsistema:** AMR
 
 ## Ficha tecnica
 _(deja aqui el PDF del datasheet)_

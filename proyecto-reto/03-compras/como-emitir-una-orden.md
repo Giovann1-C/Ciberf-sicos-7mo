@@ -42,7 +42,7 @@ por ejemplo `INS-LID-2D-360`. Ese código es el que usas para todo lo demás.
 **Si no existe**, dalo de alta. El código se genera solo:
 
 ```bash
-python sistema/erp.py material --categoria MECANICA --tipo Rueda --parte MEC-100 --desc "Rueda mecanum 100 mm" --marca Nexus --costo 1800 --lead 3 --sub AGV
+python sistema/erp.py material --categoria MECANICA --tipo Rueda --parte MEC-100 --desc "Rueda mecanum 100 mm" --marca Nexus --costo 1800 --lead 3 --sub AMR
 ```
 
 | Bandera | Qué es |
@@ -54,7 +54,7 @@ python sistema/erp.py material --categoria MECANICA --tipo Rueda --parte MEC-100
 | `--marca` | Fabricante |
 | `--costo` | Precio unitario en MXN |
 | `--lead` | Semanas de entrega |
-| `--sub` | Subsistema: AGV, Brazo, Cobot, Vision, Celda |
+| `--sub` | Subsistema: AMR, Brazo, Cobot, Vision, Celda |
 
 Además de darlo de alta, te crea su **carpeta de proveeduría** en
 `02-proveeduria/fichas/<CÓDIGO>/` para que guardes ahí la ficha técnica y las

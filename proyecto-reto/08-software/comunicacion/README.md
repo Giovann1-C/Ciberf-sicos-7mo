@@ -1,7 +1,7 @@
 # Comunicación
 
 ## Alcance
-Cliente MTConnect contra el Haas, transferencia de programas por SMB, handshake discreto por códigos M, publicación MQTT del estado del AGV y enlace serie MCU↔SBC.
+Cliente MTConnect contra el Haas, transferencia de programas por SMB, handshake discreto por códigos M, publicación MQTT del estado del AMR y enlace serie MCU↔SBC.
 
 ## Regla de diseño
 Todo mensaje entrante se valida antes de usarse. Ningún módulo habla directo con la máquina: pasan por aquí.

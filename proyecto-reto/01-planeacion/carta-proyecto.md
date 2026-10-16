@@ -26,9 +26,9 @@ Diseñar, integrar y validar una celda ciberfísica de manufactura que automatic
 
 ## Objetivos específicos
 
-- Diseñar y fabricar un AGV capaz de transportar las piezas dentro del taller o laboratorio
+- Diseñar y fabricar un AMR capaz de transportar las piezas dentro del taller o laboratorio
 - implementar navegación autónoma utilizando LiDAR
-- Integrar un cobot sobre el chasis del AGV la cual ayudará a realizar la carga y descarga de piezas
+- Integrar un cobot sobre el chasis del AMR la cual ayudará a realizar la carga y descarga de piezas
 - Implementar un sistema de visión que determine si la pieza está correctamente colocada
 - Validar el funcionamiento completo de la celda mediante pruebas de carga, descarga y validación
 
@@ -60,7 +60,7 @@ Consideramos la comunicación integrada entre la celda ciber física y la máqui
 
 Al finalizar el proyecto se esperar obtener un
 
-- AGV funcional
+- AMR funcional
 - Sistema de navegación autónoma
 - Estacion de entrega de piezas
 - Cobot integrado al agv
@@ -73,7 +73,7 @@ Al finalizar el proyecto se esperar obtener un
 
 ## Restricciones
 
-El proyecto buscará mantener un costo de manufactura bajo, seleccionando materiales y procesos que sean funcionales y accesibles. El AGV deberá alcanzar la estación final con una precisión de posicionamiento adecuada, permitiendo que la entrega de las piezas se realice correctamente. Además, el sistema de visión será utilizado para verificar que las piezas estén correctamente colocadas antes de continuar con el proceso de maquinado.
+El proyecto buscará mantener un costo de manufactura bajo, seleccionando materiales y procesos que sean funcionales y accesibles. El AMR deberá alcanzar la estación final con una precisión de posicionamiento adecuada, permitiendo que la entrega de las piezas se realice correctamente. Además, el sistema de visión será utilizado para verificar que las piezas estén correctamente colocadas antes de continuar con el proceso de maquinado.
 
 ## Supuestos
 

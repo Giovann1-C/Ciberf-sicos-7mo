@@ -7,7 +7,7 @@ Lazos PI, PD y PID sobre el NXP S32K312, cinemática inversa de las cuatro rueda
 La frecuencia de lazo se mide y se documenta. Cada ganancia sintonizada se registra con su método y su gráfica de respuesta.
 
 ## Tecnología
-C sobre S32K312 · driver **RoboClaw ST 2x45A** (×2, uno por eje del AGV)
+C sobre S32K312 · driver **RoboClaw ST 2x45A** (×2, uno por eje del AMR)
 
 ## Responsable
 ⬜ _por asignar_
@@ -28,10 +28,10 @@ S32K312 ──LPUART (Packet Serial, dir. 0x80)──► RoboClaw #1 ── M1, 
 
 | Fecha | Qué | Evidencia |
 |---|---|---|
-| 2026-09-25 | Un **motor del AGV** (CHP 42GP-775 con encoder) se movió con el RoboClaw desde el S32K312. Se configuró el RoboClaw: firmware 4.4.9, límites de batería 10–16 V para la fuente de banco y sentido del encoder. | Act. 7.2 de M7 (individual, Rodrigo) |
+| 2026-09-25 | Un **motor del AMR** (CHP 42GP-775 con encoder) se movió con el RoboClaw desde el S32K312. Se configuró el RoboClaw: firmware 4.4.9, límites de batería 10–16 V para la fuente de banco y sentido del encoder. | Act. 7.2 de M7 (individual, Rodrigo) |
 | 2026-09-25 | Planta identificada a 12 V: 25/50/75/100 % de duty → 1042/2170/3293/4399 qpps (lineal). | Ídem |
 | 2026-09-25 | Modelo FOPDT y PI por SIMC con $\tau_c$ = 0.05 s: $K_p \approx 3.0\times10^{-4}$, $K_i \approx 2.9\times10^{-3}$, lazo a 100 Hz. | Ídem |
-| 2026-10-03 | **Laboratorio NXP + RoboClaw.** Comunicación y telemetría (posición, velocidad, voltaje) validadas con la batería del AGV a 23.6 V. Control de velocidad con el PID interno del RoboClaw, motor armado, consignas de 100 a 5000 qpps (máximo medido: 5050 qpps). | `ensayos/2026-10-03-laboratorio-nxp/` |
+| 2026-10-03 | **Laboratorio NXP + RoboClaw.** Comunicación y telemetría (posición, velocidad, voltaje) validadas con la batería del AMR a 23.6 V. Control de velocidad con el PID interno del RoboClaw, motor armado, consignas de 100 a 5000 qpps (máximo medido: 5050 qpps). | `ensayos/2026-10-03-laboratorio-nxp/` |
 
 $$G(s) = \frac{4400\,e^{-0.028 s}}{0.104 s + 1}\quad[\text{qpps}/\text{duty}]$$
 

@@ -14,7 +14,7 @@
 ## 1.1 Justificación del negocio
 En talleres de manufactura pequeños y medianos, alimentar una máquina CNC es una
 tarea manual que consume **15–30 min por cambio de pieza** y es uno de los
-mayores componentes del tiempo improductivo del husillo. Los AGV comerciales que
+mayores componentes del tiempo improductivo del husillo. Los AMR comerciales que
 resuelven esto (MiR 100/250, Bosch Rexroth ActiveShuttle, Otto Motors) cuestan
 **25,000–120,000 USD por unidad**, prohibitivo para el segmento de manufactura
 por contrato mexicana.
@@ -32,18 +32,18 @@ tenerlo.** Los cinco dolores de planta que justifican la inversión:
 
 ## 1.2 Objetivo del proyecto
 Diseñar, fabricar, integrar y validar una **celda ciberfísica prototipo** que
-automatice el ciclo de carga y descarga de un CNC Haas, compuesta por un AGV
+automatice el ciclo de carga y descarga de un CNC Haas, compuesta por un AMR
 omnidireccional de fabricación propia, un brazo robótico colaborativo sobre riel
 lineal, y un sistema de visión industrial de verificación, coordinados sobre
 Ethernet mediante MTConnect, SMB y handshake discreto por M-códigos.
 
-**Meta de costo de materiales del AGV:** < 55,000 MXN.
+**Meta de costo de materiales del AMR:** < 55,000 MXN.
 
 ## 1.3 Criterios de éxito medibles
 
 | # | Criterio | Métrica | Umbral |
 |---|---|---|---|
-| C1 | El AGV navega autónomamente | Misión punto a punto completada | ≥ 9 de 10 intentos |
+| C1 | El AMR navega autónomamente | Misión punto a punto completada | ≥ 9 de 10 intentos |
 | C2 | Docking repetible | Error de posición en handoff | ≤ ±10 mm |
 | C3 | Control de motores estable | Sobreimpulso en escalón de velocidad | ≤ 10 % |
 | C4 | Parada segura | Tiempo de freno ante obstáculo a 2 m | < 0.5 s |
@@ -91,7 +91,7 @@ Ethernet mediante MTConnect, SMB y handshake discreto por M-códigos.
 │   ├── 1.1.5 Trazabilidad documental (OF, hojas viajeras)
 │   └── 1.1.6 Evidencias del curso (4 individuales)
 │
-├── 1.2 AGV OMNIDIRECCIONAL
+├── 1.2 AMR OMNIDIRECCIONAL
 │   ├── 1.2.1 Estructura
 │   │   ├── 1.2.1.1 Chasis de perfil de aluminio 40x40
 │   │   ├── 1.2.1.2 Montajes de motor y suspensión
@@ -154,7 +154,7 @@ Ethernet mediante MTConnect, SMB y handshake discreto por M-códigos.
 
 | ID | Paquete | Entregable verificable | Criterio de aceptación |
 |---|---|---|---|
-| 1.2.2 | Tracción mecanum | AGV que se desplaza en X, Y y gira | Movimiento omnidireccional sin deriva > 5 % |
+| 1.2.2 | Tracción mecanum | AMR que se desplaza en X, Y y gira | Movimiento omnidireccional sin deriva > 5 % |
 | 1.2.4 | Control NXP | Firmware con 4 lazos cerrados | Sobreimpulso ≤ 10 %, error permanente ≈ 0 |
 | 1.2.6 | Navegación | Mapa del laboratorio + misiones Nav2 | 9/10 misiones completadas |
 | 1.3.2 | Riel lineal | Carrera de 2.5 m con repetibilidad | ±1 mm en posiciones enseñadas |
@@ -168,7 +168,7 @@ cronograma, costo y riesgo. **Ningún cambio se implementa sin registro.**
 
 | ID | Fecha | Cambio | Impacto |
 |---|---|---|---|
-| CC-001 | 2026-10-10 | **La integración con el CNC Haas sale del alcance del Reto** (MTConnect, SMB, handshake por M-códigos). Queda como reto personal opcional de Rodrigo. | Se eliminan los paquetes 1.5.2 y 1.5.4. El módulo I/O Ethernet (`INT-MOD-IO-ETH`) ya no se necesita. La celda cierra en el ciclo AGV + brazo + visión. |
+| CC-001 | 2026-10-10 | **La integración con el CNC Haas sale del alcance del Reto** (MTConnect, SMB, handshake por M-códigos). Queda como reto personal opcional de Rodrigo. | Se eliminan los paquetes 1.5.2 y 1.5.4. El módulo I/O Ethernet (`INT-MOD-IO-ETH`) ya no se necesita. La celda cierra en el ciclo AMR + brazo + visión. |
 | CC-002 | 2026-10-10 | **Driver de motores: RoboClaw ST 2x45A** (2 piezas, 2 canales c/u) en lugar del "driver 4CH" genérico. | El PI corre en el S32K312 y al RoboClaw solo se le manda el duty por Packet Serial. El encoder se lee desde el RoboClaw. |
 | CC-003 | 2026-10-10 | **Ruedas mecanum de fabricación propia** (PETG + rodillos TPU 95A, V6) en lugar de comprarlas. | Sale de la lista de compras sin proveedor. Entra a fabricación, con banco de tolerancias como control de calidad previo. |
 
@@ -183,7 +183,7 @@ cronograma, costo y riesgo. **Ningún cambio se implementa sin registro.**
 | F0 Arranque | 1–2 | 10–23 ago | ✅ Cerrada |
 | **F1 Definición y compras críticas** | 3–4 | **24 ago – 6 sep** | H1: PO críticas emitidas |
 | F2 Diseño de detalle | 5–7 | 7–27 sep | H2: Diseño congelado + FlexSim |
-| F3 Fabricación | 8–11 | 28 sep – 25 oct | H3: AGV rodando con control |
+| F3 Fabricación | 8–11 | 28 sep – 25 oct | H3: AMR rodando con control |
 | F4 Navegación | 12–13 | 26 oct – 8 nov | H4: Navegación + docking OK |
 | F5 Celda completa | 14–15 | 9–22 nov | H5: Ciclo completo con el Haas |
 | F6 Cierre | 16 | 23 nov – 6 dic | H6: Reporte integrador |
@@ -210,7 +210,7 @@ al final. Por eso la fecha de emisión de PO es un hito duro, no una meta suave.
 ## 3.3 Trabajo paralelizable (no está en la ruta crítica)
 Mientras el material viaja, avanza sin bloqueo:
 - CAD completo y planos de fabricación
-- Nav2 y SLAM en **Gazebo o CoppeliaSim** con modelo del AGV
+- Nav2 y SLAM en **Gazebo o CoppeliaSim** con modelo del AMR
 - Cliente MTConnect probado contra un **agente simulado**
 - Algoritmo de visión con fotos del fixture
 - Simulación FlexSim de estaciones y tiempos
@@ -227,7 +227,7 @@ Mientras el material viaja, avanza sin bloqueo:
 
 | Subsistema | Materiales | Monto (MXN) |
 |---|---|---|
-| AGV | 15 | ~39,340 |
+| AMR | 15 | ~39,340 |
 | Cobot / riel | 1 | ~28,000 |
 | Celda / integración | 2 | ~6,500 |
 | Visión | 1 | ~7,800 |
@@ -237,9 +237,9 @@ Mientras el material viaja, avanza sin bloqueo:
 | **Total con reserva** | | **~96,640** |
 
 ## 4.2 Alerta de presupuesto
-La meta de la propuesta era **< 55,000 MXN** para el AGV. El AGV solo va en
+La meta de la propuesta era **< 55,000 MXN** para el AMR. El AMR solo va en
 ~39,340, dentro de meta. **El desbordamiento viene del riel lineal (28,000) y la
-visión (7,800)**, que no son parte del AGV. Si hay que recortar, el riel es el
+visión (7,800)**, que no son parte del AMR. Si hay que recortar, el riel es el
 candidato: reducir la carrera de 2.5 m a 1.5 m y reubicar la estación de handoff.
 
 ## 4.3 Control de costos
@@ -272,7 +272,7 @@ consolidado en cualquier momento.
 ## 5.3 Auditoría documental
 Antes de cada evidencia, verificar que existan: PO de todo lo comprado, OF
 liberada, hoja viajera firmada por estación, y bitácora de sintonía de control.
-**El profe evalúa la trazabilidad, no solo que el AGV camine.**
+**El profe evalúa la trazabilidad, no solo que el AMR camine.**
 
 ---
 
@@ -288,7 +288,7 @@ liberada, hoja viajera firmada por estación, y bitácora de sintonía de contro
 | Paquete | Rodrigo | Osmar | Samuel | Giovanni | Perla | Docentes |
 |---|---|---|---|---|---|---|
 | 1.1 Gestión del proyecto | **A/R** | C | C | C | C | I |
-| 1.2 AGV — estructura, tracción y potencia | **R/A** | | | | | I |
+| 1.2 AMR — estructura, tracción y potencia | **R/A** | | | | | I |
 | 1.2.4 Control NXP (PI/PD/PID) | **A** | | **R** | | | I |
 | 1.2.6 Navegación ROS 2 (SLAM/Nav2) ⚠ sin dueño confirmado | **R/A** | | C | | | I |
 | 1.3 Brazo / cobot y riel | C | **R/A** | | | | I |
@@ -456,7 +456,7 @@ Cada material genera automáticamente su **carpeta de proveeduría** en
 
 # 11. Diseño técnico por subsistema
 
-## 11.1 AGV — Cinemática omnidireccional
+## 11.1 AMR — Cinemática omnidireccional
 
 Con 4 ruedas mecanum a 45°, semiancho $l_x$ y semilargo $l_y$, radio de rueda
 $R$, y velocidad del cuerpo $(v_x, v_y, \omega_z)$, la **cinemática inversa** es:
@@ -472,7 +472,7 @@ $$
 
 (numeración: 1 = frontal izquierda, 2 = frontal derecha, 3 = trasera izquierda,
 4 = trasera derecha. **Verificar el signo contra el sentido real de los rodillos
-antes de energizar** — un signo invertido hace que el AGV se mueva en diagonal
+antes de energizar** — un signo invertido hace que el AMR se mueva en diagonal
 cuando se le pide avanzar.)
 
 La **cinemática directa** (odometría) se obtiene invirtiendo:
@@ -499,7 +499,7 @@ $$u[k] = K_p\,e[k] + K_i T \sum_{j=0}^{k} e[j] + K_d\,\frac{e[k]-e[k-1]}{T}$$
 |---|---|---|
 | **PI** | Velocidad de rueda | Elimina error permanente; sin D porque el encoder mete ruido en la derivada |
 | **PD** | Posición del riel / orientación | Amortigua sin agregar error de estado estacionario |
-| **PID** | Posición del AGV en docking | Necesita precisión y amortiguamiento simultáneos |
+| **PID** | Posición del AMR en docking | Necesita precisión y amortiguamiento simultáneos |
 
 **Requisitos de implementación:**
 - Frecuencia de lazo objetivo: **≥ 200 Hz por rueda** (4 lazos → verificar carga del MCU en F3, riesgo R5)
@@ -531,7 +531,7 @@ mano y **documentar cada juego de ganancias en bitácora** (lo pide QA).
 | Localización | AMCL o slam_toolbox en localization | Re-localización automática ante pérdida de pose |
 | Planeación global | NavFn o SmacPlanner | SmacPlanner si se aprovecha holonomía |
 | Planeación local | DWB o MPPI | **MPPI** aprovecha mejor el movimiento omnidireccional |
-| Costmaps | Capa de obstáculos dinámicos | Inflación según envolvente del AGV con pallet |
+| Costmaps | Capa de obstáculos dinámicos | Inflación según envolvente del AMR con pallet |
 | Recovery | Comportamientos de Nav2 | Rotación, retroceso, limpieza de costmap |
 | **Docking** | Acción dedicada, **fuera de Nav2** | AprilTag + servo visual + conos de autoalineación + sensor inductivo |
 

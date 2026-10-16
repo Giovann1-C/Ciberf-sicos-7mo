@@ -195,7 +195,7 @@ footer{
 <header class="plate">
   <p class="eyebrow">Reto MR3005C.601 · Ago–Dic 2026 · Plan de dirección v1.0</p>
   <h1>Celda ciberfísica de alimentación robotizada</h1>
-  <p class="lede">Un AGV omnidireccional, un brazo colaborativo sobre riel y un verificador de visión, coordinados con un CNC Haas por MTConnect. Dieciséis semanas, cuatro evidencias individuales, cero holgura.</p>
+  <p class="lede">Un AMR omnidireccional, un brazo colaborativo sobre riel y un verificador de visión, coordinados con un CNC Haas por MTConnect. Dieciséis semanas, cuatro evidencias individuales, cero holgura.</p>
   <dl class="stamp">
     <div><dt>Director</dt><dd>Rodrigo Herrera</dd></div>
     <div><dt>Duración</dt><dd>16 semanas</dd></div>
@@ -295,11 +295,11 @@ footer{
 <section>
   <div class="sheet"><span class="code">SH-02</span><h2>Arquitectura de la celda</h2></div>
 
-  <p>Cuatro entidades físicas coordinadas por una capa de red sobre Ethernet. El AGV entrega el pallet en una estación de handoff adyacente al CNC en lugar de acoplarse a la máquina: esa división relaja la repetibilidad exigida al SLAM a <strong>±10 mm</strong> y traslada la transferencia fina al brazo.</p>
+  <p>Cuatro entidades físicas coordinadas por una capa de red sobre Ethernet. El AMR entrega el pallet en una estación de handoff adyacente al CNC en lugar de acoplarse a la máquina: esa división relaja la repetibilidad exigida al SLAM a <strong>±10 mm</strong> y traslada la transferencia fina al brazo.</p>
 
   <figure>
     <div class="canvas">
-      <svg viewBox="0 0 1000 430" role="img" aria-label="Arquitectura de la celda: estación de carga, AGV, handoff, cobot sobre riel y CNC Haas, con el supervisor coordinando por MQTT, MTConnect, SMB y entradas y salidas discretas.">
+      <svg viewBox="0 0 1000 430" role="img" aria-label="Arquitectura de la celda: estación de carga, AMR, handoff, cobot sobre riel y CNC Haas, con el supervisor coordinando por MQTT, MTConnect, SMB y entradas y salidas discretas.">
         <defs>
           <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -333,7 +333,7 @@ footer{
           <text x="105" y="246" text-anchor="middle" fill="currentColor">de carga</text>
 
           <rect x="210" y="196" width="150" height="72" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-          <text x="285" y="228" text-anchor="middle" fill="currentColor">AGV mecanum</text>
+          <text x="285" y="228" text-anchor="middle" fill="currentColor">AMR mecanum</text>
           <text x="285" y="247" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="400" fill="currentColor" opacity=".75">SLAM · Nav2 · NXP</text>
 
           <rect x="390" y="196" width="150" height="72" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
@@ -465,14 +465,14 @@ footer{
 <span class="v">ω₃</span> = (1/R) · ( v<sub>x</sub> + v<sub>y</sub> − (lₓ + l<sub>y</sub>) ω<sub>z</sub> )   ← trasera izquierda
 <span class="v">ω₄</span> = (1/R) · ( v<sub>x</sub> − v<sub>y</sub> + (lₓ + l<sub>y</sub>) ω<sub>z</sub> )   ← trasera derecha
   </div>
-  <p><strong>Verifiquen los signos contra el sentido real de los rodillos antes de energizar.</strong> Un signo invertido hace que el AGV se mueva en diagonal cuando se le pide avanzar, y el síntoma se confunde con un problema de sintonía. Además: las mecanum patinan por diseño, así que la odometría por encoders acumula error rápido — la fusión con IMU y la corrección por LiDAR no son opcionales.</p>
+  <p><strong>Verifiquen los signos contra el sentido real de los rodillos antes de energizar.</strong> Un signo invertido hace que el AMR se mueva en diagonal cuando se le pide avanzar, y el síntoma se confunde con un problema de sintonía. Además: las mecanum patinan por diseño, así que la odometría por encoders acumula error rápido — la fusión con IMU y la corrección por LiDAR no son opcionales.</p>
 
   <div class="tbl"><table>
     <thead><tr><th>Controlador</th><th>Dónde</th><th>Por qué ese y no otro</th></tr></thead>
     <tbody>
       <tr><td><span class="chip d">PI</span></td><td>Velocidad de rueda</td><td>Elimina error permanente. Sin derivativo porque el encoder mete ruido que la derivada amplifica</td></tr>
       <tr><td><span class="chip d">PD</span></td><td>Posición del riel y orientación</td><td>Amortigua sin introducir error de estado estacionario</td></tr>
-      <tr><td><span class="chip d">PID</span></td><td>Posición del AGV en docking</td><td>Necesita precisión y amortiguamiento a la vez</td></tr>
+      <tr><td><span class="chip d">PID</span></td><td>Posición del AMR en docking</td><td>Necesita precisión y amortiguamiento a la vez</td></tr>
     </tbody>
   </table></div>
   <p>Obligatorios en la implementación: <strong>anti-windup</strong> en el integral, filtro pasa-bajas en el derivativo, watchdog que rampa a cero si no llega comando en 200 ms, y rampa de aceleración para no derrapar los rodillos. Cada juego de ganancias se documenta en bitácora — lo pide control de calidad.</p>
@@ -485,7 +485,7 @@ footer{
 
   <figure>
     <div class="canvas">
-      <svg viewBox="0 0 940 470" role="img" aria-label="Máquina de estados del ciclo: el AGV llega al handoff, el brazo transfiere la pieza al fixture, la visión verifica, y solo si aprueba se habilita el ciclo del CNC; si rechaza, se aborta y se pide intervención manual.">
+      <svg viewBox="0 0 940 470" role="img" aria-label="Máquina de estados del ciclo: el AMR llega al handoff, el brazo transfiere la pieza al fixture, la visión verifica, y solo si aprueba se habilita el ciclo del CNC; si rechaza, se aborta y se pide intervención manual.">
         <defs>
           <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -504,10 +504,10 @@ footer{
           <text x="140" y="55" text-anchor="middle" font-weight="600">IDLE</text>
 
           <rect x="40" y="94" width="200" height="40" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
-          <text x="140" y="119" text-anchor="middle">AGV en tránsito</text>
+          <text x="140" y="119" text-anchor="middle">AMR en tránsito</text>
 
           <rect x="40" y="158" width="200" height="40" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
-          <text x="140" y="183" text-anchor="middle">AGV en handoff</text>
+          <text x="140" y="183" text-anchor="middle">AMR en handoff</text>
 
           <rect x="40" y="222" width="200" height="40" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
           <text x="140" y="247" text-anchor="middle">Brazo toma pieza</text>
@@ -532,7 +532,7 @@ footer{
           <text x="580" y="119" text-anchor="middle">Brazo retira pieza</text>
 
           <rect x="480" y="30" width="200" height="40" fill="var(--surface-2)" stroke="currentColor" stroke-width="1.2"/>
-          <text x="580" y="55" text-anchor="middle">AGV retorna</text>
+          <text x="580" y="55" text-anchor="middle">AMR retorna</text>
 
           <!-- aborto -->
           <rect x="740" y="286" width="170" height="40" fill="var(--surface)" stroke="var(--crit)" stroke-width="2"/>
@@ -599,7 +599,7 @@ footer{
 │   ├── 1.1.5 Trazabilidad (OF, hojas viajeras)
 │   └── 1.1.6 Evidencias del curso
 │
-├── <b>1.2 AGV OMNIDIRECCIONAL</b>
+├── <b>1.2 AMR OMNIDIRECCIONAL</b>
 │   ├── 1.2.1 Estructura — chasis, montajes, plataforma
 │   ├── 1.2.2 Tracción — 4 mecanum, cinemática, driver
 │   ├── 1.2.3 Potencia — LiFePO4, distribución, paro
@@ -681,7 +681,7 @@ footer{
       <div class="tbl" style="margin:0;border:none">
         <table style="min-width:0">
           <tbody>
-            <tr><td>AGV · 15 materiales</td><td class="num">$39,340</td></tr>
+            <tr><td>AMR · 15 materiales</td><td class="num">$39,340</td></tr>
             <tr><td>Brazo y riel · 2</td><td class="num">$30,400</td></tr>
             <tr><td>Visión · 1</td><td class="num">$7,800</td></tr>
             <tr><td>Celda · 2</td><td class="num">$6,500</td></tr>
@@ -694,8 +694,8 @@ footer{
     </div>
     <div class="box">
       <h4>Dónde está el desbordamiento</h4>
-      <p style="font-size:.93rem;color:var(--ink-2)">La meta de la propuesta era menos de $55,000 para el AGV. <strong>El AGV va en $39,340: dentro de meta.</strong></p>
-      <p style="font-size:.93rem;color:var(--ink-2)">Lo que desborda es el riel lineal ($28,000) y la visión ($7,800), que no son parte del AGV. Si hay que recortar, el riel es el candidato: bajar la carrera de 2.5 a 1.5 m y reubicar la estación de handoff.</p>
+      <p style="font-size:.93rem;color:var(--ink-2)">La meta de la propuesta era menos de $55,000 para el AMR. <strong>El AMR va en $39,340: dentro de meta.</strong></p>
+      <p style="font-size:.93rem;color:var(--ink-2)">Lo que desborda es el riel lineal ($28,000) y la visión ($7,800), que no son parte del AMR. Si hay que recortar, el riel es el candidato: bajar la carrera de 2.5 a 1.5 m y reubicar la estación de handoff.</p>
     </div>
   </div>
 </section>

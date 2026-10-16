@@ -4,7 +4,7 @@ Fecha: 2026-10-01 · Autor: Rodrigo Herrera (cálculo con Claude) · Material de
 Geometría medida del CAD `Mecanum_wheel_V6` (hub R49.5, 12 rodillos, eje acero Ø6.35).
 Script: cálculo a mano; supuestos marcados *(sup.)*.
 
-## 1. Masa estimada del AGV
+## 1. Masa estimada del AMR
 
 | Concepto | kg | Base |
 |---|---|---|

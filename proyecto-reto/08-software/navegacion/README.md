@@ -1,7 +1,7 @@
 # Navegación
 
 ## Alcance
-SLAM, planeación de trayectorias, acoplamiento por AprilTag y máquina de estados de misión del AGV.
+SLAM, planeación de trayectorias, acoplamiento por AprilTag y máquina de estados de misión del AMR.
 
 ## Regla de diseño
 Requiere el cómputo supervisor con Linux. El S32K312 no ejecuta ROS 2.

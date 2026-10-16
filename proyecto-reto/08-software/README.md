@@ -9,9 +9,9 @@ vive en `librerias/`.
 | Carpeta | Área | Alcance | Responsable |
 |---|---|---|---|
 | `08-software/librerias/` | Librerías | Código reutilizable compartido por los demás módulos: cinemática mecanum, filtros, utilidades de matemáticas y tipos comunes | ⬜ _por asignar_ |
-| `08-software/comunicacion/` | Comunicación | Cliente MTConnect contra el Haas, transferencia de programas por SMB, handshake discreto por códigos M, publicación MQTT del estado del AGV y enlace serie MCU↔SBC | ⬜ _por asignar_ |
+| `08-software/comunicacion/` | Comunicación | Cliente MTConnect contra el Haas, transferencia de programas por SMB, handshake discreto por códigos M, publicación MQTT del estado del AMR y enlace serie MCU↔SBC | ⬜ _por asignar_ |
 | `08-software/control/` | Control | Lazos PI, PD y PID sobre el NXP S32K312, cinemática inversa de las cuatro ruedas mecanum y perfilado de velocidad | ⬜ _por asignar_ |
-| `08-software/navegacion/` | Navegación | SLAM, planeación de trayectorias, acoplamiento por AprilTag y máquina de estados de misión del AGV | ⬜ _por asignar_ |
+| `08-software/navegacion/` | Navegación | SLAM, planeación de trayectorias, acoplamiento por AprilTag y máquina de estados de misión del AMR | ⬜ _por asignar_ |
 | `08-software/vision/` | Visión | Calibración ChArUco, verificación del asentamiento de la pieza en el fixture y dictamen de aceptación o rechazo | ⬜ _por asignar_ |
 | `08-software/diagnostico/` | Diagnóstico | Registro de eventos, telemetría, detección de fallas, autoprueba al arranque y tablero de estado de la celda | ⬜ _por asignar_ |
 | `08-software/seguridad/` | Seguridad | Cadena de paro de emergencia, supervisión de la zona de trabajo, límites de velocidad y lógica de parada segura ante obstáculo | ⬜ _por asignar_ |

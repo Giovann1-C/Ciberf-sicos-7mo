@@ -1,7 +1,7 @@
 # Plan de trabajo — Reto Celda Ciberfísica
 
 **Proyecto:** Celda de alimentación robótica con coordinación CNC Haas vía MTConnect
-**Subsistemas:** AGV mecanum · Brazo/cobot sobre riel lineal · Visión industrial
+**Subsistemas:** AMR mecanum · Brazo/cobot sobre riel lineal · Visión industrial
 **Control:** PI / PD / PID sobre microcontrolador **NXP S32K312**
 **Curso:** MR3005C.601 · **Peso:** 36 % de la calificación (4 evidencias individuales)
 **Generado:** 2026-08-25
@@ -74,7 +74,7 @@ firmadas por estación.
 
 ### F4 · Navegación e integración — S12-13 · 26 oct – 8 nov
 ROS 2 Humble + slam_toolbox + Nav2 · Docking por AprilTag con repetibilidad
-≤ ±10 mm · Publicación MQTT del estado del AGV · Teach de trayectorias del cobot ·
+≤ ±10 mm · Publicación MQTT del estado del AMR · Teach de trayectorias del cobot ·
 **Evidencia 2 — Exposición Demostrativa (10 %, evalúa el Socio Formador)**.
 
 ### F5 · Celda completa — S14-15 · 9–22 nov

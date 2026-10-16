@@ -1,6 +1,6 @@
 # Seguimiento y Trazabilidad — Resumen ejecutivo
 
-**Proyecto:** Celda ciberfísica de manufactura: MoMa (AGV mecanum + brazo de 4 GDL), cobot sobre riel lineal y visión
+**Proyecto:** Celda ciberfísica de manufactura: MoMa (AMR mecanum + brazo de 4 GDL), cobot sobre riel lineal y visión
 **Curso:** Sistemas ciber-físicos · MR3005C.601 · Módulo 3, Administración de Proyectos
 **Equipo:** Perla Cecilia Rentería Rodríguez · Samuel Sebastián Vázquez Gasca · Osmar Artemio González Alatorre · Rodrigo Herrera Baños · Diego Giovanni Castellanos García
 **Corte de información:** 2026-10-10 · Fase F3 (Fabricación y subensambles, 28 sep – 25 oct)
@@ -21,7 +21,7 @@
 
 ## 1. Avances de programación y software
 
-**Decisión de arquitectura (CC-002).** El AGV usa **2 drivers RoboClaw ST 2x45A**, de dos canales cada uno, para los 4 motores mecanum.
+**Decisión de arquitectura (CC-002).** El AMR usa **2 drivers RoboClaw ST 2x45A**, de dos canales cada uno, para los 4 motores mecanum.
 
 - El lazo de control **PI/PID corre en el NXP S32K312**.
 - La comunicación es por UART en *Packet Serial*: el MCU lee la velocidad del encoder (comando 18, qpps) y envía el duty (comando 32).
@@ -29,10 +29,10 @@
 
 | Fecha | Logro | Evidencia |
 |---|---|---|
-| 2026-09-25 | **Un motor del AGV (CHP 42GP-775) se movió en lazo cerrado** desde el S32K312 vía RoboClaw | Firmware en S32DS (HAL, driver RoboClaw, control) |
+| 2026-09-25 | **Un motor del AMR (CHP 42GP-775) se movió en lazo cerrado** desde el S32K312 vía RoboClaw | Firmware en S32DS (HAL, driver RoboClaw, control) |
 | 2026-09-25 | Identificación de la planta: respuesta lineal, 4400 qpps por unidad de duty | Escalones al 25/50/75/100 % |
 | 2026-09-25 | Modelo FOPDT y PI por SIMC: $K_p \approx 3.0\times10^{-4}$, $K_i \approx 2.9\times10^{-3}$, lazo a 100 Hz | $G(s)=\dfrac{4400\,e^{-0.028s}}{0.104s+1}$ |
-| 2026-10-03 | **Laboratorio NXP + RoboClaw.** Comunicación y telemetría validadas con la batería del AGV (23.6 V). Control de velocidad de 100 a 5000 qpps (máximo medido: 5050 qpps) en un ensayo de 10 min | 5 registros CSV en `08-software/control/ensayos/` |
+| 2026-10-03 | **Laboratorio NXP + RoboClaw.** Comunicación y telemetría validadas con la batería del AMR (23.6 V). Control de velocidad de 100 a 5000 qpps (máximo medido: 5050 qpps) en un ensayo de 10 min | 5 registros CSV en `08-software/control/ensayos/` |
 | 2026-09-30 | Programas CNC (CAM) de las 5 piezas del brazo para el Haas VF-3, simulados con **0 colisiones** | `04-manufactura/cam-brazo/` (O01001–O01005) |
 | Continuo | Herramientas de gestión: ERP en Python (OC, OF, recepción, estado), tablero de avance y sincronización con GitHub | `sistema/erp.py`, tablero web |
 
@@ -78,7 +78,7 @@ Esto **eliminó el riesgo de importación** que era la ruta crítica del plan or
 |---|---|---|---|---|
 | OF-2026-BRZ-001…005 | 5 piezas del brazo (Brazo_2, Brazo_3, Brazo4_1, Brazo1_1, Brazo1_2) en CNC Haas VF-3 | Osmar González | 2026-09-30 → 2026-10-07 | Fabricadas, inspección pendiente |
 | OF-2026-AGV-002 | Chasis: bastidor soldado de tubular de acero cal. 18 | Rodrigo Herrera | 2026-10-05 → 2026-10-08 | Fabricado, inspección pendiente |
-| OF-2026-AGV-001 | AGV Mecanum, prototipo 1 (ensamble general) | Equipo | 2026-08-25 → **2026-10-18** | Liberada, sin iniciar |
+| OF-2026-AGV-001 | AMR Mecanum, prototipo 1 (ensamble general) | Equipo | 2026-08-25 → **2026-10-18** | Liberada, sin iniciar |
 | *(por abrir)* | Ruedas mecanum impresas (PETG + TPU 95A) | Equipo | — | En validación de tolerancias |
 
 ### Cambios de alcance registrados
@@ -104,8 +104,8 @@ Sin proveedor todavía:
 | Origen del material | Transformación | Responsable | Destino |
 |---|---|---|---|
 | OC-2026-010: Al 6061-T6 (Metales MarChina) | OF-BRZ-001…005, Haas VF-3, programas O01001–O01005 | Osmar González | Ensamble del brazo → MoMa |
-| OC-2026-006: tubular de acero cal. 18 (Marsa) | OF-AGV-002, corte y soldadura | Rodrigo Herrera | OF-AGV-001 (AGV) |
-| OC-2026-004/007: insertos y soportes (Amazon) | — | — | OF-AGV-001 (AGV) |
+| OC-2026-006: tubular de acero cal. 18 (Marsa) | OF-AGV-002, corte y soldadura | Rodrigo Herrera | OF-AGV-001 (AMR) |
+| OC-2026-004/007: insertos y soportes (Amazon) | — | — | OF-AGV-001 (AMR) |
 | Socio Formador: motores, RoboClaw, batería, LiDAR, cámaras, S32K312 | Recepción sin OC (préstamo) | — | OF-AGV-001 / celda |
 
 - Cada OF cita su OC de origen y su programa CNC. Cada hoja viajera cita su OF.
@@ -139,7 +139,7 @@ Sin proveedor todavía:
 | Holguras de impresión aplicadas al CAD | Ensamble reconstruye sin errores |
 | **Banco de tolerancias PETG impreso** | Valida hexágono, cuello del hub, M5 y ejes de 1/4 in antes de imprimir las ruedas |
 | Procedimiento de impresión de rodillos TPU | Orientación definida para no dañar la banda de rodadura |
-| Prueba funcional NXP + RoboClaw con la batería del AGV | Telemetría y control de velocidad validados |
+| Prueba funcional NXP + RoboClaw con la batería del AMR | Telemetría y control de velocidad validados |
 
 ### Pendientes de calidad
 
@@ -153,18 +153,18 @@ Sin proveedor todavía:
 
 | Objetivo específico (Carta Proyecto) | Avance | Estado |
 |---|---|---|
-| Diseñar y fabricar un AGV para transportar piezas | Chasis fabricado. Motores, drivers y batería recibidos. Un motor controlado en lazo cerrado. Ruedas en validación | 🟡 En curso |
+| Diseñar y fabricar un AMR para transportar piezas | Chasis fabricado. Motores, drivers y batería recibidos. Un motor controlado en lazo cerrado. Ruedas en validación | 🟡 En curso |
 | Navegación autónoma con LiDAR | LiDAR recibido. Sin SBC y sin software | 🔴 En riesgo |
-| Integrar el brazo de 4 GDL sobre el AGV para la carga y descarga | 5 piezas maquinadas. Sin ensamble ni control | 🟡 En curso |
+| Integrar el brazo de 4 GDL sobre el AMR para la carga y descarga | 5 piezas maquinadas. Sin ensamble ni control | 🟡 En curso |
 | Visión para verificar que la pieza esté bien colocada | Cámaras recibidas. Sin software | 🔴 No iniciado |
 | Validar la celda completa (carga, descarga y validación) | Depende de lo anterior | ⚪ Pendiente |
 | Comunicación con el CNC Haas | **Fuera de alcance (CC-001)** | — |
 
-**Conclusión.** El proyecto resolvió su riesgo principal, las compras de lead largo, y avanza en fabricación según el plan de F3. La meta de costo del AGV (< $55,000 MXN) se mantiene: el gasto ejercido es de $7,680 MXN porque el hardware mayor fue proporcionado.
+**Conclusión.** El proyecto resolvió su riesgo principal, las compras de lead largo, y avanza en fabricación según el plan de F3. La meta de costo del AMR (< $55,000 MXN) se mantiene: el gasto ejercido es de $7,680 MXN porque el hardware mayor fue proporcionado.
 
 El nuevo cuello de botella **ya no son las compras, sino la integración y el software**. Cuatro acciones definen si se llega a la Exposición Demostrativa:
 
 1. Comprar o conseguir la SBC esta semana.
 2. Cerrar las inspecciones y firmas de las 6 OF fabricadas.
-3. Iniciar el ensamble del AGV, porque la OF-AGV-001 vence el 2026-10-18.
+3. Iniciar el ensamble del AMR, porque la OF-AGV-001 vence el 2026-10-18.
 4. Asignar responsables a navegación y visión.

@@ -6,7 +6,7 @@
 - **Costo unitario:** $271 MXN
 - **Lead time:** 0 semanas
 - **Proveedor:** Amazon
-- **Subsistema:** AGV
+- **Subsistema:** AMR
 
 ## Ficha tecnica
 _(deja aqui el PDF del datasheet)_

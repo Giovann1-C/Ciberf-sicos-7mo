@@ -42,7 +42,7 @@ Están documentadas en `plan-de-trabajo.md` y llevan una semana sin cerrarse.
 
 ### 0.2 Ruedas mecanum
 
-- ¿El piso donde va a operar el AGV es **plano, liso y continuo**? ¿Concreto pulido, epóxico, loseta?
+- ¿El piso donde va a operar el AMR es **plano, liso y continuo**? ¿Concreto pulido, epóxico, loseta?
 - ¿Hay juntas, rejillas, rampas o desniveles en la ruta?
 - ¿Hay viruta, refrigerante o aceite en el piso cerca del CNC?
 
@@ -126,7 +126,7 @@ Aquí está el riesgo técnico más alto y el que menos controlamos.
 - ¿Se requiere **supervisión** de un técnico? ¿Quién y cómo se agenda?
 - ¿La máquina está en **producción**? ¿Con cuánta anticipación hay que reservar?
 - ¿Podemos **agendar desde ya** la ventana de la fase 5 (9–22 nov)?
-- ¿Qué pasa si el AGV falla a media pieza? ¿Quién tiene autoridad para parar?
+- ¿Qué pasa si el AMR falla a media pieza? ¿Quién tiene autoridad para parar?
 
 > **Por qué importa:** R4 en la matriz de riesgos. Es el único riesgo crítico que
 > no podemos mitigar con dinero ni con trabajo — solo con calendario.
@@ -145,7 +145,7 @@ Sin esto no se puede diseñar el gripper, el fixture ni dimensionar el brazo.
 - **Tolerancia de posicionamiento** que exige la carga en el fixture del CNC
 - ¿El **fixture y el pallet ya existen**, o los diseñamos nosotros?
 - ¿La pieza entra **en bruto y sale maquinada**, o hay varias operaciones?
-- **Tiempo de ciclo** del CNC por pieza → de ahí sale el takt time y cuántos viajes hace el AGV
+- **Tiempo de ciclo** del CNC por pieza → de ahí sale el takt time y cuántos viajes hace el AMR
 - **Tamaño de lote:** ¿cuántas piezas queremos correr en la demostración?
 - ¿La pieza sale **caliente, con rebaba o con refrigerante**? Afecta al gripper y a la visión.
 
@@ -178,9 +178,9 @@ Sin esto no se puede diseñar el gripper, el fixture ni dimensionar el brazo.
 
 - ¿Nos pueden dar el **plano o las medidas** del área de la celda?
 - ¿Dónde se ubica el **riel lineal de 2.5 m**? ¿Se **ancla al piso**? ¿Permiten taladrar?
-- ¿Cuál es la **ruta del AGV** — distancia, vueltas, anchos de paso?
+- ¿Cuál es la **ruta del AMR** — distancia, vueltas, anchos de paso?
 - ¿Hay **tránsito de personas o montacargas** cruzando esa ruta?
-- ¿Hay **espacio de resguardo** para el AGV cuando no opera? ¿Con toma para cargar?
+- ¿Hay **espacio de resguardo** para el AMR cuando no opera? ¿Con toma para cargar?
 
 **Respuesta:**
 
@@ -213,7 +213,7 @@ Sin esto no se puede diseñar el gripper, el fixture ni dimensionar el brazo.
 
 ## Bloque 5 · Red y TI
 
-- ¿Hay **Ethernet o WiFi** en el área de la celda? ¿Cobertura donde circula el AGV?
+- ¿Hay **Ethernet o WiFi** en el área de la celda? ¿Cobertura donde circula el AMR?
 - ¿La máquina y nuestros equipos pueden estar en la **misma red / VLAN**?
 - ¿El **firewall** deja pasar el puerto de MTConnect entre nuestro equipo y el Haas?
 - ¿Nos dejan levantar un **broker MQTT**? ¿En nuestra SBC o en un servidor de ustedes?
