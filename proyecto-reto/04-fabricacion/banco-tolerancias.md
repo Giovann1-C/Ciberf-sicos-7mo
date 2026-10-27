@@ -2,6 +2,8 @@
 
 Fecha: 2026-10-06 · CAD en `Mecanum_wheel\Banco_tolerancias\` (`.SLDPRT` + `.STL`)
 
+> **Actualización 2026-10-19:** la v7 usa +0.2 en el hexágono (12.9), +0.15 en M5 (5.15) y en el alojamiento del eje (6.5), no lleva pieza central y las dos cubiertas se encajan con un traslape de pared (0.2 mm radial y axial). Valores vigentes en `rueda-mecanum-v7.md`; la tabla de abajo es la de la V6. El banco actual **no cubre el traslape**.
+
 ## 1. Holguras aplicadas al CAD (V6)
 
 | Ajuste | Pieza real | Antes | Ahora | Holgura | Dónde se cambia |

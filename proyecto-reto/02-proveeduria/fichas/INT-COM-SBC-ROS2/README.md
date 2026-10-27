@@ -1,6 +1,6 @@
 # INT-COM-SBC-ROS2
 
-- **Descripcion:** Computo supervisor Linux para ROS2 Humble, SLAM y Nav2 (clase Jetson Orin Nano)
+- **Descripcion:** Computo supervisor Linux para ROS2 Jazzy, SLAM y Nav2 (CC-004: NUC7i3BNK prestada sustituye a la clase Jetson Orin Nano)
 - **Parte:** SBC-ROS2
 - **Fabricante:** NVIDIA
 - **Costo unitario:** $12000 MXN

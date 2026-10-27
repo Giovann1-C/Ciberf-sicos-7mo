@@ -218,7 +218,7 @@ head(s, "Tres capas de cómputo, un canal de seguridad aparte",
      "Si el software falla, el vehículo se detiene igual. Esa es la única garantía que cuenta.")
 for i, (t, d, tag, acc) in enumerate([
         ("Supervisor de celda", "Máquina de estados · MTConnect · SMB · handshake I/O", "orquestación", False),
-        ("SBC Linux · ROS 2 Humble", "SLAM · Nav2 · docking AprilTag · cliente MQTT", "tiempo real suave", False),
+        ("SBC Linux · ROS 2 Jazzy", "SLAM · Nav2 · docking AprilTag · cliente MQTT", "tiempo real suave", False),
         ("NXP S32K312", "PWM · encoders · IMU · lazos PI/PD/PID · watchdog", "≥ 200 Hz", True)]):
     y = 2.0 + i * 1.35
     box(s, 0.75, y, 8.0, 1.15, fill=PALE_O if acc else TINT,

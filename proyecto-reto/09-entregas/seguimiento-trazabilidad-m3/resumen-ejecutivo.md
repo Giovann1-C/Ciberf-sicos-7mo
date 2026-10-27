@@ -86,6 +86,7 @@ Esto **eliminó el riesgo de importación** que era la ruta crítica del plan or
 - **CC-001.** La integración con el CNC Haas (MTConnect, SMB, handshake por M-códigos) **sale del alcance del Reto**. El módulo I/O Ethernet ya no se necesita.
 - **CC-002.** Driver de motores: RoboClaw 2x45A.
 - **CC-003.** Ruedas mecanum de fabricación propia en lugar de compradas.
+- **CC-004.** Cómputo supervisor: NUC prestada (Ubuntu 24.04, ROS 2 Jazzy) en lugar de la SBC clase Jetson.
 
 ### Pendientes de compra
 

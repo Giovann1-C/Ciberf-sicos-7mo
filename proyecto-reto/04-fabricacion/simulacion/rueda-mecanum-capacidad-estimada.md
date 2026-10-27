@@ -115,6 +115,8 @@ Geometría medida en el ensamble:
 - **Condición para el tornillo axial:** el barreno de la flecha del motor en el cople tiene que ser **ciego**. Hace falta material sólido para roscar M5 × 10 en la punta del hexágono.
   - Si el barreno es pasado, una alternativa es un prisionero radial con inserto en el hub, sobre la zona del hexágono.
 
+> **Actualización 2026-10-19:** en la v7 ya no existe la pieza central ni la brida `Part4`; el tubo hexagonal, los postes y una pared cilíndrica de Ø100 × 4 mm (que sustituye al cilindro del hub) forman parte de las cubiertas. Las secciones 6 y 6.1 describen la V6. Ver `../rueda-mecanum-v7.md`.
+
 ## Pendientes
 
 - [ ] Pesar los componentes reales y reemplazar los *(sup.)*.

@@ -73,7 +73,7 @@ sintonía documentada** · Fabricación del riel lineal · OF y hoja viajera
 firmadas por estación.
 
 ### F4 · Navegación e integración — S12-13 · 26 oct – 8 nov
-ROS 2 Humble + slam_toolbox + Nav2 · Docking por AprilTag con repetibilidad
+ROS 2 Jazzy + slam_toolbox + Nav2 · Docking por AprilTag con repetibilidad
 ≤ ±10 mm · Publicación MQTT del estado del AMR · Teach de trayectorias del cobot ·
 **Evidencia 2 — Exposición Demostrativa (10 %, evalúa el Socio Formador)**.
 

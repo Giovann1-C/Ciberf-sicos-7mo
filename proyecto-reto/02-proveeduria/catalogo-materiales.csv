@@ -4,7 +4,7 @@ INS-CAM-RGBD,INSTRUMENTACION,Camara,CAM-RGBD,Camara RGB-D para verificar asentam
 INS-IMU-9DOF,INSTRUMENTACION,IMU,IMU-9DOF,Unidad inercial de 9 grados de libertad con fusion,Bosch/InvenSense,PZA,850,0,3,POR DEFINIR,AMR,por cotizar
 INS-LID-2D-360,INSTRUMENTACION,LiDAR,LIDAR-2D-360,"LiDAR 2D 360 grados para SLAM, alcance 12 m",Slamtec RPLIDAR,PZA,4500,1,0,Socio Formador (recibido),AMR,recibido
 INS-SEN-INDUCTIVO,INSTRUMENTACION,Sensor,SEN-IND-M12,Sensor inductivo M12 de presencia para cierre de conos,Omron,PZA,650,0,2,POR DEFINIR,AMR,por cotizar
-INT-COM-SBC-ROS2,INTERFACES,Computo,SBC-ROS2,"Computo supervisor Linux para ROS2 Humble, SLAM y Nav2 (clase Jetson Orin Nano)",NVIDIA,PZA,12000,0,5,POR DEFINIR,AMR,FALTABA EN EL BOM - el NXP no puede correr ROS2
+INT-COM-SBC-ROS2,INTERFACES,Computo,SBC-ROS2,"Computo supervisor Linux para ROS2 Jazzy, SLAM y Nav2 (CC-004: NUC7i3BNK prestada sustituye a la clase Jetson Orin Nano)",NVIDIA,PZA,12000,0,5,POR DEFINIR,AMR,FALTABA EN EL BOM - el NXP no puede correr ROS2
 INT-DRV-MOT-4CH,INTERFACES,Driver,RoboClaw ST 2x45A,"Driver RoboClaw ST 2x45A (2 canales c/u, 2 piezas = 4 motores mecanum). Packet Serial con el S32K312, lee encoder de cuadratura, E-stop en S3",Basicmicro,PZA,2200,2,0,Socio Formador (recibido),AMR,recibido
 INT-MCU-S32K312,INTERFACES,Microcontrolador,S32K312,MCU NXP S32K312 para el lazo de control PI/PD/PID de bajo nivel,NXP,PZA,1500,5,0,Socio Formador (recibido),AMR,recibido del profesor
 INT-MIC-FRDM-S32K344,INTERFACES,Microcontrolador,FRDM-S32K344,"Kit de desarrollo FRDM-S32K344 (MCU NXP automotriz, evaluacion previa a S32K312)",NXP,PZA,1107.43,5,1,NXP,AMR,recibido

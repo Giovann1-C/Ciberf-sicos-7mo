@@ -7,7 +7,10 @@ SLAM, planeación de trayectorias, acoplamiento por AprilTag y máquina de estad
 Requiere el cómputo supervisor con Linux. El S32K312 no ejecuta ROS 2.
 
 ## Tecnología
-Python / C++ con ROS 2 Humble
+Python / C++ con ROS 2 Jazzy
+
+## Guía
+[guia-nuc-ros2.md](guia-nuc-ros2.md): rol de la NUC, enlaces, protocolo serie con el MCU y fases de programación.
 
 ## Responsable
 ⬜ _por asignar_

@@ -171,6 +171,7 @@ cronograma, costo y riesgo. **Ningún cambio se implementa sin registro.**
 | CC-001 | 2026-10-10 | **La integración con el CNC Haas sale del alcance del Reto** (MTConnect, SMB, handshake por M-códigos). Queda como reto personal opcional de Rodrigo. | Se eliminan los paquetes 1.5.2 y 1.5.4. El módulo I/O Ethernet (`INT-MOD-IO-ETH`) ya no se necesita. La celda cierra en el ciclo AMR + brazo + visión. |
 | CC-002 | 2026-10-10 | **Driver de motores: RoboClaw ST 2x45A** (2 piezas, 2 canales c/u) en lugar del "driver 4CH" genérico. | El PI corre en el S32K312 y al RoboClaw solo se le manda el duty por Packet Serial. El encoder se lee desde el RoboClaw. |
 | CC-003 | 2026-10-10 | **Ruedas mecanum de fabricación propia** (PETG + rodillos TPU 95A, V6) en lugar de comprarlas. | Sale de la lista de compras sin proveedor. Entra a fabricación, con banco de tolerancias como control de calidad previo. |
+| CC-004 | 2026-10-27 | **Cómputo supervisor: Intel NUC7i3BNK (i3-7100U, 8 GB, Ubuntu 24.04) prestada por la materia** en lugar de la SBC clase Jetson Orin Nano. **ROS 2 Jazzy** en lugar de Humble. | Si la Jetson no se ha comprado, se evitan $12,000 MXN y 5 semanas de lead time. Riesgos: CPU de 2 núcleos justa para SLAM + Nav2 + cámara (medir en F5); es préstamo y hay que confirmar que puede quedar instalada hasta fin de semestre; falta convertidor DC-DC 24 V a ~19 V. Guía: `08-software/navegacion/guia-nuc-ros2.md`. |
 
 ---
 
@@ -301,7 +302,7 @@ liberada, hoja viajera firmada por estación, y bitácora de sintonía de contro
 - Laboratorio de manufactura con **CNC Haas NGC** (ventana a reservar)
 - Impresora 3D y taller mecánico (corte de perfil, barrenado)
 - Estaciones de trabajo con SolidWorks, MATLAB/Simulink, FlexSim
-- Máquina con **Ubuntu 22.04** para ROS 2 Humble
+- Máquina con **Ubuntu 24.04** para ROS 2 Jazzy (la NUC a bordo y los equipos de desarrollo)
 - Red del laboratorio con acceso al puerto 8082 del Haas
 
 ## 6.3 Competencias a desarrollar
@@ -516,7 +517,7 @@ mano y **documentar cada juego de ganancias en bitácora** (lo pide QA).
 | Capa | Hardware | Responsabilidad | Tiempo |
 |---|---|---|---|
 | **Bajo nivel** | NXP S32K312 | PWM, encoders, IMU, lazos PI/PD/PID, watchdog, paro seguro | Tiempo real duro (≥200 Hz) |
-| **Supervisor a bordo** | SBC Linux | ROS 2 Humble, SLAM, Nav2, docking, cliente MQTT | Tiempo real suave |
+| **Supervisor a bordo** | SBC Linux | ROS 2 Jazzy, SLAM, Nav2, docking, cliente MQTT | Tiempo real suave |
 | **Supervisor de celda** | PC industrial / PLC | Máquina de estados, MTConnect, SMB, handshake I/O | Orquestación |
 
 > **El canal de seguridad va separado de la navegación.** El paro de emergencia

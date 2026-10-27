@@ -73,3 +73,5 @@ En el laminador, cortar el modelo a ~12 mm de altura e imprimir solo la punta. C
 - Quitar hilos con pistola de calor a distancia, en pasadas rápidas.
 - Si queda un bordo en la costura, lijarlo ligeramente con el rodillo montado en un eje y girando.
 - Medir el Ø central de varios rodillos: una diferencia > 0.3 mm entre rodillos se nota como golpeteo de la rueda.
+
+> **Actualización 2026-10-19:** en la v7 el rodillo se acortó a **52 mm** y lleva alojamientos de balero Ø12.85 en los extremos (sin bujes). Los datos de arriba (57 mm) corresponden a la V6; el STL nuevo es `rodilla_mecanum_v7_IMPRESION.STL`. Ver `rueda-mecanum-v7.md`.
