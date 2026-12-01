@@ -1,6 +1,7 @@
 # Datos técnicos del MoMA (plataforma AMR + brazo) para el artículo
 
 Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por API) y de los documentos del repo.
+Actualizado el mismo día con lo que corre en el robot real (software de la NUC y firmware de las dos FRDM).
 **✅ = medido o documentado · ⚠️ = estimado · ⏳ = pendiente.**
 
 ## 1. Dimensiones (CAD)
@@ -12,7 +13,7 @@ Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por A
 | Altura de la plataforma (piso → base superior) | ✅ **≈191 mm** |
 | Altura con el brazo en la pose del CAD | ⚠️ ≈910 mm (caja envolvente; depende de la pose) |
 | Despeje al piso (base MDF inferior) | ✅ ≈33 mm |
-| Semidistancias para la cinemática mecanum | ✅ lx = 257.6 mm, ly = 199.3 mm, lx + ly = 457 mm |
+| Semidistancias para la cinemática mecanum | ✅ CAD: lx = 257.6 mm, ly = 199.3 mm, lx + ly = 457 mm. Calibrado en el piso (2026-11-28): ly = 201.4 mm, lx + ly = 459 mm |
 
 ## 2. Masa
 - CAD: **22.3 kg**, pero **no es el peso real**: ~30 piezas no tienen material asignado (motores, LiDAR, MDF), los rodillos están como PET en vez de TPU y la batería, la NUC y los RoboClaw no están modelados.
@@ -25,7 +26,11 @@ Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por A
 - Carga de diseño por rueda: **482 N** (factor dinámico K_d = 2.0, reparto desigual K_r = 1.33, brazo extendido 0.75 m).
 - Capacidad estimada de las ruedas: ~36 kg en PETG desnudo y **>60 kg** con rodillos de TPU (cálculo, no prueba).
 - Vuelco: factor de seguridad **1.7** con 5 kg en el extremo del brazo → hay que limitar el alcance o la velocidad con carga.
-- Pruebas: ⏳ **no hay pruebas de carga**. Solo hay pruebas de motores en banco sin carga (2026-11-06/07) y las 4 ruedas girando en el chasis sin apoyar (2026-11-16, fuente de 24 V).
+- Pruebas: ⏳ **no hay pruebas de carga con pieza ni pesando el robot**. Pruebas hechas:
+  - Motores en banco sin carga (2026-11-06/07).
+  - Las 4 ruedas girando en el chasis sin apoyar (2026-11-16, fuente de 24 V).
+  - Robot completo en el piso con su propio peso: calibración de la odometría (2026-11-28), mapeo del laboratorio
+    y navegación con Nav2 (2026-11-30).
 
 ## 4. Materiales
 | Elemento | Material |
@@ -44,34 +49,49 @@ Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por A
 - **CHP 42GP-775**: motorreductor DC de 24 V con caja planetaria de 42 mm, relación **i = 49**, **165 rpm** de salida y encoder de cuadratura. Son 4.
 - Par de bloqueo ⚠️ ~10 N·m (100 kg·cm), dato genérico de la familia 42GP. ⏳ Confirmar con la ficha.
 - Velocidad lineal teórica sin carga: 165 rpm × π × 0.169 m = **1.46 m/s**. El requisito es 1 m/s.
+- En operación, Nav2 limita la velocidad a **0.15 m/s** (`vx_max` en `nav2_params.yaml`).
 - Modelo identificado (FOPDT, banco sin rueda): K = 4.3×10⁻⁴ rad/s por unidad de duty, τ = 12 ms, retardo de 29 ms, zona muerta ≈300/32767.
 
 ## 6. Drivers
 - **Basicmicro RoboClaw 2x45A** (catálogo: "RoboClaw ST 2x45A"), firmware 4.4.9. Son 2 unidades de 2 canales:
   - 0x80 → ruedas FL y FR.
   - 0x81 → ruedas RL y RR.
-- Comunicación Packet Serial a 115200 baud con la **NXP FRDM-A-S32K344** (S32K344), que cierra un **PI por rueda a 100 Hz**.
+- Comunicación Packet Serial a 115200 baud con la **FRDM-A-S32K344 de las ruedas** (firmware Motores_AMR_IMU), que cierra
+  un **PI por rueda a 100 Hz**. Esa misma tarjeta lee la IMU y el voltaje de la batería, y habla con la NUC por USB a
+  230400 baud (odometría, IMU y velocidades).
 - El paro de emergencia corta la potencia de los motores por hardware.
 
 ## 7. Encoders
 - De **cuadratura**, integrados en el motorreductor; los lee el RoboClaw.
 - Resolución: ⏳ **pendiente de medir** (ticks por vuelta de rueda). El firmware usa 4096 como valor provisional.
 - En la prueba del 2026-10-03 se midieron hasta 5050 cuentas/s.
+- Calibración en el piso (2026-11-28): al mandar 1 m avanzó **1.30 m** y al mandar 360° giró **540°**. Se compensó en el
+  puente de ROS con un radio efectivo de **0.0959 m** (la rueda mide 0.0845 m). Lo más probable es que los ticks por
+  vuelta reales no sean 4096. ⏳ Medirlos y corregirlos en el firmware.
 
 ## 8. Baterías y alimentación
 - **LiFePO4 de 24 V y 20 Ah (480 Wh) con BMS integrado** (catálogo: RELiON, entregada por el socio formador). En banco medía 23.6–24.4 V.
 - Distribución actual:
   - 24 V → paro de emergencia → 2 RoboClaw → 4 motores.
   - 24 V → convertidor DC-DC a 5 V para la lógica (MeanWell en el BOM, por cotizar); hay soporte de reguladores en el CAD.
-  - FRDM por USB desde la NUC.
-- ⏳ Falta definir: alimentación de la NUC y del brazo (4 actuadores GIM8108-48 + servo MG996 del gripper), cargador y diagrama eléctrico.
+  - Las 2 FRDM (ruedas y brazo) por USB desde la NUC.
+- ⏳ Falta documentar cómo quedó la alimentación de la NUC y del brazo (4 actuadores GIM8108-48 + servo MG996 del
+  gripper; ya funciona en el robot), el cargador y el diagrama eléctrico.
+- Voltaje mínimo de operación: con **21 V en reposo** los RoboClaw marcaron error (LED rojo) al acelerar (2026-11-30).
+  Con la batería cargada funcionó normal. Hay que cargarla antes de llegar a ~22 V en reposo.
 
 ## 9. Software
 - **SolidWorks 2026** (CAD).
 - **SolidWorks Simulation** (FEA de la rueda).
 - **SolidWorks CAM 2026** (piezas del brazo, post `haas_vf3`).
 - **Bambu Studio** (laminado de las piezas impresas).
-- Robot: S32 Design Studio (firmware), **ROS 2 Jazzy** en Intel NUC (Nav2, SLAM), Motion Studio (RoboClaw).
+- Firmware: **S32 Design Studio** (las 2 FRDM) y Motion Studio (configuración de los RoboClaw).
+- Robot: **ROS 2 Jazzy** en Intel NUC con Ubuntu 24.04:
+  - **MoveIt 2** para el brazo.
+  - **Nav2** con controlador MPPI omnidireccional.
+  - **EKF** (robot_localization) que junta la odometría de las ruedas y la IMU.
+  - **slam_toolbox** para el mapa y **AMCL** para ubicarse en él.
+  - **YOLO11n** (ONNX, en CPU) para detectar la pieza con la cámara.
 
 ## 10. Procesos de fabricación
 1. **Soldadura** del chasis tubular (OF-2026-AGV-002, 2026-10-05 → 08). Barrenos de los soportes de motor con fixtures de MDF cortados por DXF.
@@ -93,7 +113,8 @@ Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por A
 - **Identificación del motor y sintonía del PI** (SIMC / λ). Subida (t90) de 70 ms a 0.8 rad/s.
 
 ## 12. Justificación de las decisiones (lo documentado)
-- **Ruedas mecanum:** dan movimiento omnidireccional para acercarse de lado a la CNC y al riel sin maniobrar.
+- **Ruedas mecanum:** dan movimiento omnidireccional para acercarse de lado a la mesa o a la CNC sin maniobrar.
+  (El concepto inicial llevaba el brazo sobre un riel lineal; en el robot final va montado directo sobre el AGV.)
 - **Ruedas fabricadas en casa** en lugar de comerciales (~$1,800 MXN c/u): el diámetro y el número de rodillos se ajustan a la carga.
   - **TPU** en los rodillos, por tracción y presión de contacto.
   - **PETG** en las cubiertas, por rigidez.
@@ -101,7 +122,8 @@ Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por A
   - **v7 sin pieza central:** 33 % menos PETG y 2 piezas por rueda.
 - **Chasis de acero tubular soldado** en lugar de perfil de aluminio 40×40 (se descartó): ⚠️ costo y disponibilidad (lote de tubular a $366 contra $420/m de perfil). ⏳ Confirmar con el equipo.
 - **RoboClaw 2x45A:** 2 canales por unidad, lectura de encoder integrada, Packet Serial y entrada de paro. Los entregó el socio formador.
-- **FRDM-A-S32K344 + NUC:** el MCU hace el control en tiempo real y la NUC corre ROS 2, que el MCU no puede correr. La NUC prestada sustituyó a la Jetson del BOM (cambio CC-004).
+- **FRDM-A-S32K344 + NUC:** el MCU hace el control en tiempo real y la NUC corre ROS 2, que el MCU no puede correr.
+  Son 2 FRDM: una para las ruedas y otra para el brazo. La NUC prestada sustituyó a la Jetson del BOM (cambio CC-004).
 - **LiFePO4 de 24 V:** es la tensión nominal de los motores y de los RoboClaw. La entregó el socio formador.
 
 ## 13. Archivos
@@ -111,3 +133,15 @@ Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por A
 - Simulación: `Mecanum_wheel\Simulacion_rueda_V6\imagenes\comparacion_estudio_1..3.png` y los .md de `04-fabricacion/simulacion/`.
 - Fotos de fabricación: ⏳ no hay en el repo.
 - Fichas técnicas: ⏳ no hay de motores, RoboClaw ni batería. Solo está el manual de la FRDM (UM12406).
+
+## 14. Brazo, sensores y computadora (robot real)
+- **Brazo** de 4 GDL con 4 actuadores **GIM8108-48** por CAN y gripper con servo y sensor de fuerza **MF01** (detecta
+  si la pieza quedó agarrada).
+- Lo controla la **FRDM-A-S32K344 del brazo** (firmware Tlaloc V3.1-NC): sigue las trayectorias de MoveIt 2, mueve el
+  gripper, tiene paro de emergencia **normalmente cerrado** en PTA17 (si se corta el cable, también para) y botón
+  RECOVER en PTB20. Habla con la NUC por USB a 115200 baud.
+- **Sensores:**
+  - LiDAR **RPLIDAR A1**: mapa, localización y obstáculos.
+  - **IMU** en la FRDM de ruedas: giro del robot (se junta con la odometría en el EKF).
+  - Cámara **Logitech C270** en el brazo: detectar la pieza y calcular su posición.
+- **Computadora:** Intel NUC con Ubuntu 24.04 y ROS 2 Jazzy.
