@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoMa · Control</title>
+<style>
+  :root {
+    --fondo: #f3f5f8; --tarjeta: #ffffff; --borde: #e1e5eb; --texto: #17202b; --suave: #5f6b7b;
+    --acento: #2563eb; --acento-fondo: #e6eefe; --verde: #12a150; --verde-fondo: #e3f6eb;
+    --ambar: #b7791f; --ambar-fondo: #fdf3e1; --rojo: #dc2626; --rojo-fondo: #fde8e8; --gris-fondo: #eef0f3;
+    --libre: #ffffff; --ocupado: #1f2937; --desconocido: #cfd5dd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #0d1117; --tarjeta: #161b23; --borde: #262f3c; --texto: #e6eaf0; --suave: #97a2b3;
+      --acento: #6b9bff; --acento-fondo: #1a2740; --verde: #34d17a; --verde-fondo: #12301f;
+      --ambar: #f0b44c; --ambar-fondo: #3a2b10; --rojo: #f87171; --rojo-fondo: #3b1717; --gris-fondo: #1f2630;
+      --libre: #2a3340; --ocupado: #e6eaf0; --desconocido: #161b23;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+         font: 14.5px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button { font: inherit; cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .45; }
+
+  /* barra superior */
+  .barra { position: sticky; top: 0; z-index: 5; background: var(--tarjeta); border-bottom: 1px solid var(--borde);
+           display: flex; align-items: center; gap: 14px; padding: 10px 16px; flex-wrap: wrap; }
+  .marca { font-weight: 700; font-size: 18px; letter-spacing: -.01em; margin-right: 4px; }
+  .marca span { color: var(--suave); font-weight: 500; }
+  .estado { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+            background: var(--gris-fondo); font-weight: 600; font-size: 13.5px; max-width: 100%; }
+  .estado::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: none; }
+  .estado.ok { background: var(--verde-fondo); color: var(--verde); }
+  .estado.trabajando { background: var(--acento-fondo); color: var(--acento); }
+  .estado.aviso { background: var(--ambar-fondo); color: var(--ambar); }
+  .estado.mal { background: var(--rojo-fondo); color: var(--rojo); }
+  .estado span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dato { color: var(--suave); font-size: 13px; }
+  .espacio { flex: 1; }
+  .supervisor { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--suave);
+                padding: 6px 10px; border: 1px solid var(--borde); border-radius: 10px; user-select: none; }
+  .supervisor.activo { color: var(--verde); border-color: var(--verde); }
+  .supervisor input { width: 16px; height: 16px; accent-color: var(--verde); }
+  .stop { background: var(--rojo); color: #fff; border: 0; border-radius: 12px; padding: 10px 22px;
+          font-weight: 800; font-size: 16px; letter-spacing: .06em; box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+  .stop:active { transform: translateY(1px); }
+
+  /* contenido */
+  main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 16px; padding: 16px;
+         max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .columna { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 16px; }
+  .tarjeta h2 { font-size: 14px; margin: 0 0 12px; text-transform: uppercase; letter-spacing: .06em;
+                color: var(--suave); display: flex; justify-content: space-between; align-items: center; }
+  .tarjeta h2 small { text-transform: none; letter-spacing: 0; font-weight: 500; }
+
+  .mapa-caja { position: relative; border-radius: 10px; overflow: hidden; background: var(--desconocido);
+               border: 1px solid var(--borde); }
+  canvas { display: block; width: 100%; touch-action: none; }
+  .mapa-vacio { position: absolute; inset: 0; display: grid; place-items: center; color: var(--suave);
+                text-align: center; padding: 20px; }
+  .ayuda { color: var(--suave); font-size: 12.5px; margin-top: 8px; }
+
+  .botones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .boton { border: 1px solid var(--borde); background: var(--tarjeta); color: var(--texto); border-radius: 10px;
+           padding: 8px 14px; font-weight: 600; }
+  .boton:hover:not(:disabled) { border-color: var(--acento); color: var(--acento); }
+  .boton.principal { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .boton.principal:hover:not(:disabled) { color: #fff; filter: brightness(1.08); }
+  .mision { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0;
+            border-top: 1px solid var(--borde); }
+  .mision:first-of-type { border-top: 0; padding-top: 0; }
+  .mision b { display: block; }
+  .mision small { color: var(--suave); }
+
+  .lista { display: flex; flex-direction: column; }
+  .fila { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--borde); }
+  .fila:first-child { border-top: 0; }
+  .fila .nombre { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .fila .coord { color: var(--suave); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .grabar { display: flex; gap: 8px; margin-top: 12px; }
+  .grabar input { flex: 1; min-width: 0; border: 1px solid var(--borde); background: var(--fondo); color: var(--texto);
+                  border-radius: 10px; padding: 8px 10px; font: inherit; }
+
+  .pastilla { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--gris-fondo);
+              color: var(--suave); white-space: nowrap; }
+  .pastilla.ok { background: var(--verde-fondo); color: var(--verde); }
+  .pastilla.aviso { background: var(--ambar-fondo); color: var(--ambar); }
+  .pastilla.mal { background: var(--rojo-fondo); color: var(--rojo); }
+  .renglon { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .renglon .dato { font-variant-numeric: tabular-nums; }
+
+  .sistema { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+  .chequeo { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+  .chequeo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--suave); opacity: .5; }
+  .chequeo.ok::before { background: var(--verde); opacity: 1; }
+
+  .camara { width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; background: var(--gris-fondo); object-fit: cover;
+            display: block; }
+  .bitacora { font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 260px; overflow-y: auto;
+              background: var(--fondo); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap;
+              word-break: break-word; }
+  .bitacora .ok { color: var(--verde); } .bitacora .mal { color: var(--rojo); } .bitacora .aviso { color: var(--ambar); }
+  .bitacora .tit { color: var(--acento); font-weight: 700; }
+
+  /* confirmacion y avisos */
+  dialog { border: 1px solid var(--borde); border-radius: 16px; background: var(--tarjeta); color: var(--texto);
+           padding: 22px; max-width: 420px; width: calc(100% - 32px); }
+  dialog::backdrop { background: rgba(10, 14, 20, .55); }
+  dialog h3 { margin: 0 0 8px; font-size: 18px; }
+  dialog p { margin: 0 0 18px; color: var(--suave); }
+  dialog .botones { justify-content: flex-end; }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--texto);
+           color: var(--fondo); padding: 10px 16px; border-radius: 10px; font-weight: 600; opacity: 0;
+           transition: opacity .2s; pointer-events: none; max-width: calc(100% - 32px); z-index: 20; }
+  .toast.visible { opacity: 1; }
+  .desconectado { display: none; background: var(--rojo); color: #fff; text-align: center; padding: 8px 16px;
+                  font-weight: 600; }
+  .desconectado.visible { display: block; }
+</style>
+</head>
+<body>
+<div class="desconectado" id="desconectado">Sin conexión con el robot. Reintentando… (si había una tarea, el robot se detiene solo)</div>
+
+<header class="barra">
+  <div class="marca">MoMa <span>· Control</span></div>
+  <div class="estado" id="estado-robot"><span>Conectando…</span></div>
+  <div class="dato" id="bateria"></div>
+  <div class="espacio"></div>
+  <label class="supervisor" id="supervisor-caja">
+    <input type="checkbox" id="supervisor"> Hay alguien junto al robot con el paro
+  </label>
+  <button class="stop" id="stop" title="Detiene chasis y brazo">STOP</button>
+</header>
+
+<main>
+  <div class="columna">
+    <section class="tarjeta">
+      <h2>Mapa <small id="pose">sin ubicación</small></h2>
+      <div class="mapa-caja">
+        <canvas id="mapa" width="800" height="500"></canvas>
+        <div class="mapa-vacio" id="mapa-vacio">Esperando el mapa…<br>(./start.sh con map_name:=mapa_laboratorio)</div>
+      </div>
+      <div class="ayuda">Para mandar el robot a un punto: activa “Hay alguien junto al robot”, da clic en el mapa y
+        arrastra hacia donde debe mirar el frente.</div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Misiones</h2>
+      <div class="mision">
+        <div><b>Rutina completa</b><small id="rutina-detalle">—</small></div>
+        <button class="boton principal mueve" data-orden='{"accion":"rutina"}'
+                data-texto="El robot va a hacer la rutina completa: navegar, buscar, agarrar, llevar y dejar la pieza.">Iniciar</button>
+      </div>
+      <div class="mision">
+        <div><b>Recoger pieza aquí</b><small>Buscar con la cámara y agarrar, sin mover el chasis</small></div>
+        <button class="boton mueve" data-orden='{"accion":"recoger"}'
+                data-texto="El brazo va a buscar la pieza y agarrarla.">Iniciar</button>
+      </div>
+      <div class="mision">
+        <div><b>Dejar pieza aquí</b><small>Pose dejar, abrir gripper y guardar el brazo</small></div>
+        <button class="boton mueve" data-orden='{"accion":"dejar"}'
+                data-texto="El brazo va a dejar la pieza aquí y volver a guardado.">Iniciar</button>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Bitácora <small id="tarea"></small></h2>
+      <div class="bitacora" id="bitacora"></div>
+    </section>
+  </div>
+
+  <div class="columna">
+    <section class="tarjeta">
+      <h2>Estaciones</h2>
+      <div class="lista" id="estaciones"></div>
+      <div class="grabar">
+        <input id="nombre-estacion" placeholder="nombre (ej. mesa)" maxlength="30" autocomplete="off">
+        <button class="boton" id="grabar">Guardar posición actual</button>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Brazo</h2>
+      <div class="renglon">
+        <span class="pastilla" id="brazo-estado">sin datos</span>
+        <button class="boton" id="recover">Desbloquear brazo</button>
+      </div>
+      <div class="ayuda" id="brazo-causa" style="margin:0 0 10px"></div>
+      <div class="botones" id="poses"></div>
+      <h2 style="margin-top:16px">Gripper</h2>
+      <div class="botones">
+        <button class="boton mueve" data-orden='{"accion":"gripper","modo":"abrir"}' data-texto="Abrir el gripper.">Abrir</button>
+        <button class="boton mueve" data-orden='{"accion":"gripper","modo":"cerrar"}'
+                data-texto="Cerrar el gripper hasta sentir la pieza.">Cerrar</button>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Cámara</h2>
+      <img class="camara" id="camara" alt="Cámara del brazo">
+    </section>
+
+    <section class="tarjeta">
+      <h2>Sistema</h2>
+      <div class="sistema" id="sistema"></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="confirmar">
+  <h3 id="confirmar-titulo">¿Mover el robot?</h3>
+  <p id="confirmar-texto"></p>
+  <div class="botones">
+    <button class="boton" value="no" id="confirmar-no">Cancelar</button>
+    <button class="boton principal" value="si" id="confirmar-si">Mover</button>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const NOMBRES_SISTEMA = { nav2: 'Navegación', moveit: 'MoveIt', brazo: 'Puente brazo', gripper: 'Gripper',
+                          vision: 'Visión', mapa: 'Mapa', camara: 'Cámara' };
+let estado = null, mapa = null, mapaImg = null, ultimaLinea = 0, fallos = 0;
+let arrastre = null;
+
+function escapar(t) {
+  return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+function aviso(texto) {
+  const t = $('toast');
+  t.textContent = texto;
+  t.classList.add('visible');
+  clearTimeout(aviso.temporizador);
+  aviso.temporizador = setTimeout(() => t.classList.remove('visible'), 3500);
+}
+const supervisor = () => $('supervisor').checked;
+
+/* ---------------- ordenes ---------------- */
+async function mandar(orden) {
+  try {
+    const r = await fetch('/api/orden', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MoMa': '1' },
+      body: JSON.stringify({ ...orden, supervisor: supervisor() }),
+    });
+    const d = await r.json();
+    aviso(d.mensaje);
+    actualizar();
+    return d.ok;
+  } catch {
+    aviso('No se pudo mandar la orden');
+    return false;
+  }
+}
+function confirmar(titulo, texto) {
+  return new Promise((resolver) => {
+    $('confirmar-titulo').textContent = titulo;
+    $('confirmar-texto').textContent = texto + ' Revisa que el camino esté libre y nadie esté al alcance del brazo.';
+    const d = $('confirmar');
+    const listo = (v) => { d.close(); resolver(v); };
+    $('confirmar-si').onclick = () => listo(true);
+    $('confirmar-no').onclick = () => listo(false);
+    d.oncancel = () => resolver(false);
+    d.showModal();
+  });
+}
+async function mover(orden, texto) {
+  if (!supervisor()) { aviso('Primero marca “Hay alguien junto al robot con el paro”'); return; }
+  if (await confirmar('¿Mover el robot?', texto)) mandar(orden);
+}
+
+$('stop').onclick = () => mandar({ accion: 'stop' });
+document.addEventListener('keydown', (e) => {          // Esc = STOP (si no hay un dialogo abierto)
+  if (e.key === 'Escape' && !$('confirmar').open) mandar({ accion: 'stop' });
+});
+$('recover').onclick = () => mandar({ accion: 'recover' });
+$('grabar').onclick = () => {
+  const nombre = $('nombre-estacion').value.trim().toLowerCase();
+  if (!/^[a-z0-9_]{1,30}$/.test(nombre)) { aviso('Nombre: minúsculas, números y _'); return; }
+  mandar({ accion: 'grabar', nombre }).then((ok) => { if (ok) $('nombre-estacion').value = ''; });
+};
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button.mueve');
+  if (b && !b.disabled) mover(JSON.parse(b.dataset.orden), b.dataset.texto);
+});
+$('supervisor').onchange = () => { $('supervisor-caja').classList.toggle('activo', supervisor()); pintarBotones(); };
+
+/* ---------------- mapa ---------------- */
+async function cargarMapa() {
+  const r = await fetch('/api/mapa', { cache: 'no-store' });
+  if (!r.ok) return;
+  mapa = await r.json();
+  const datos = Uint8Array.from(atob(mapa.datos), (c) => c.charCodeAt(0));
+  const css = getComputedStyle(document.documentElement);
+  const color = (v) => { const c = document.createElement('canvas').getContext('2d');
+                         c.fillStyle = css.getPropertyValue(v).trim(); c.fillRect(0, 0, 1, 1);
+                         return c.getImageData(0, 0, 1, 1).data; };
+  const [libre, ocupado, desconocido] = [color('--libre'), color('--ocupado'), color('--desconocido')];
+  const lienzo = document.createElement('canvas');
+  lienzo.width = mapa.ancho; lienzo.height = mapa.alto;
+  const ctx = lienzo.getContext('2d');
+  const img = ctx.createImageData(mapa.ancho, mapa.alto);
+  for (let fila = 0; fila < mapa.alto; fila++) {
+    for (let col = 0; col < mapa.ancho; col++) {
+      const v = datos[fila * mapa.ancho + col];
+      const c = v === 255 ? desconocido : v >= 65 ? ocupado : v <= 25 ? libre : desconocido;
+      const i = ((mapa.alto - 1 - fila) * mapa.ancho + col) * 4;   // fila 0 del mapa = abajo
+      img.data.set([c[0], c[1], c[2], 255], i);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  mapaImg = lienzo;
+  $('mapa-vacio').style.display = 'none';
+  dibujar();
+}
+
+function vista() {
+  const cv = $('mapa');
+  const ancho = cv.clientWidth;
+  const escala = ancho / mapa.ancho;
+  return { cv, escala, alto: mapa.alto * escala, ancho };
+}
+const aPixel = (v, x, y) => [(x - mapa.origen[0]) / mapa.resolucion * v.escala,
+                             v.alto - (y - mapa.origen[1]) / mapa.resolucion * v.escala];
+const aMundo = (v, px, py) => [mapa.origen[0] + px / v.escala * mapa.resolucion,
+                               mapa.origen[1] + (v.alto - py) / v.escala * mapa.resolucion];
+
+function flecha(ctx, x, y, yawRad, largo, color, relleno) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(-yawRad);
+  ctx.beginPath();
+  ctx.moveTo(largo, 0); ctx.lineTo(-largo * .6, largo * .6); ctx.lineTo(-largo * .3, 0); ctx.lineTo(-largo * .6, -largo * .6);
+  ctx.closePath();
+  ctx.fillStyle = relleno; ctx.strokeStyle = color; ctx.lineWidth = 2;
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
+function dibujar() {
+  if (!mapaImg) return;
+  const v = vista();
+  const dpr = window.devicePixelRatio || 1;
+  v.cv.width = Math.round(v.ancho * dpr); v.cv.height = Math.round(v.alto * dpr);
+  v.cv.style.height = v.alto + 'px';
+  const ctx = v.cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(mapaImg, 0, 0, v.ancho, v.alto);
+  const css = getComputedStyle(document.documentElement);
+  const acento = css.getPropertyValue('--acento').trim(), verde = css.getPropertyValue('--verde').trim();
+  const ambar = css.getPropertyValue('--ambar').trim(), texto = css.getPropertyValue('--texto').trim();
+  const tamano = Math.max(9, 0.25 / mapa.resolucion * v.escala);
+
+  for (const [nombre, e] of Object.entries(estado?.estaciones || {})) {
+    const [px, py] = aPixel(v, e.x, e.y);
+    flecha(ctx, px, py, e.yaw * Math.PI / 180, tamano * .7, ambar, 'transparent');
+    ctx.font = '600 12px system-ui'; ctx.fillStyle = texto; ctx.textAlign = 'center';
+    ctx.fillText(nombre, px, py - tamano - 4);
+  }
+  if (estado?.pose) {
+    const [px, py] = aPixel(v, estado.pose.x, estado.pose.y);
+    flecha(ctx, px, py, estado.pose.yaw * Math.PI / 180, tamano, verde, verde + '55');
+  }
+  if (arrastre) {
+    ctx.strokeStyle = acento; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(arrastre.px, arrastre.py); ctx.lineTo(arrastre.qx, arrastre.qy); ctx.stroke();
+    const yaw = Math.atan2(-(arrastre.qy - arrastre.py), arrastre.qx - arrastre.px);
+    flecha(ctx, arrastre.px, arrastre.py, yaw, tamano, acento, acento + '55');
+  }
+}
+window.addEventListener('resize', dibujar);
+
+$('mapa').addEventListener('pointerdown', (e) => {
+  if (!mapa) return;
+  if (!supervisor()) { aviso('Primero marca “Hay alguien junto al robot con el paro”'); return; }
+  if (estado?.ocupado) { aviso('Hay una tarea en curso'); return; }
+  const r = e.target.getBoundingClientRect();
+  arrastre = { px: e.clientX - r.left, py: e.clientY - r.top, qx: e.clientX - r.left, qy: e.clientY - r.top };
+  e.target.setPointerCapture(e.pointerId);
+  dibujar();
+});
+$('mapa').addEventListener('pointermove', (e) => {
+  if (!arrastre) return;
+  const r = e.target.getBoundingClientRect();
+  arrastre.qx = e.clientX - r.left; arrastre.qy = e.clientY - r.top;
+  dibujar();
+});
+$('mapa').addEventListener('pointerup', async () => {
+  if (!arrastre) return;
+  const v = vista(), a = arrastre;
+  arrastre = null;
+  const [x, y] = aMundo(v, a.px, a.py);
+  const largo = Math.hypot(a.qx - a.px, a.qy - a.py) / v.escala * mapa.resolucion;
+  const yaw = largo > 0.15 ? Math.atan2(-(a.qy - a.py), a.qx - a.px) * 180 / Math.PI : (estado?.pose?.yaw ?? 0);
+  dibujar();
+  if (await confirmar('¿Mandar el robot a este punto?',
+                      `Ir a x=${x.toFixed(2)} m, y=${y.toFixed(2)} m, mirando a ${yaw.toFixed(0)}°.`)) {
+    mandar({ accion: 'ir_punto', x, y, yaw });
+  }
+});
+
+/* ---------------- estado ---------------- */
+function pintarBotones() {
+  const ocupado = estado?.ocupado;
+  document.querySelectorAll('button.mueve').forEach((b) => { b.disabled = !supervisor() || ocupado || !estado; });
+  $('grabar').disabled = ocupado || !estado?.pose;
+  $('recover').disabled = ocupado || !estado;
+  if (estado && !estado.rutina_lista.ok) {
+    document.querySelector('[data-orden=\'{"accion":"rutina"}\']').disabled = true;
+  }
+}
+
+function pintar(d) {
+  // estado general
+  const caja = $('estado-robot');
+  const t = d.tarea;
+  let clase = 'ok', texto = 'Listo';
+  if (d.ocupado) { clase = 'trabajando'; texto = t.nombre + (t.mensaje ? ' · ' + t.mensaje : '…'); }
+  else if (d.brazo?.estado === 'paro') { clase = 'mal'; texto = 'Paro físico activo'; }
+  else if (d.brazo?.estado === 'bloqueado') { clase = 'aviso'; texto = 'Brazo bloqueado'; }
+  else if (!d.sistema.nav2 && !d.sistema.brazo) { clase = 'mal'; texto = 'Robot apagado (¿corre ./start.sh?)'; }
+  else if (!d.pose) { clase = 'aviso'; texto = 'Sin ubicación en el mapa'; }
+  caja.className = 'estado ' + clase;
+  caja.innerHTML = `<span>${escapar(texto)}</span>`;
+  $('bateria').textContent = d.bateria_v != null ? `Batería ${d.bateria_v.toFixed(1)} V` : '';
+  $('pose').textContent = d.pose ? `x ${d.pose.x.toFixed(2)} · y ${d.pose.y.toFixed(2)} · ${d.pose.yaw.toFixed(0)}°`
+                                 : 'sin ubicación';
+  $('tarea').textContent = t ? `${t.nombre}: ${t.estado === 'corriendo' ? 'en curso' : t.estado}` : '';
+
+  // misiones
+  $('rutina-detalle').textContent = d.rutina_lista.ok
+    ? `${d.rutina.recoger} → ${d.rutina.dejar} → ${d.rutina.final}`
+    : 'Falta: ' + d.rutina_lista.faltan.join(', ');
+
+  // estaciones
+  const est = Object.entries(d.estaciones);
+  $('estaciones').innerHTML = est.length ? est.map(([n, e]) => `
+    <div class="fila"><span class="nombre">${escapar(n)}</span>
+      <span class="coord">${e.x.toFixed(2)}, ${e.y.toFixed(2)} · ${Number(e.yaw).toFixed(0)}°</span>
+      <button class="boton mueve" data-orden='${escapar(JSON.stringify({ accion: 'ir', estacion: n }))}'
+              data-texto="El chasis va a ir a la estación ${escapar(n)}.">Ir</button></div>`).join('')
+    : '<div class="ayuda" style="margin:0">Sin estaciones. Lleva el robot a un lugar y guárdalo aquí abajo.</div>';
+
+  // brazo
+  const b = d.brazo;
+  const pb = $('brazo-estado');
+  pb.className = 'pastilla ' + (!b ? '' : b.estado === 'listo' ? 'ok' : b.estado === 'paro' ? 'mal' : 'aviso');
+  pb.textContent = !b ? 'sin datos' : b.estado === 'listo' ? (b.guardado ? 'Listo · en guardado' : 'Listo')
+                 : b.estado === 'paro' ? 'Paro físico' : 'Bloqueado';
+  $('brazo-causa').textContent = b && b.estado !== 'listo' ? b.causa : '';
+  const posesHtml = d.poses.map((p) => `<button class="boton mueve" data-orden='${escapar(JSON.stringify({ accion: 'brazo', pose: p }))}'
+      data-texto="El brazo va a la pose ${escapar(p)}.">${escapar(p)}</button>`).join('');
+  if ($('poses').dataset.html !== posesHtml) { $('poses').innerHTML = posesHtml; $('poses').dataset.html = posesHtml; }
+
+  // sistema
+  $('sistema').innerHTML = Object.entries(NOMBRES_SISTEMA).map(([k, n]) =>
+    `<span class="chequeo ${d.sistema[k] ? 'ok' : ''}">${n}</span>`).join('')
+    + `<span class="chequeo ${d.pose ? 'ok' : ''}">Ubicación</span>`;
+
+  // bitacora
+  if (d.bitacora.length) {
+    const caja = $('bitacora');
+    const abajo = caja.scrollHeight - caja.scrollTop - caja.clientHeight < 30;
+    for (const l of d.bitacora) {
+      const div = document.createElement('div');
+      const s = l.texto.trim();
+      div.className = s.startsWith('✔') ? 'ok' : s.startsWith('✖') ? 'mal' : s.startsWith('⚠') ? 'aviso'
+                    : s.startsWith('━━') ? 'tit' : '';
+      const hora = new Date(l.t * 1000).toLocaleTimeString('es-MX', { hour12: false });
+      div.textContent = `${hora}  ${l.texto}`;
+      caja.appendChild(div);
+      ultimaLinea = l.n;
+    }
+    while (caja.childElementCount > 300) caja.firstChild.remove();
+    if (abajo) caja.scrollTop = caja.scrollHeight;
+  }
+  pintarBotones();
+}
+
+async function actualizar() {
+  try {
+    const r = await fetch(`/api/estado?desde=${ultimaLinea}`, { cache: 'no-store' });
+    estado = await r.json();
+    fallos = 0;
+    $('desconectado').classList.remove('visible');
+    if (estado.mapa_id && (!mapa || mapa.id !== estado.mapa_id)) await cargarMapa();
+    pintar(estado);
+    dibujar();
+  } catch {
+    if (++fallos >= 3) $('desconectado').classList.add('visible');
+  }
+}
+actualizar();
+setInterval(actualizar, 1000);
+
+setInterval(() => {                       // camara (solo con la pestana visible)
+  if (document.hidden || !estado?.sistema.camara) return;
+  $('camara').src = '/api/camara.jpg?t=' + Date.now();
+}, 700);
+</script>
+</body>
+</html>

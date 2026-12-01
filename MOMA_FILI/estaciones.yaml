@@ -1,0 +1,14 @@
+# Estaciones del chasis para ./ruta.sh (en el mapa: marco "map", el de map_name:=mapa_laboratorio)
+#   x, y  = metros en el mapa      yaw = hacia donde mira el frente del robot, en grados
+# Se graban manejando el robot al lugar:  ./ruta.sh grabar NOMBRE
+# Tambien se pueden escribir o corregir a mano aqui.
+# Para recoger: el LADO DERECHO del robot hacia la mesa (la camara de la pose 'busqueda' mira a la derecha),
+# a unos 40-55 cm de la pieza.
+
+estaciones:
+
+# Que estacion usa cada parte de la rutina (./ruta.sh)
+rutina:
+  recoger: recoger
+  dejar: dejar
+  final: inicio

@@ -1,0 +1,33 @@
+# Posiciones y rutinas para ./demo.sh
+#
+# Angulos en GRADOS de cada articulacion [Joint_0, Joint_1, Joint_2, Joint_3],
+# los mismos que muestra RViz. Limites: J0 -200..200, J1 -107.41..105.65,
+# J2 -157.24..152.10, J3 -126.565..125.
+#
+# Para crear una posicion nueva: mueve el brazo a donde quieras (Plan + Execute
+# en RViz) y luego:  ./demo.sh grabar nombre
+# MoveIt revisa choques antes de cada movimiento: si una posicion choca con el
+# chasis o con la escena, la rutina se detiene sin moverse.
+#
+# En las rutinas, "abrir" y "cerrar" mueven el gripper (no son posiciones).
+# "cerrar" espera a sentir la pieza; si cierra sin pieza avisa y sigue.
+#
+# Las posiciones de ejemplo (gira_*, dobla) son de prueba: graba las tuyas.
+
+pausa_s: 1.0          # espera entre posiciones
+
+posiciones:
+  guardado: [0.00, -107.10, 151.90, -126.26]
+  vertical: [0.00, 0.00, 0.00, 0.00]
+  gira_izq: [60.00, 0.00, 0.00, 0.00]
+  gira_der: [-60.00, 0.00, 0.00, 0.00]
+  dobla: [0.00, 0.00, 45.00, 45.00]
+  busqueda: [-90.00, 79.00, -139.00, -24.00]   # camara mirando a la derecha del robot (vision.sh)
+
+rutinas:
+  demo: [vertical, gira_izq, gira_der, dobla, vertical, guardado]
+  prueba_corta: [vertical, guardado]
+  pinza: [abrir, cerrar, abrir]
+  # Recoger y dejar una pieza: graba sobre_pieza, en_pieza y deja (./demo.sh grabar ...)
+  # y quita el # de la linea de abajo.
+  # recoger: [vertical, abrir, sobre_pieza, en_pieza, cerrar, sobre_pieza, deja, abrir, vertical, guardado]

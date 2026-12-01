@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>moma_chassis_description</name>
+  <version>1.0.0</version>
+  <description>Modelo del chasis mecanum del MoMa, con LiDAR e IMU</description>
+  <maintainer email="moma@todo.todo">Rodrigo Herrera</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>xacro</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

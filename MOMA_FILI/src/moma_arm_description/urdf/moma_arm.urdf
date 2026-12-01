@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copia alineada visualmente de COMPA_FILI_ORIGINAL.urdf: solo ajustes Joint_0 y Joint_4, sin calibracion real. -->
+<robot name="moma_arm">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.00285906286815226 0.111329629351413 0.154805631171409" rpy="0 0 0" />
+      <mass value="1.93384435333275" />
+      <inertia ixx="0.00659084335495749" ixy="5.15126481928261E-08" ixz="1.66112976080567E-05" iyy="0.00659063347636083" iyz="-2.93375487709953E-07" izz="0.0104924171371014" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://moma_arm_description/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://moma_arm_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link_1">
+    <inertial>
+      <origin xyz="-7.50991111743288E-05 -0.00920777010989719 0.0680088192133181" rpy="0 0 0" />
+      <mass value="1.35845311454344" />
+      <inertia ixx="0.00410483560894979" ixy="-6.02204368800894E-06" ixz="4.15624811407246E-06" iyy="0.00338777769127039" iyz="0.00049654957899066" izz="0.00332692986822257" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://moma_arm_description/meshes/Link_1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://moma_arm_description/meshes/Link_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Joint_0" type="revolute">
+    <origin xyz="-0.0027109 0.11133 0.1896" rpy="0 0 0.30" />
+    <parent link="base_link" />
+    <child link="Link_1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.4906585040" upper="3.4906585040" effort="45" velocity="3.19" />
+  </joint>
+  <link name="Link_2">
+    <inertial>
+      <origin xyz="-0.00229966143008559 0.147575858678887 -0.0336075506813212" rpy="0 0 0" />
+      <mass value="0.849188927506745" />
+      <inertia ixx="0.0144290088764903" ixy="0.000212219025592125" ixz="-1.02816878831658E-06" iyy="0.000813857594822307" iyz="6.57766087582872E-05" izz="0.0141026338435277" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://moma_arm_description/meshes/Link_2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://moma_arm_description/meshes/Link_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Joint_1" type="revolute">
+    <origin xyz="0 0 0.16114" rpy="1.5708 0.015584 -0.0083884" />
+    <parent link="Link_1" />
+    <child link="Link_2" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-1.8746582" upper="1.8439403547" effort="45" velocity="3.19" />
+  </joint>
+  <link name="Link_3">
+    <inertial>
+      <origin xyz="-0.00248905344656607 0.122622618323451 0.0477820425183363" rpy="0 0 0" />
+      <mass value="0.73698849009685" />
+      <inertia ixx="0.00992467360425816" ixy="0.000145241328304325" ixz="6.88451635607592E-07" iyy="0.000622562186258106" iyz="-5.32465031736113E-05" izz="0.00971308804072531" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://moma_arm_description/meshes/Link_3.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://moma_arm_description/meshes/Link_3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Joint_2" type="revolute">
+    <origin xyz="-0.0046749 0.29996 0" rpy="0 0 0" />
+    <parent link="Link_2" />
+    <child link="Link_3" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-2.7443557158" upper="2.6546458" effort="45" velocity="3.19" />
+  </joint>
+  <link name="Link_4">
+    <inertial>
+      <origin xyz="0.00347708596120286 0.120575749712085 -0.00569645116131961" rpy="0 0 0" />
+      <mass value="0.482933116972642" />
+      <inertia ixx="0.00263078264244337" ixy="3.25963774568709E-05" ixz="4.18571770409166E-06" iyy="0.000535933072365476" iyz="-0.000270685175625169" izz="0.00239209874903925" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://moma_arm_description/meshes/Link_4.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://moma_arm_description/meshes/Link_4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Joint_3" type="revolute">
+    <origin xyz="-0.0038958 0.24997 0" rpy="0 0 0" />
+    <parent link="Link_3" />
+    <child link="Link_4" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-2.2089760" upper="2.1816615650" effort="45" velocity="3.19" />
+  </joint>
+  <link name="Tool_0">
+    <inertial>
+      <origin xyz="0.000404296345004106 -0.000421149264702561 -0.0229159249856978" rpy="0 0 0" />
+      <mass value="0.162266492290094" />
+      <inertia ixx="5.6322419949094E-05" ixy="-3.93167270324012E-06" ixz="1.56737716749051E-06" iyy="7.7538867534195E-05" iyz="-5.72771663842137E-06" izz="8.93290900262985E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://moma_arm_description/meshes/Tool_0.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://moma_arm_description/meshes/Tool_0.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Joint_4" type="fixed">
+    <origin xyz="-0.008 0.255 0.005" rpy="-1.5707963267948966 -1.85 0" />
+    <parent link="Link_4" />
+    <child link="Tool_0" />
+    <axis xyz="0 0 0" />
+  </joint>
+</robot>

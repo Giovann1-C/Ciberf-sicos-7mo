@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>moma_wheels</name>
+  <version>1.0.0</version>
+  <description>Puente ROS 2 con la Tlaloc de ruedas del MoMa: /cmd_vel, odometria, TF odom y /imu</description>
+  <maintainer email="moma@todo.todo">Samuel Vazquez</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>python3-serial</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
