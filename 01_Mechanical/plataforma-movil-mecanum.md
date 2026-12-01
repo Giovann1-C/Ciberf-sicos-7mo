@@ -39,7 +39,7 @@ Ejes del CAD: X a la izquierda, Y hacia arriba, Z hacia adelante.
 
 **Masa.** Según la API de SolidWorks, el ensamble pesa **22.34 kg**. **No es el peso real**:
 - Unas 30 piezas no tienen material asignado (motores, LiDAR, bases de MDF) y toman la densidad por defecto.
-- Los rodillos están asignados como PET, pero son de TPU.
+- Los rodillos están como PET en el CAD (coincide con el PETG real), pero el CAD no incluye la funda termoencogible ni el tubo de aluminio de cada rodillo.
 - La batería, la NUC y los drivers no están modelados.
 
 | Grupo (CAD) | kg |
@@ -60,7 +60,7 @@ Estimación de ingeniería del 2026-10-01: **29.2 kg sin pieza** (con supuestos 
 | Cubiertas frontal, trasera y laterales | Placa cortada de DXF; material PENDIENTE DE CONFIRMACIÓN | PENDIENTE DE CONFIRMACIÓN |
 | Motorreductores | 4 × CHP 42GP-775, 24 V, i = 49, 165 rpm a la salida, con encoder (ver [02_Electronics](../02_Electronics/electronica-potencia-y-actuadores.md)) | IMPLEMENTADO, PENDIENTE DE VALIDACIÓN con carga |
 | Flecha motor–rueda | Aluminio 6061 (CAD), hexágono de 1/2 in | IMPLEMENTADO |
-| Rueda mecanum v7 | Cubiertas macho/hembra de PETG, 12 rodillos de TPU 95A, ejes de acero Ø6.35, 2 rodamientos R4-ZZ por rodillo | DISEÑO vigente; fabricación en curso (ver §7) |
+| Rueda mecanum v7 | Cubiertas macho/hembra de PETG. 12 rodillos de **PETG** con **funda termoencogible (termofit) texturizada** para tracción. Cada rodillo gira sobre un **tubo de aluminio**. 2 rodamientos R4-ZZ por rodillo según el CAD (uso real PENDIENTE DE CONFIRMACIÓN). Diámetro y espesor del tubo: PENDIENTE DE CONFIRMACIÓN | DISEÑO vigente; fabricación en curso (ver §7). Rodillos de PETG con funda termoencogible (termofit) texturizada y tubo de aluminio por rodillo (aclaración de Rodrigo, 2026-11-30) |
 
 ## 5. Justificación de las decisiones de ingeniería
 1. **Ruedas mecanum.** Dan tres grados de libertad en el plano (v_x, v_y, ω_z) sin maniobrar, lo que permite
@@ -70,7 +70,8 @@ Estimación de ingeniería del 2026-10-01: **29.2 kg sin pieza** (con supuestos 
    perfil, $420 MXN/m. *El motivo exacto (costo, disponibilidad o soldabilidad) está PENDIENTE DE CONFIRMACIÓN con el equipo.*
 3. **Ruedas fabricadas en casa.** Permiten fijar el diámetro, el número de rodillos y los materiales según la carga
    calculada. El catálogo registra la rueda comercial de referencia en $1,800 MXN/pieza.
-   - **TPU 95A en los rodillos:** mejora el contacto y la tracción. El cálculo de Hertz con PETG desnudo quedaba al límite (§6.3).
+   - **Rodillos de PETG con termofit texturizado:** la funda da la tracción y protege el contacto rodillo–piso. El cálculo de Hertz con PETG desnudo quedaba al límite (§6.3). Antes se planeaba TPU 95A (CONFIGURACIÓN HISTÓRICA: se intentó imprimir y el lote falló, §9).
+   - **Tubo de aluminio por rodillo** en lugar del eje de acero Ø6.35 de los cálculos. Motivo PENDIENTE DE CONFIRMACIÓN.
    - **PETG en las cubiertas:** da rigidez.
    - **Rodamientos R4-ZZ en lugar de bujes de PETG:** la FEA mostró que los bujes fallaban (§6.4).
 4. **Rueda v7 sin pieza central.** Reduce el PETG por rueda de ~590 a 397 cm³ (−33 %) y pasa de 4 a 2 piezas impresas.
@@ -112,13 +113,13 @@ Fuente: [`rueda-mecanum-capacidad-estimada.md`](../proyecto-reto/04-fabricacion/
 ### 6.3 Capacidad por elemento — CÁLCULO (rueda V6, PETG)
 Criterios del PETG: fluencia de 35 MPa en XY y 20 MPa entre capas; creep sostenido de ~10 MPa. Resultados principales:
 - **Alojamiento del eje con 2 mm de profundidad:** 27–38 MPa a carga de diseño. Era el **eslabón débil**, por lo que se alargó a 6 mm (9.0–12.6 MPa, FS ≥ 2.8).
-- **Eje de acero Ø6.35:** 41–57 MPa, FS > 6.
-- **Contacto de Hertz rodillo PETG–concreto** [3]: 54–60 MPa contra un límite de ~56 MPa. Al límite; se resolvió con el TPU.
+- **Eje de acero Ø6.35:** 41–57 MPa, FS > 6. ⚠️ El rodillo real usa **tubo de aluminio**: este FS no aplica y hay que recalcular la flexión con la sección y el material reales (PENDIENTE).
+- **Contacto de Hertz rodillo PETG–concreto** [3]: 54–60 MPa contra un límite de ~56 MPa. Al límite. La solución planeada era una banda de TPU; la implementada es una funda termoencogible texturizada, **cuyo efecto en la presión de contacto no se ha calculado**.
 
 Capacidad estimada:
 - Diseño original: ~29 kg.
 - Con el alojamiento de 6 mm: ~36 kg.
-- Con banda de TPU: >60 kg, y entonces el límite pasa a ser el hexágono por par.
+- Con banda de TPU: >60 kg, y entonces el límite pasa a ser el hexágono por par. ⚠️ No aplica a la configuración real (termofit + tubo de aluminio); capacidad real PENDIENTE.
 
 **Es un cálculo; no hay prueba física de capacidad.**
 
@@ -140,7 +141,7 @@ Acciones derivadas:
 - Bujes cambiados por rodamientos R4-ZZ (6.35 × 12.7 × 4.76).
 - La v7 usa rodamientos.
 
-**La v7 no tiene FEA propia: PENDIENTE.**
+**La v7 no tiene FEA propia: PENDIENTE.** ⚠️ La FEA de la V6 modeló rodillos de **TPU 95A** y ejes de **AISI 1020**; los rodillos reales son de PETG con termofit y giran sobre tubos de aluminio. Los resultados de rodillo y eje **no representan la configuración final**.
 Fuente: [`rueda-mecanum-simulacion-fea.md`](../proyecto-reto/04-fabricacion/simulacion/rueda-mecanum-simulacion-fea.md).
 Imágenes en [`imagenes-cad/`](../proyecto-reto/06-documentacion/datos-moma-articulo/imagenes-cad/) (`comparacion_estudio_1..3.png`).
 
@@ -155,7 +156,8 @@ Es la velocidad sin carga a 24 V, con la rueda v7 y el dato nominal del motor. N
 | Soldadura | Chasis tubular | OF-2026-AGV-002, hoja viajera en [`hojas-viajeras/`](../proyecto-reto/04-fabricacion/hojas-viajeras/) | IMPLEMENTADO. Escuadra y diagonales sin medir |
 | Corte de MDF por DXF + barrenado | Fixtures de barrenado inferior y superior | MDF diseñado a 10.0 mm, hoja de 65 × 44 cm; [`fixture-barrenos-mdf/`](../proyecto-reto/04-fabricacion/fixture-barrenos-mdf/), [`fixture-barrenos-sup-mdf/`](../proyecto-reto/04-fabricacion/fixture-barrenos-sup-mdf/) | DISEÑO e insertado en el CAD; uso en taller PENDIENTE DE CONFIRMACIÓN |
 | Impresión FDM, PETG | Cubiertas de la rueda | Holguras: hexágono 12.9 entre caras (flecha de 12.7), M5 de 5.15, eje de 6.5 mm | EN DESARROLLO |
-| Impresión FDM, TPU 95A | 48 rodillos + repuestos | Bambu Lab X2D / P2S, capa de 0.2 mm, 4 paredes, 60 % de relleno ([`impresion-rodillos-tpu.md`](../proyecto-reto/04-fabricacion/impresion-rodillos-tpu.md)) | EN DESARROLLO (ver §9) |
+| Impresión FDM, TPU 95A | Rodillos (intento) | Bambu Lab X2D / P2S, capa de 0.2 mm, 4 paredes, 60 % de relleno ([`impresion-rodillos-tpu.md`](../proyecto-reto/04-fabricacion/impresion-rodillos-tpu.md)) | CONFIGURACIÓN HISTÓRICA (ver §9) |
+| Impresión FDM, PETG + funda termoencogible texturizada + tubo de aluminio | 48 rodillos | Parámetros de impresión, tipo de termofit y proceso de corte del tubo: PENDIENTE DE CONFIRMACIÓN | IMPLEMENTADO (aclaración de Rodrigo, 2026-11-30) |
 | Banco de tolerancias PETG | Hexágono, M5, ejes | [`banco-tolerancias.md`](../proyecto-reto/04-fabricacion/banco-tolerancias.md) | Impreso; resultados fila por fila **sin registrar** |
 
 El 2026-11-16, los motores con ruedas ya estaban montados en el chasis y giraron sin apoyar el robot

@@ -48,6 +48,7 @@ flowchart TB
 | 12 | Enlace NUC | LPUART13 como destino | LPUART6 en uso (temporal) |
 | 13 | IDs de fabricación | `OF-2026-AGV-00x` | Se conservan por trazabilidad aunque el robot es AMR |
 | 14 | Copias del firmware en `paquete-amr-linux/` y `paquete-motores-equipo/` | Copias para el equipo | La fuente es `control/firmware-frdm-s32k344/`. La versión validada en hardware (`Motores_AMR`, 2026-11-16) no está en el repo |
+| 15 | Cálculos, FEA, `impresion-rodillos-tpu.md`, catálogo ("PETG + TPU 95A") | Rodillos de TPU 95A sobre eje de acero Ø6.35 | **Rodillos de PETG con termofit texturizado sobre tubo de aluminio** (aclaración de Rodrigo, 2026-11-30). Recalcular |
 
 ## 4. Información a la que no tuve acceso
 - Las conversaciones anteriores no se conservan como tales: reconstruí todo desde los archivos del repositorio, el CAD

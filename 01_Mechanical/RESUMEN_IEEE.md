@@ -6,8 +6,8 @@ Documento base: [plataforma-movil-mecanum.md](plataforma-movil-mecanum.md).
 La plataforma móvil del MoMA es una base holonómica de cuatro ruedas mecanum en configuración en X [1].
 - **Dimensiones:** 684 × 465 mm en planta y 191 mm de altura a la cubierta superior.
 - **Chasis:** bastidor de tubular de acero calibre 18 soldado, con dos niveles unidos por seis columnas.
-- **Ruedas:** de diseño propio, de 169 mm de diámetro. Cada una tiene doce rodillos de TPU 95A sobre ejes de acero de
-  6.35 mm con rodamientos R4-ZZ, montados entre dos cubiertas de PETG impresas por FDM.
+- **Ruedas:** de diseño propio, de 169 mm de diámetro. Cada una tiene doce rodillos de PETG con una funda termoencogible
+  texturizada para la tracción. Cada rodillo gira sobre un tubo de aluminio. Todo va montado entre dos cubiertas de PETG impresas por FDM.
 - **Tracción:** cada rueda la mueve un motorreductor DC planetario de 24 V (relación 49:1, 165 rpm).
 
 El dimensionamiento siguió un procedimiento iterativo:
@@ -48,6 +48,7 @@ $$F_{rod} = \frac{m g}{4} K_d K_r \qquad T_{pat} = \mu \frac{m g}{4} r \qquad v_
 - **No existen mediciones experimentales de capacidad, masa ni velocidad.**
 
 ## Limitaciones
+- La FEA y el cálculo de capacidad suponían rodillos de TPU y ejes de acero. La configuración final (PETG + termofit, tubo de aluminio) **no se ha recalculado**.
 - La FEA es de la V6, no de la v7.
 - Los factores $K_d$ y $K_r$ son supuestos.
 - La masa es estimada.

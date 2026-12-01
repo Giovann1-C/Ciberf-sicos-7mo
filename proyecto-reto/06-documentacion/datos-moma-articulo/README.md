@@ -1,6 +1,6 @@
 # Datos técnicos del MoMA (plataforma AMR + brazo) para el artículo
 
-Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por API) y de los documentos del repo.
+Recopilado el 2026-11-30 (rodillos corregidos el mismo día: PETG + termofit, tubo de aluminio) del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por API) y de los documentos del repo.
 **✅ = medido o documentado · ⚠️ = estimado · ⏳ = pendiente.**
 
 ## 1. Dimensiones (CAD)
@@ -15,7 +15,7 @@ Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por A
 | Semidistancias para la cinemática mecanum | ✅ lx = 257.6 mm, ly = 199.3 mm, lx + ly = 457 mm |
 
 ## 2. Masa
-- CAD: **22.3 kg**, pero **no es el peso real**: ~30 piezas no tienen material asignado (motores, LiDAR, MDF), los rodillos están como PET en vez de TPU y la batería, la NUC y los RoboClaw no están modelados.
+- CAD: **22.3 kg**, pero **no es el peso real**: ~30 piezas no tienen material asignado (motores, LiDAR, MDF), el CAD no incluye la funda termoencogible ni los tubos de aluminio de los rodillos, y la batería, la NUC y los RoboClaw no están modelados.
 - Desglose del CAD: chasis de acero 4.0 kg · 4 ruedas 4.25 kg (≈1.06 kg c/u) · brazo + gripper ≈7.5 kg · bases MDF 3.7 kg.
 - Estimación de ingeniería (2026-10-01): ⚠️ **29.2 kg** sin pieza; 31–34 kg con pieza de 2–5 kg. El diseño usa **35 kg**.
 - ⏳ Pesar el robot real.
@@ -23,7 +23,7 @@ Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por A
 ## 3. Capacidad de carga
 - Diseñado para un robot de **35 kg** en total, con una pieza de **2–5 kg** en el gripper (supuesto de diseño).
 - Carga de diseño por rueda: **482 N** (factor dinámico K_d = 2.0, reparto desigual K_r = 1.33, brazo extendido 0.75 m).
-- Capacidad estimada de las ruedas: ~36 kg en PETG desnudo y **>60 kg** con rodillos de TPU (cálculo, no prueba).
+- Capacidad estimada de las ruedas: ~36 kg en PETG desnudo (cálculo, no prueba). El cálculo de >60 kg suponía rodillos de TPU y ejes de acero, que **no es la configuración final**; ⏳ recalcular con PETG + termofit y tubo de aluminio.
 - Vuelco: factor de seguridad **1.7** con 5 kg en el extremo del brazo → hay que limitar el alcance o la velocidad con carga.
 - Pruebas: ⏳ **no hay pruebas de carga**. Solo hay pruebas de motores en banco sin carga (2026-11-06/07) y las 4 ruedas girando en el chasis sin apoyar (2026-11-16, fuente de 24 V).
 
@@ -34,8 +34,8 @@ Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por A
 | Bases inferior y superior | **MDF** (corte por DXF). ⏳ Confirmar el espesor real y si la superior es de acrílico (hay DXF `ACRILICO_SUPERIOR`) |
 | Cubiertas frontal, trasera y laterales | Placa cortada por DXF. ⏳ Confirmar material |
 | Cubiertas de la rueda mecanum (macho/hembra) | **PETG** impreso |
-| Rodillos | **TPU 95A** impreso |
-| Ejes de los rodillos | Acero Ø6.35 mm (1/4 in), con 2 rodamientos R4-ZZ por rodillo |
+| Rodillos | **PETG** impreso, con **funda termoencogible (termofit) texturizada** para tracción |
+| Tubos de los rodillos | **Aluminio**. ⏳ Diámetro y espesor por confirmar. En el CAD: 2 rodamientos R4-ZZ por rodillo (uso real por confirmar) |
 | Flecha motor–rueda | Aluminio 6061 (CAD), hexágono de 1/2 in |
 | Eslabones del brazo | Aluminio **6061-T6** (solera de 1/4 × 6 in y 1/2 × 4 in), maquinado |
 | Carcasas del brazo | ABS-PC (asignado en el CAD) |
@@ -77,7 +77,7 @@ Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por A
 1. **Soldadura** del chasis tubular (OF-2026-AGV-002, 2026-10-05 → 08). Barrenos de los soportes de motor con fixtures de MDF cortados por DXF.
 2. **Impresión 3D FDM**:
    - Cubiertas en PETG.
-   - Rodillos en TPU 95A (Bambu Lab X2D / P2S, capa de 0.2 mm, 4 paredes, 60 % de relleno).
+   - Rodillos en PETG con funda termoencogible texturizada. Antes se intentó TPU 95A en Bambu Lab X2D / P2S y el lote falló.
 3. **Maquinado CNC** de 5 eslabones del brazo en una **Haas VF-3** (OF-2026-BRZ-001…005).
 4. **Corte de placas** (MDF / acrílico) a partir de DXF.
 
@@ -95,7 +95,7 @@ Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por A
 ## 12. Justificación de las decisiones (lo documentado)
 - **Ruedas mecanum:** dan movimiento omnidireccional para acercarse de lado a la CNC y al riel sin maniobrar.
 - **Ruedas fabricadas en casa** en lugar de comerciales (~$1,800 MXN c/u): el diámetro y el número de rodillos se ajustan a la carga.
-  - **TPU** en los rodillos, por tracción y presión de contacto.
+  - **Rodillos de PETG con termofit texturizado:** la funda da la tracción. El cálculo con PETG desnudo dejaba el contacto al límite. **Tubo de aluminio** por rodillo (⏳ motivo por confirmar).
   - **PETG** en las cubiertas, por rigidez.
   - **Rodamientos R4-ZZ**, porque la FEA mostró que los bujes de PETG fallaban.
   - **v7 sin pieza central:** 33 % menos PETG y 2 piezas por rueda.
