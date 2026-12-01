@@ -1,4 +1,33 @@
-# Ciberfísicos 7.º — Reto: Celda ciberfísica de alimentación robotizada
+# MoMA — Celda de manufactura inteligente
+
+Concentración en Sistemas Ciberfísicos · MR3005C.601 · Tec de Monterrey Guadalajara · Ago–Dic 2026
+
+Proyecto académico de manipulación móvil autónoma: base mecanum, brazo de 4 GDL, herramienta intercambiable, Intel NUC con ROS 2 Jazzy, Nav2 y MoveIt 2, y control embebido mediante dos FRDM-A-S32K344. El ciclo objetivo comprende recolección, transporte, inspección dimensional mediante UR3/Cognex y clasificación mediante Kinova sobre riel, con coordinación prevista mediante MQTT, PLC Allen-Bradley y Optix. La alimentación directa de CNC Haas corresponde al alcance original y a una posible ampliación; no se presenta como implementada. El ciclo completo requiere validación.
+
+## Documentación complementaria del artículo IEEE
+
+IEEE Journal, máximo 15 páginas. Los documentos siguientes indexan archivos existentes y sintetizan datos para revisión por los responsables; no sustituyen las fuentes originales.
+
+| Carpeta | Contenido | Resumen |
+|---|---|---|
+| [01_Mechanical](01_Mechanical/) | Diseño mecánico, CAD y manufactura | [IEEE](01_Mechanical/RESUMEN_IEEE.md) |
+| [02_Electronics](02_Electronics/) | Instrumentación, electrónica y BOM | [IEEE](02_Electronics/RESUMEN_IEEE.md) |
+| [03_Embedded](03_Embedded/) | Firmware y control embebido | [IEEE](03_Embedded/RESUMEN_IEEE.md) |
+| [04_ROS2](04_ROS2/) | ROS 2, navegación y manipulación | [IEEE](04_ROS2/RESUMEN_IEEE.md) |
+| [05_Industrial_Control](05_Industrial_Control/) | Automatización industrial | [IEEE](05_Industrial_Control/RESUMEN_IEEE.md) |
+| [06_Communications](06_Communications/) | Interfaces y comunicaciones | [IEEE](06_Communications/RESUMEN_IEEE.md) |
+| [07_Perception](07_Perception/) | Percepción y procesamiento de información | [IEEE](07_Perception/RESUMEN_IEEE.md) |
+| [08_Experimental_Data](08_Experimental_Data/) | Simulaciones, ensayos y datos originales | [IEEE](08_Experimental_Data/RESUMEN_IEEE.md) |
+| [09_Documentation](09_Documentation/) | Arquitectura, manuales y trazabilidad | [IEEE](09_Documentation/RESUMEN_IEEE.md) |
+| [10_Evidence](10_Evidence/) | Fotografías, renders y evidencias | [IEEE](10_Evidence/RESUMEN_IEEE.md) |
+
+[Plan de organización](09_Documentation/PLAN_ORGANIZACION.md) · [Inventario](09_Documentation/inventario-repositorio.csv) · [Datos técnicos del 30/11](proyecto-reto/06-documentacion/datos-moma-articulo/README.md)
+
+## Administración del proyecto y planteamiento original
+
+La documentación siguiente se conserva como registro del reto original, planeación y herramientas de trabajo. Las referencias históricas al CNC Haas y S32K312 no describen necesariamente la implementación actual.
+
+### Planteamiento original
 
 Concentración en Sistemas Ciberfísicos · **MR3005C.601** · Tec de Monterrey Guadalajara · Ago–Dic 2026
 
@@ -166,4 +195,3 @@ de qué archivo movió qué tarea. **Eso es la trazabilidad que evalúa el profe
 
 Detalle completo de cómo trabajamos:
 [`proyecto-reto/07-equipo/como-trabaja-el-equipo.md`](proyecto-reto/07-equipo/como-trabaja-el-equipo.md)
-
