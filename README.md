@@ -4,6 +4,15 @@ Concentración en Sistemas Ciberfísicos · MR3005C.601 · Tec de Monterrey Guad
 
 Proyecto académico de manipulación móvil autónoma: base mecanum, brazo de 4 GDL, herramienta intercambiable, Intel NUC con ROS 2 Jazzy, Nav2 y MoveIt 2, y control embebido mediante dos FRDM-A-S32K344. El ciclo objetivo comprende recolección, transporte, inspección dimensional mediante UR3/Cognex y clasificación mediante Kinova sobre riel, con coordinación prevista mediante MQTT, PLC Allen-Bradley y Optix. La alimentación directa de CNC Haas corresponde al alcance original y a una posible ampliación; no se presenta como implementada. El ciclo completo requiere validación.
 
+## Software del robot
+
+| Carpeta | Qué es |
+|---|---|
+| [MOMA_FILI](MOMA_FILI/) | **Versión final del software**: workspace de ROS 2 Jazzy que corre en la NUC (brazo con MoveIt 2, ruedas mecanum + Nav2, mapa y AMCL, visión YOLO y rutina completa). Arranque y uso en su [README](MOMA_FILI/README.md) |
+| [MOMA_FILI/web.sh](MOMA_FILI/README.md#interfaz-web-websh) | Interfaz web para controlar el robot desde el navegador (mapa, estaciones, misiones, brazo, gripper y STOP) |
+| [MOMA_FILI/remoto](MOMA_FILI/remoto/) | Acceso desde fuera del laboratorio por WireGuard, panel de estado y [guía de la primera prueba](MOMA_FILI/remoto/GUIA-PRIMERA-PRUEBA.md) |
+| [firmware](firmware/) | Firmware final del brazo y gripper (Tlaloc V3.1-NC, NXP FRDM-A-S32K344): proyecto de S32 Design Studio y `.elf` listo para grabar |
+
 ## Documentación complementaria del artículo IEEE
 
 IEEE Journal, máximo 15 páginas. Los documentos siguientes indexan archivos existentes y sintetizan datos para revisión por los responsables; no sustituyen las fuentes originales.

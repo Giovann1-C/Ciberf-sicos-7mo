@@ -1,0 +1,26 @@
+image_width: 640
+image_height: 480
+camera_name: c270
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [961.7071 ,   0.     , 348.24107,
+           0.     , 957.16185, 245.37243,
+           0.     ,   0.     ,   1.     ]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.112192, -0.191826, -0.000214, 0.009293, 0.000000]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1., 0., 0.,
+         0., 1., 0.,
+         0., 0., 1.]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [971.70294,   0.     , 350.82145,   0.     ,
+           0.     , 972.32721, 244.77253,   0.     ,
+           0.     ,   0.     ,   1.     ,   0.     ]

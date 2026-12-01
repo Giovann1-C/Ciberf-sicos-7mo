@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project>
+	<configuration id="com.nxp.s32ds.cle.arm.mbs.arm32.bare.gnu.10.2.exe.debug.1701291304" name="Debug_FLASH"/>
+	<configuration id="com.nxp.s32ds.cle.arm.mbs.arm32.bare.gnu.10.2.exe.release.451955626" name="Release_FLASH"/>
+	<configuration id="com.nxp.s32ds.cle.arm.mbs.arm32.bare.gnu.10.2.exe.debug.ram.914462187" name="Debug_RAM"/>
+	<configuration id="com.nxp.s32ds.cle.arm.mbs.arm32.bare.gnu.10.2.exe.release.ram.1077457171" name="Release_RAM"/>
+</project>

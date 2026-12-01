@@ -1,0 +1,32 @@
+# EKF (robot_localization) del MoMa: combina la odometria de las ruedas con el giroscopio de la IMU.
+#   Entradas:  /odom (wheel_bridge): velocidad adelante, de lado y de giro.
+#              /imu  (wheel_bridge): solo la velocidad de giro en Z (la aceleracion no: su ruido mete deriva).
+#   Salidas:   TF odom -> base_footprint (wheel_bridge ya NO la publica) y /odometry/filtered (lo usa Nav2).
+#   Cuanto confia en cada fuente lo dicen las covarianzas de los mensajes:
+#     ruedas (wheel_bridge.py): vx y vy +-2 cm/s, giro +-0.2 rad/s (patinan);  IMU: giro +-0.0012 rad/s.
+#   Valores iniciales: se ajustan despues de la prueba de odometria e IMU en el piso.
+ekf_filter_node:
+  ros__parameters:
+    frequency: 50.0
+    two_d_mode: true
+    publish_tf: true
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+
+    # Orden de cada lista: x, y, z, roll, pitch, yaw, vx, vy, vz, vroll, vpitch, vyaw, ax, ay, az
+    odom0: /odom
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, true,
+                   false, false, false]
+
+    imu0: /imu
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]

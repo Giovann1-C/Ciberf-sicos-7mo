@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<!-- MoMa completo: plataforma mecanum + brazo de 4 GDL.
+     REP-103: X al frente, Y a la izquierda, Z arriba. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="moma">
+
+  <!-- Plataforma (moma_chassis_description; raiz: base_footprint -> amr_base_link) -->
+  <xacro:include filename="$(find moma_chassis_description)/urdf/moma_chassis.urdf.xacro"/>
+
+  <!-- Brazo (moma_arm_description; raiz: base_link). Ejes de Joint_1..Joint_3 invertidos a proposito
+       para coincidir con el signo de los encoders. -->
+  <xacro:include filename="$(find moma_arm_description)/urdf/moma_arm.urdf"/>
+
+  <!-- Montaje del brazo sobre el chasis.
+       Eje de Joint_0 (centro de la base giratoria, cara de apoyo):
+         en amr_base_link:   P = (-0.0845, 0, 0.1062)   (perfil del techo bajo el brazo, CAD)
+         en base_link:       A = (-0.0027109, 0.11133, 0.10911)  (malla de la base del brazo)
+       Giro (yaw) = 180 - 15.9 = 164.1 grados = 2.8641 rad:
+         -15.9: los lados de la base cuadrada en la malla estan girados +15.9 grados.
+         +180:  filiV3 (2026-11-23). Con yaw -15.9 el brazo se GUARDABA HACIA ATRAS,
+                fuera del chasis (punta en x = -0.45 m); en el robot real se guarda
+                ENCIMA del chasis hacia el frente (punta en x = +0.28 m, techo z = 0.106).
+       Origen = P - Rz(yaw) * A, para que el eje de Joint_0 quede exactamente en P. -->
+  <joint name="arm_mount_joint" type="fixed">
+    <parent link="amr_base_link"/>
+    <child link="base_link"/>
+    <origin xyz="-0.0566 0.1078 -0.0029" rpy="0 0 2.8641"/>
+  </joint>
+
+  <!-- Camara Logitech C270 sobre el gripper. POSICION PROVISIONAL (en el robot esta sujeta con cinta): se ajusta
+       viendolo en RViz. Valores en el frame de Link_4 (Y = hacia donde apuntan los dedos, X = lado de la camara).
+       Punto inicial: el lente de la C270 que viene dibujada dentro de la malla de Link_4 (caja de 30x35x72 mm;
+       anillos del lente centrados en x=0.059, z=-0.027; cara frontal en y=0.247).
+       Disco magenta de 1 cm = el lente, mirando hacia +Y de Link_4 (paralelo a los dedos). -->
+  <xacro:property name="cam_x" value="0.059"/>
+  <xacro:property name="cam_y" value="0.247"/>
+  <xacro:property name="cam_z" value="-0.027"/>
+
+  <link name="camera_link">
+    <visual>
+      <origin rpy="0 ${pi/2} 0"/>
+      <geometry><cylinder radius="0.005" length="0.004"/></geometry>
+      <material name="magenta"><color rgba="1.0 0.0 0.8 1"/></material>
+    </visual>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="Link_4"/>
+    <child link="camera_link"/>
+    <origin xyz="${cam_x} ${cam_y} ${cam_z}" rpy="0 0 ${pi/2}"/>
+  </joint>
+
+  <!-- Frame optico (convencion de ROS para imagenes): Z hacia donde mira el lente, X a la derecha de la imagen,
+       Y hacia abajo. Mismo punto que camera_link. Las imagenes de moma_camara salen con este frame_id. -->
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="0 ${pi/2} 0"/>   <!-- 2026-11-27: antes "${-pi/2} 0 ${-pi/2}" (imagen girada 90 grados) -->
+  </joint>
+
+</robot>

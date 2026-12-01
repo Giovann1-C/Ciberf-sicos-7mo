@@ -1,0 +1,41 @@
+# filiV5: limites REALES del cobot con el puente V5 (TRJ continuo, Tlaloc V3.0).
+#   max_velocity     0.3142 rad/s   = 18 deg/s    (puente trj_vel_deg_s=18; NXP 24 deg/s)
+#   max_acceleration 0.1396 rad/s^2 =  8 deg/s^2  (NXP 18 deg/s^2; el resto queda para corregir)
+# 8 deg/s^2 dio los movimientos mas cortos en la simulacion del puente: con mas
+# aceleracion el motor se atrasa mas y el puente tiene que alargar el tiempo.
+# Posiciones = URDF (J0 +-200, J1 -107.41..105.65, J2 -157.24..152.10, J3 -126.565..125 deg).
+default_velocity_scaling_factor: 1.0
+default_acceleration_scaling_factor: 1.0
+joint_limits:
+  Joint_0:
+    has_velocity_limits: true
+    max_velocity: 0.3142
+    has_acceleration_limits: true
+    max_acceleration: 0.1396
+    has_position_limits: true
+    min_position: -3.490658504
+    max_position: 3.490658504
+  Joint_1:
+    has_velocity_limits: true
+    max_velocity: 0.3142
+    has_acceleration_limits: true
+    max_acceleration: 0.1396
+    has_position_limits: true
+    min_position: -1.8746582
+    max_position: 1.8439403547
+  Joint_2:
+    has_velocity_limits: true
+    max_velocity: 0.3142
+    has_acceleration_limits: true
+    max_acceleration: 0.1396
+    has_position_limits: true
+    min_position: -2.7443557158
+    max_position: 2.6546458
+  Joint_3:
+    has_velocity_limits: true
+    max_velocity: 0.3142
+    has_acceleration_limits: true
+    max_acceleration: 0.1396
+    has_position_limits: true
+    min_position: -2.208976
+    max_position: 2.181661565

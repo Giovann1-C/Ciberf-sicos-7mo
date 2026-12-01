@@ -55,3 +55,20 @@ canvas-token.txt
 *.env
 .env*
 credenciales*
+
+# ---------------------------------------------------------------
+# Software del robot (MOMA_FILI) y firmware
+# ---------------------------------------------------------------
+# Compilados de ROS 2 (se regeneran con ./start.sh build) y entorno de la vision
+MOMA_FILI/build/
+MOMA_FILI/install/
+MOMA_FILI/log/
+MOMA_FILI/logs/
+MOMA_FILI/vision_env/
+# Compilados de S32DS (el .elf final se sube aparte en firmware/)
+Debug_FLASH/
+Debug_RAM/
+Release/
+# WireGuard: llaves privadas generadas por MOMA_FILI/remoto/generar_wg.sh
+MOMA_FILI/remoto/claves/
+*.key

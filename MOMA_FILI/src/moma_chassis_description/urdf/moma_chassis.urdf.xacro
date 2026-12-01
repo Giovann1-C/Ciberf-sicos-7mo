@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<!-- AMR mecanum con mallas y datos del CAD (Chasis_ruedas.SLDASM, rueda v7), 2026-11-14.
+     X al frente, Y a la izquierda, Z arriba (REP-103). amr_base_link a la altura del eje de las ruedas,
+     igual que amr.urdf.xacro, para poder cambiar de modelo sin tocar el resto del arbol de TF.
+
+     DATOS DEL CAD:  lx = 0.2576 m, ly = 0.1993 m (centros de rueda), radio = 0.0845 m, ancho = 0.0659 m,
+                     chasis 5.214 kg + 4 ruedas de 1.062 kg (SolidWorks: NO incluye bateria, electronica,
+                     brazo ni LiDAR; pesar el robot real).
+     OJO: lx, ly y wheel_radius tambien viven en firmware/core/amr_config.h y amr_bringup/config/amr.yaml
+          (provisionales: 0.25 / 0.28 / 0.0747). Este modelo NO los cambia. Si adoptas estos valores,
+          cambialos en los TRES sitios a la vez o el odom saldra mal (lx+ly pasa de 0.53 a 0.457).
+     Regenerar mallas e inercias:  cad/preparar_mallas.py -->
+<robot name="moma_chassis" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="lx" default="0.2576"/>            <!-- semi-distancia entre ejes [m] (CAD) -->
+  <xacro:arg name="ly" default="0.1993"/>            <!-- semi-via, centro de rueda a centro de rueda [m] (CAD) -->
+  <xacro:arg name="wheel_radius" default="0.0845"/>  <!-- envolvente de los rodillos [m] (CAD) -->
+  <xacro:property name="lx" value="$(arg lx)"/>
+  <xacro:property name="ly" value="$(arg ly)"/>
+  <xacro:property name="wr" value="$(arg wheel_radius)"/>
+  <xacro:property name="ww" value="0.0659"/>
+
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="amr_base_link"/>
+    <origin xyz="0 0 ${wr}" rpy="0 0 0"/>      <!-- amr_base_link a la altura del eje de las ruedas -->
+  </joint>
+
+  <link name="amr_base_link">
+    <visual>
+      <geometry><mesh filename="package://moma_chassis_description/meshes/base_link.stl"/></geometry>
+      <material name="gris"><color rgba="0.62 0.55 0.42 1"/></material>
+    </visual>
+    <!-- Colision simplificada: caja entre las caras internas de las ruedas (las placas MDF miden 400 de ancho
+         y se meten entre ellas). Footprint de Nav2 con ruedas (sin brazo ni LiDAR): 0.684 x 0.465 m. -->
+    <collision>
+      <origin xyz="-0.0025 0 0.0322"/>
+      <geometry><box size="0.605 0.330 0.148"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.02400 0 0.03142"/>
+      <mass value="5.2142"/>
+      <inertia ixx="0.118299" ixy="0" ixz="0.001494"
+               iyy="0.221988" iyz="0"
+               izz="0.305120"/>
+    </inertial>
+  </link>
+
+  <!-- Dos mallas de rueda: A (Mecanum_wheels_v7, tal como esta en trasera-izquierda) y B (espejo, tal como
+       esta en delantera-izquierda). Las ruedas de la diagonal opuesta usan la misma malla girada 180 grados
+       en yaw (patron de rodillos en X, igual que el ensamble). -->
+  <xacro:macro name="wheel" params="name x y mesh yaw">
+    <link name="${name}_link">
+      <visual>
+        <origin rpy="0 0 ${yaw}"/>
+        <geometry><mesh filename="package://moma_chassis_description/meshes/${mesh}.stl"/></geometry>
+        <material name="negro"><color rgba="0.12 0.12 0.12 1"/></material>
+      </visual>
+      <collision>
+        <origin rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wr}" length="${ww}"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="1.0616"/>
+        <inertia ixx="0.002672" ixy="0" ixz="0" iyy="0.004394" iyz="0" izz="0.002672"/>
+      </inertial>
+    </link>
+    <joint name="${name}_joint" type="continuous">
+      <parent link="amr_base_link"/>
+      <child link="${name}_link"/>
+      <origin xyz="${x} ${y} 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:wheel name="wheel_fl" x="${lx}"  y="${ly}"  mesh="wheel_B" yaw="0"/>
+  <xacro:wheel name="wheel_fr" x="${lx}"  y="${-ly}" mesh="wheel_A" yaw="${pi}"/>
+  <xacro:wheel name="wheel_rl" x="${-lx}" y="${ly}"  mesh="wheel_A" yaw="0"/>
+  <xacro:wheel name="wheel_rr" x="${-lx}" y="${-ly}" mesh="wheel_B" yaw="${pi}"/>
+
+  <!-- LiDAR 2D RPLIDAR A1, al derecho, bajo el techo, centrado al frente. Origen = centro del disco a la altura del laser.
+         x = 0.2819 (cara interior del perfil delantero, CAD) - 0.055 (perfil a borde del disco, MEDIDO en el robot
+             2026-11-28) - 0.035 (radio del disco de 70 mm) = 0.1919.
+             En el robot el disco toca la cara trasera de los motores delanteros; en el CAD esa cara esta a 4.5 cm del
+             perfil (0.2365), no 5.5: el modelo los dibuja ~1 cm mas adelante (no verificado cual difiere).
+             (Antes 0.2469: disco tocando el perfil, sin montar.)
+         z = 0.0882 (cara inferior del techo, CAD) - 0.005 (centro de la ranura de 10 mm, borde superior al ras) = 0.0832
+         yaw = pi: el 0 grados del A1 (+X) apunta hacia su motor (comprobado 2026-11-19), y el motor va hacia atras. -->
+  <link name="laser">
+    <visual>
+      <!-- Disco giratorio del A1: 70 mm de diametro, 20 mm de alto; 9 mm arriba y 11 mm abajo del laser -->
+      <origin xyz="0 0 -0.001"/>
+      <geometry><cylinder radius="0.035" length="0.020"/></geometry>
+      <material name="verde"><color rgba="0.1 0.8 0.2 1"/></material>
+    </visual>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="amr_base_link"/>
+    <child link="laser"/>
+    <origin xyz="0.1919 0 0.0832" rpy="0 0 ${pi}"/>
+  </joint>
+
+  <!-- IMU: modulo vendido como MPU-6050, chip MPU-6500 (WHO_AM_I 0x70), en la Tlaloc de ruedas (firmware Motores_AMR_IMU).
+       En el centro geometrico del robot (x = y = 0), chip hacia arriba, ejes iguales a los del robot: +X adelante,
+       +Y izquierda, +Z arriba (comprobados a mano, 2026-11-24). Altura aproximada: 2.5 cm sobre el eje de las ruedas.
+       Dibujo: el modulo, ~21 x 16 x 3 mm. -->
+  <link name="imu_link">
+    <visual>
+      <geometry><box size="0.021 0.016 0.003"/></geometry>
+      <material name="azul"><color rgba="0.1 0.3 0.9 1"/></material>
+    </visual>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="amr_base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0.025" rpy="0 0 0"/>
+  </joint>
+</robot>

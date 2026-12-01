@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoMa · Red privada</title>
+<style>
+  :root {
+    --fondo: #f4f6f9; --tarjeta: #ffffff; --borde: #e2e6ec; --texto: #18202b; --suave: #5d6878;
+    --verde: #12a150; --verde-fondo: #e3f6eb; --rojo: #d93a3a; --rojo-fondo: #fbe7e7;
+    --gris: #8a94a3; --gris-fondo: #eef0f3; --acento: #2563eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #0e1218; --tarjeta: #161c25; --borde: #252e3b; --texto: #e7ebf1; --suave: #96a1b2;
+      --verde: #34d17a; --verde-fondo: #12301f; --rojo: #f26b6b; --rojo-fondo: #3a1818;
+      --gris: #7c8796; --gris-fondo: #1f2630; --acento: #6b9bff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 28px 16px 40px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+  h1 span { color: var(--suave); font-weight: 500; }
+  .actualizado { color: var(--suave); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .latido { width: 8px; height: 8px; border-radius: 50%; background: var(--verde); }
+  .latido.vivo { animation: latido 1.2s ease-out; }
+  @keyframes latido { from { box-shadow: 0 0 0 0 var(--verde); } to { box-shadow: 0 0 0 8px transparent; } }
+
+  .banner { margin: 22px 0; padding: 18px 20px; border-radius: 14px; display: flex; align-items: center; gap: 14px;
+            border: 1px solid var(--borde); background: var(--tarjeta); }
+  .banner .icono { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none;
+                   font-size: 20px; font-weight: 700; }
+  .banner.ok .icono { background: var(--verde-fondo); color: var(--verde); }
+  .banner.mal .icono { background: var(--rojo-fondo); color: var(--rojo); }
+  .banner.espera .icono { background: var(--gris-fondo); color: var(--gris); }
+  .banner b { font-size: 17px; display: block; }
+  .banner small { color: var(--suave); }
+  .banner { flex-wrap: wrap; }
+  .abrir { background: var(--acento); color: #fff; text-decoration: none; font-weight: 600; padding: 9px 16px;
+           border-radius: 10px; white-space: nowrap; }
+  .abrir[hidden] { display: none; }
+
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 18px 20px; }
+  .tarjeta h2 { font-size: 16px; margin: 0; }
+  .cabeza { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .ip { color: var(--suave); font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .pastilla { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+              display: inline-flex; align-items: center; gap: 6px; }
+  .pastilla::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .pastilla.ok { background: var(--verde-fondo); color: var(--verde); }
+  .pastilla.mal { background: var(--gris-fondo); color: var(--gris); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
+  dt { color: var(--suave); }
+  dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .servicios { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px;
+               border-top: 1px solid var(--borde); }
+  .servicio { font-size: 12px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--borde); color: var(--suave); }
+  .servicio.ok { color: var(--verde); border-color: var(--verde); }
+  footer { margin-top: 24px; color: var(--suave); font-size: 12.5px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>MoMa <span>· Red privada</span></h1>
+    <div class="actualizado"><span class="latido" id="latido"></span><span id="actualizado">Conectando…</span></div>
+  </header>
+
+  <section class="banner espera" id="banner">
+    <div class="icono" id="banner-icono">…</div>
+    <div style="flex:1"><b id="banner-titulo">Consultando la red</b><small id="banner-texto">Un momento</small></div>
+    <a class="abrir" id="abrir-control" href="http://10.8.0.2:8090" hidden>Abrir control del robot →</a>
+  </section>
+
+  <section class="rejilla" id="equipos"></section>
+
+  <footer id="pie">Servidor VPN · 10.8.0.1</footer>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let ultimaRespuesta = 0;
+
+function tiempo(s) {
+  if (s == null) return 'nunca';
+  if (s < 60) return `hace ${s} s`;
+  if (s < 3600) return `hace ${Math.floor(s / 60)} min`;
+  if (s < 86400) return `hace ${Math.floor(s / 3600)} h`;
+  return `hace ${Math.floor(s / 86400)} d`;
+}
+function bytes(n) {
+  const u = ['B', 'KB', 'MB', 'GB', 'TB'];
+  let i = 0;
+  while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+  return `${n.toFixed(i ? 1 : 0)} ${u[i]}`;
+}
+function escapar(t) {
+  return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+function banner(clase, icono, titulo, texto, enlace) {
+  $('banner').className = `banner ${clase}`;
+  $('banner-icono').textContent = icono;
+  $('banner-titulo').textContent = titulo;
+  $('banner-texto').textContent = texto;
+  $('abrir-control').hidden = !enlace;
+}
+
+function tarjeta(e) {
+  const servicios = Object.entries(e.servicios || {});
+  return `
+    <article class="tarjeta">
+      <div class="cabeza">
+        <div><h2>${escapar(e.nombre)}</h2><div class="ip">${escapar(e.ip)}</div></div>
+        <span class="pastilla ${e.conectado ? 'ok' : 'mal'}">${e.conectado ? 'Conectado' : 'Sin conexión'}</span>
+      </div>
+      <dl>
+        <dt>Último contacto</dt><dd>${tiempo(e.handshake_hace_s)}</dd>
+        <dt>Latencia</dt><dd>${e.latencia_ms != null ? e.latencia_ms.toFixed(0) + ' ms' : '—'}</dd>
+        <dt>Recibido / enviado</dt><dd>${bytes(e.rx)} / ${bytes(e.tx)}</dd>
+        <dt>Conectado desde</dt><dd class="ip">${e.endpoint ? escapar(e.endpoint.replace(/:\d+$/, '')) : '—'}</dd>
+      </dl>
+      ${servicios.length ? `<div class="servicios">${servicios.map(([n, ok]) =>
+        `<span class="servicio ${ok ? 'ok' : ''}">${escapar(n)} ${ok ? '✓' : '·'}</span>`).join('')}</div>` : ''}
+    </article>`;
+}
+
+async function actualizar() {
+  try {
+    const r = await fetch('/api/estado', { cache: 'no-store' });
+    const d = await r.json();
+    ultimaRespuesta = Date.now();
+    $('latido').classList.remove('vivo'); void $('latido').offsetWidth; $('latido').classList.add('vivo');
+
+    const robot = d.equipos.find((e) => e.tipo === 'robot');
+    if (!d.vps.activo) {
+      banner('mal', '!', 'WireGuard detenido en el servidor', 'Revisar: systemctl status wg-quick@wg0');
+    } else if (robot && robot.conectado) {
+      const s = robot.servicios || {};
+      banner('ok', '✓', 'Robot en línea',
+             s['Control web'] ? 'Control web disponible'
+                              : 'SSH disponible · Control web apagado (./web.sh en la NUC)',
+             s['Control web']);
+    } else {
+      banner('mal', '×', 'Robot sin conexión',
+             robot ? `Último contacto ${tiempo(robot.handshake_hace_s)}` : 'La NUC no está registrada en el túnel');
+    }
+    $('equipos').innerHTML = d.equipos.map(tarjeta).join('');
+    $('pie').textContent = `Servidor VPN ${d.vps.ip} · UDP ${d.vps.puerto ?? '—'}`;
+  } catch {
+    banner('espera', '…', 'Sin respuesta del panel', 'Revisa que WireGuard esté activo en este equipo');
+  }
+}
+
+setInterval(() => {
+  $('actualizado').textContent = ultimaRespuesta
+    ? `Actualizado ${tiempo(Math.round((Date.now() - ultimaRespuesta) / 1000))}` : 'Conectando…';
+}, 1000);
+actualizar();
+setInterval(actualizar, 3000);
+</script>
+</body>
+</html>

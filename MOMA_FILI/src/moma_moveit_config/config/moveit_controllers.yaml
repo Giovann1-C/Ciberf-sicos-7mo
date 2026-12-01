@@ -1,0 +1,24 @@
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+# Nombre = cobot_arm_controller porque el puente (nodos/moma_moveit_bridge_V5.py) atiende en
+# /cobot_arm_controller/follow_joint_trajectory
+moveit_simple_controller_manager:
+  controller_names:
+    - cobot_arm_controller
+
+  cobot_arm_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - Joint_0
+      - Joint_1
+      - Joint_2
+      - Joint_3
+
+# El puente V5 manda la trayectoria completa a la NXP (TRJ continuo):
+# - tolerancia de inicio 0.05 rad (~3 deg); el puente revisa ademas 0.7 deg contra los encoders
+# - sin monitoreo de duracion: el puente puede alargar el tiempo para que la NXP la siga
+trajectory_execution:
+  allowed_start_tolerance: 0.05
+  execution_duration_monitoring: false

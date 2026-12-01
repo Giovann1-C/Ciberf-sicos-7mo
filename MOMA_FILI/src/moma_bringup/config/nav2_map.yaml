@@ -1,0 +1,23 @@
+# Cambios a nav2_params.yaml cuando se arranca con mapa (./start.sh ... map_name:=nombre). Se cargan DESPUES de
+# nav2_params.yaml, asi que solo cambian lo que esta aqui:
+#   - Las metas, la ruta y el mapa de costos global van en el marco 'map' (AMCL ubica al robot en el mapa).
+#   - El mapa de costos global usa el mapa guardado (static_layer) + lo que ve el LiDAR, y deja de ser una ventana
+#     de 10 x 10 m alrededor del robot (toma el tamano del mapa).
+#   - El control cercano (local_costmap) sigue en 'odom', igual que sin mapa.
+bt_navigator:
+  ros__parameters:
+    global_frame: map
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      global_frame: map
+      rolling_window: false
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: True
+
+behavior_server:
+  ros__parameters:
+    global_frame: map

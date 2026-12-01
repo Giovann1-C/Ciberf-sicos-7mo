@@ -1,0 +1,20 @@
+# Filtro del LiDAR (laser_filters, LaserScanBoxFilter): quita del barrido los puntos que caen DENTRO del contorno del
+# robot (perfiles del chasis, cable del centro, rueda trasera izquierda). Entra /scan, sale /scan_filtered
+# (lo usan Nav2 y slam_toolbox).
+# Caja = contorno de Nav2 (0.684 x 0.465 m, ruedas incluidas) en amr_base_link. Revisado con el LiDAR real el
+# 2026-11-28: los 33 puntos del propio robot caen dentro y ninguno justo afuera. Si cambia algo del robot (o el
+# brazo estirado queda dentro del alcance del LiDAR), revisar.
+scan_to_scan_filter_chain:
+  ros__parameters:
+    filter1:
+      name: robot_box
+      type: laser_filters/LaserScanBoxFilter
+      params:
+        box_frame: amr_base_link
+        min_x: -0.342
+        max_x: 0.342
+        min_y: -0.2325
+        max_y: 0.2325
+        min_z: -0.2
+        max_z: 0.5
+        invert: false
