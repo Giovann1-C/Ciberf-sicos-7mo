@@ -39,3 +39,10 @@ Corte del inventario: commit `b785f5a0821b18453203ffe507880313fb19461e`. Se enla
 | [proyecto-reto/08-software/paquete-amr-linux/firmware/datos/2026-11-07-banco-dos-roboclaw/README.md](../proyecto-reto/08-software/paquete-amr-linux/firmware/datos/2026-11-07-banco-dos-roboclaw/README.md) | Conservar en origen; consultar y verificar vigencia |
 
 [Resumen IEEE](RESUMEN_IEEE.md) · [Inventario general](../09_Documentation/inventario-repositorio.csv)
+
+## Documentación de Filiberto
+
+- [filiberto-validacion-preliminar.md](filiberto-validacion-preliminar.md)
+- [Síntesis IEEE del brazo](../09_Documentation/filiberto-resumen-ieee.md)
+
+Documentos posteriores al corte histórico del inventario. Los registros de pruebas son preliminares y requieren sus fuentes originales.

@@ -1,5 +1,7 @@
 # Datos técnicos del MoMA (plataforma AMR + brazo) para el artículo
 
+> **Corrección de fabricación (30/11/2026, confirmación del equipo):** rodillos PETG, ejes de rodillo de aluminio y flechas motor–rueda de varilla hexagonal de aluminio. Las simulaciones y propuestas anteriores con TPU y acero se conservan como antecedentes; no representan una validación de los materiales finales.
+
 Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por API) y de los documentos del repo.
 Actualizado el mismo día con lo que corre en el robot real (software de la NUC y firmware de las dos FRDM).
 **✅ = medido o documentado · ⚠️ = estimado · ⏳ = pendiente.**
@@ -16,7 +18,7 @@ Actualizado el mismo día con lo que corre en el robot real (software de la NUC 
 | Semidistancias para la cinemática mecanum | ✅ CAD: lx = 257.6 mm, ly = 199.3 mm, lx + ly = 457 mm. Calibrado en el piso (2026-11-28): ly = 201.4 mm, lx + ly = 459 mm |
 
 ## 2. Masa
-- CAD: **22.3 kg**, pero **no es el peso real**: ~30 piezas no tienen material asignado (motores, LiDAR, MDF), los rodillos están como PET en vez de TPU y la batería, la NUC y los RoboClaw no están modelados.
+- CAD: **22.3 kg**, pero **no es el peso real**: ~30 piezas no tienen material asignado (motores, LiDAR, MDF), la asignación CAD de los rodillos debe verificarse frente al PETG realmente fabricado y la batería, la NUC y los RoboClaw no están modelados.
 - Desglose del CAD: chasis de acero 4.0 kg · 4 ruedas 4.25 kg (≈1.06 kg c/u) · brazo + gripper ≈7.5 kg · bases MDF 3.7 kg.
 - Estimación de ingeniería (2026-10-01): ⚠️ **29.2 kg** sin pieza; 31–34 kg con pieza de 2–5 kg. El diseño usa **35 kg**.
 - ⏳ Pesar el robot real.
@@ -24,7 +26,7 @@ Actualizado el mismo día con lo que corre en el robot real (software de la NUC 
 ## 3. Capacidad de carga
 - Diseñado para un robot de **35 kg** en total, con una pieza de **2–5 kg** en el gripper (supuesto de diseño).
 - Carga de diseño por rueda: **482 N** (factor dinámico K_d = 2.0, reparto desigual K_r = 1.33, brazo extendido 0.75 m).
-- Capacidad estimada de las ruedas: ~36 kg en PETG desnudo y **>60 kg** con rodillos de TPU (cálculo, no prueba).
+- Capacidad estimada de las ruedas: ~36 kg en PETG desnudo y **>60 kg** para la hipótesis histórica de rodillos de TPU (cálculo, no prueba; no aplicable directamente al prototipo PETG).
 - Vuelco: factor de seguridad **1.7** con 5 kg en el extremo del brazo → hay que limitar el alcance o la velocidad con carga.
 - Pruebas: ⏳ **no hay pruebas de carga con pieza ni pesando el robot**. Pruebas hechas:
   - Motores en banco sin carga (2026-11-06/07).
@@ -39,9 +41,9 @@ Actualizado el mismo día con lo que corre en el robot real (software de la NUC 
 | Bases inferior y superior | **MDF** (corte por DXF). ⏳ Confirmar el espesor real y si la superior es de acrílico (hay DXF `ACRILICO_SUPERIOR`) |
 | Cubiertas frontal, trasera y laterales | Placa cortada por DXF. ⏳ Confirmar material |
 | Cubiertas de la rueda mecanum (macho/hembra) | **PETG** impreso |
-| Rodillos | **TPU 95A** impreso |
-| Ejes de los rodillos | Acero Ø6.35 mm (1/4 in), con 2 rodamientos R4-ZZ por rodillo |
-| Flecha motor–rueda | Aluminio 6061 (CAD), hexágono de 1/2 in |
+| Rodillos | **PETG** impreso (confirmado por el equipo) |
+| Ejes de los rodillos | **Aluminio**; Ø6.35 mm y dos R4-ZZ por rodillo según diseño previo, verificar dimensiones físicas |
+| Flecha motor–rueda | **Varilla hexagonal de aluminio**; 6061 y hexágono de 1/2 in según CAD, confirmar aleación y medida físicas |
 | Eslabones del brazo | Aluminio **6061-T6** (solera de 1/4 × 6 in y 1/2 × 4 in), maquinado |
 | Carcasas del brazo | ABS-PC (asignado en el CAD) |
 
@@ -97,7 +99,7 @@ Actualizado el mismo día con lo que corre en el robot real (software de la NUC 
 1. **Soldadura** del chasis tubular (OF-2026-AGV-002, 2026-10-05 → 08). Barrenos de los soportes de motor con fixtures de MDF cortados por DXF.
 2. **Impresión 3D FDM**:
    - Cubiertas en PETG.
-   - Rodillos en TPU 95A (Bambu Lab X2D / P2S, capa de 0.2 mm, 4 paredes, 60 % de relleno).
+   - Rodillos finales en PETG. Los parámetros previos de impresión TPU 95A (Bambu Lab X2D / P2S, capa 0.2 mm, 4 paredes, 60 % de relleno) son históricos; confirmar parámetros reales del PETG.
 3. **Maquinado CNC** de 5 eslabones del brazo en una **Haas VF-3** (OF-2026-BRZ-001…005).
 4. **Corte de placas** (MDF / acrílico) a partir de DXF.
 
@@ -116,7 +118,7 @@ Actualizado el mismo día con lo que corre en el robot real (software de la NUC 
 - **Ruedas mecanum:** dan movimiento omnidireccional para acercarse de lado a la mesa o a la CNC sin maniobrar.
   (El concepto inicial llevaba el brazo sobre un riel lineal; en el robot final va montado directo sobre el AGV.)
 - **Ruedas fabricadas en casa** en lugar de comerciales (~$1,800 MXN c/u): el diámetro y el número de rodillos se ajustan a la carga.
-  - **TPU** en los rodillos, por tracción y presión de contacto.
+  - **PETG** en los rodillos finales; la opción TPU por tracción y presión de contacto fue una decisión documentada previamente, no la configuración física final. Confirmar justificación del cambio.
   - **PETG** en las cubiertas, por rigidez.
   - **Rodamientos R4-ZZ**, porque la FEA mostró que los bujes de PETG fallaban.
   - **v7 sin pieza central:** 33 % menos PETG y 2 piezas por rueda.
