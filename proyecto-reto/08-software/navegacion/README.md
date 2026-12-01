@@ -16,7 +16,15 @@ Python / C++ con ROS 2 Jazzy
 ⬜ _por asignar_
 
 ## Estado
-Carpeta creada el 2026-09-04. Sin código aún.
+Carpeta creada el 2026-09-04. Desde 2026-11-04 hay un workspace ROS 2 Jazzy en `amr_ws/`:
+- `amr_bridge`: protocolo serie con el S32K312, cinemática mecanum, odometría y un **MCU falso** (19 pruebas unitarias pasan en WSL).
+- `amr_description`: URDF/xacro con medidas **provisionales** (confirmar con el CAD).
+- `amr_bringup`: launch y parámetros. `ros2 launch amr_bringup fake.launch.py` corre todo sin hardware.
+- `amr_sim` + `amr_navigation`: LiDAR falso sobre un mapa y Nav2 omnidireccional. `ros2 launch amr_navigation sim.launch.py` y luego `ros2 run amr_mission go_to --x 5 --y 3 --init 1 1 0`.
+- `amr_mission`: máquina de estados de misión y control de acoplamiento (con pruebas). Ver [seguimiento-fases.md](seguimiento-fases.md).
+- `nuc/`: scripts de la fase 0 para la NUC (sintaxis revisada, sin correr en la NUC real).
+
+Falta: probar con el S32K312 real, calibrar odometría, LiDAR, SLAM, Nav2, docking.
 
 ## Convenciones
 - Nombres de archivo en `kebab-case`, sin acentos ni espacios.

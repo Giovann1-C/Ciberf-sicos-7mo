@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<!-- AMR mecanum. X al frente, Y a la izquierda, Z arriba (REP-103).
+     TODAS las medidas marcadas "provisional" salen de supuestos (chasis 60 x 50 cm,
+     rueda V6 de diametro 149.38 mm): reemplazar con el CAD antes de calibrar Nav2.
+     Si cambias lx, ly o wheel_radius, cambialos tambien en amr_bringup/config/amr.yaml. -->
+<robot name="amr" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="lx" default="0.25"/>            <!-- semi-distancia entre ejes [m] provisional -->
+  <xacro:arg name="ly" default="0.28"/>            <!-- semi-via [m] provisional -->
+  <xacro:arg name="wheel_radius" default="0.0747"/>
+  <xacro:arg name="wheel_width" default="0.07"/>   <!-- provisional -->
+  <xacro:property name="lx" value="$(arg lx)"/>
+  <xacro:property name="ly" value="$(arg ly)"/>
+  <xacro:property name="wr" value="$(arg wheel_radius)"/>
+  <xacro:property name="ww" value="$(arg wheel_width)"/>
+  <xacro:property name="chassis_x" value="0.60"/>
+  <xacro:property name="chassis_y" value="0.50"/>
+  <xacro:property name="chassis_z" value="0.10"/>
+  <xacro:property name="chassis_mass" value="15.0"/>   <!-- provisional -->
+
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${wr}" rpy="0 0 0"/>      <!-- base_link a la altura del eje de las ruedas -->
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.02"/>
+      <geometry><box size="${chassis_x} ${chassis_y} ${chassis_z}"/></geometry>
+      <material name="gris"><color rgba="0.55 0.58 0.6 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.02"/>
+      <geometry><box size="${chassis_x} ${chassis_y} ${chassis_z}"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.02"/>
+      <mass value="${chassis_mass}"/>
+      <inertia ixx="${chassis_mass*(chassis_y*chassis_y+chassis_z*chassis_z)/12}" ixy="0" ixz="0"
+               iyy="${chassis_mass*(chassis_x*chassis_x+chassis_z*chassis_z)/12}" iyz="0"
+               izz="${chassis_mass*(chassis_x*chassis_x+chassis_y*chassis_y)/12}"/>
+    </inertial>
+  </link>
+
+  <xacro:macro name="wheel" params="name x y">
+    <link name="${name}_link">
+      <visual>
+        <origin rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wr}" length="${ww}"/></geometry>
+        <material name="negro"><color rgba="0.1 0.1 0.1 1"/></material>
+      </visual>
+      <collision>
+        <origin rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wr}" length="${ww}"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="0.8"/>
+        <inertia ixx="0.003" ixy="0" ixz="0" iyy="0.003" iyz="0" izz="0.003"/>
+      </inertial>
+    </link>
+    <joint name="${name}_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${name}_link"/>
+      <origin xyz="${x} ${y} 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:wheel name="wheel_fl" x="${lx}"  y="${ly}"/>
+  <xacro:wheel name="wheel_fr" x="${lx}"  y="${-ly}"/>
+  <xacro:wheel name="wheel_rl" x="${-lx}" y="${ly}"/>
+  <xacro:wheel name="wheel_rr" x="${-lx}" y="${-ly}"/>
+
+  <!-- LiDAR 2D (modelo por confirmar). Posicion provisional. -->
+  <link name="laser">
+    <visual>
+      <geometry><cylinder radius="0.04" length="0.05"/></geometry>
+      <material name="azul"><color rgba="0.1 0.3 0.7 1"/></material>
+    </visual>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="0.22 0 0.12"/>
+  </joint>
+
+  <!-- Camara (docking AprilTag). Posicion provisional. -->
+  <link name="camera_link">
+    <visual>
+      <geometry><box size="0.03 0.09 0.03"/></geometry>
+      <material name="rojo"><color rgba="0.7 0.2 0.1 1"/></material>
+    </visual>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.30 0 0.08"/>
+  </joint>
+</robot>

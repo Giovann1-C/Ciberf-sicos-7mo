@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>amr_sim</name>
+  <version>0.1.0</version>
+  <description>Simulacion ligera en lazo cerrado: LiDAR falso sobre un mapa, sin Gazebo</description>
+  <maintainer email="rodri121105@gmail.com">Rodrigo Herrera</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

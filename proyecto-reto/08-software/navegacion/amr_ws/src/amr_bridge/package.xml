@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>amr_bridge</name>
+  <version>0.1.0</version>
+  <description>Puente serie entre ROS 2 (NUC) y el S32K312 del AMR mecanum</description>
+  <maintainer email="rodri121105@gmail.com">Rodrigo Herrera</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>python3-serial</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

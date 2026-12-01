@@ -1,0 +1,16 @@
+# Parametros del AMR. Mantener lx, ly y wheel_radius iguales a los del xacro.
+amr_bridge:
+  ros__parameters:
+    port: /dev/amr_mcu          # con MCU falso: /tmp/amr_mcu
+    baud: 115200      # = baud de la LPUART del enlace (6 o 13) en Config Tools; verificado en la placa
+    wheel_radius: 0.0747        # m, rueda V6 (diametro 149.38 mm); calibrar en fase 3
+    lx: 0.25                    # m, provisional
+    ly: 0.28                    # m, provisional
+    max_vx: 0.5
+    max_vy: 0.5
+    max_wz: 1.0
+    cmd_timeout: 0.5
+    state_timeout: 0.2
+    odom_frame: odom
+    base_frame: base_footprint
+    publish_tf: true

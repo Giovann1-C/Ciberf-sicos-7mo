@@ -51,7 +51,7 @@ ya se corrigieron el 2026-10-27 (CC-004).
  NCS1 (opcional) ─USB 3.0─┤        ┌────────────── Wi-Fi/Ethernet ── tu laptop (SSH, rviz2)
                           ▼        │
                         NUC  ──────┘
-                          │ USB-UART 3.3 V (921600 baud)
+                          │ USB (115200 baud)
                           ▼
                        S32K312 ──UART Packet Serial──► RoboClaw ×2 ──► 4 motores
                           ▲                                │
@@ -118,7 +118,7 @@ Reglas:
    se cuelga, el robot se detiene solo.
 2. Toda trama se valida por longitud y CRC antes de usarse (regla de `comunicacion/`).
 3. Límite de velocidad y de aceleración **también** en el MCU, no solo en Nav2.
-4. A 921600 baud sobra ancho de banda (≈ 4 kB/s necesarios).
+4. A 115200 baud (11.5 kB/s) alcanza: se necesitan ≈ 3.3 kB/s (STATE 46 B y CMD 20 B a 50 Hz). Cada STATE bloquea ≈ 4 ms.
 
 No verifiqué si micro-ROS soporta el S32K312; el protocolo propio es más fácil de
 depurar con un osciloscopio o un `hexdump`.
@@ -160,7 +160,7 @@ Desarrolla **primero contra un MCU falso**: un script Python que abre el otro ex
 de un par de puertos virtuales y responde `STATE` a cada `CMD`. Cuando el S32K312 hable
 el protocolo, solo cambia el puerto.
 
-Esqueleto (no probado):
+Esqueleto ilustrativo. **La versión real, probada contra un MCU falso, está en `amr_ws/src/amr_bridge/`**:
 ```python
 import struct, rclpy, serial
 from rclpy.node import Node
@@ -177,7 +177,7 @@ class Bridge(Node):
     def __init__(self):
         super().__init__('amr_bridge')
         self.declare_parameter('port', '/dev/amr_mcu')
-        self.declare_parameter('baud', 921600)
+        self.declare_parameter('baud', 115200)
         self.ser = serial.Serial(self.get_parameter('port').value,
                                  self.get_parameter('baud').value, timeout=0)
         self.cmd = (0.0, 0.0, 0.0)
