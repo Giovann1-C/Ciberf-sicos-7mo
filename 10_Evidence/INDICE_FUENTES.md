@@ -33,3 +33,9 @@ Corte del inventario: commit `b785f5a0821b18453203ffe507880313fb19461e`. Se enla
 - [Síntesis IEEE del brazo](../09_Documentation/filiberto-resumen-ieee.md)
 
 Documentos posteriores al corte histórico del inventario. Los registros de pruebas son preliminares y requieren sus fuentes originales.
+
+## Videos centralizados
+
+- [Inventario de los 13 videos de funcionamiento](Videos_Funcionamiento/README.md)
+- [Vistas CAD y simulaciones](../proyecto-reto/06-documentacion/datos-moma-articulo/imagenes-cad/)
+- [Mapa del laboratorio](../04_ROS2/Mapas/README.md)

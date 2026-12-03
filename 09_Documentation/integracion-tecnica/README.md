@@ -32,3 +32,7 @@ Se preserva el texto original de código propio seleccionado con la ruta de orig
 - [Síntesis para IEEE](../moma-complemento-ieee.md)
 
 No se declara que todo el repositorio haya sido revisado línea por línea: se inventariaron todas las rutas y se inspeccionaron los README y archivos centrales seleccionados. Mantener abiertas las tareas de verificación de firmware instalado, reproducción y ensayos.
+
+## Actualización posterior: organización de activos
+
+El inventario comparativo CSV registra las rutas en el commit de partida, no la ubicación actual de todos los archivos. Consultar [organización de CAD, mapas y videos](../organizacion-activos.md) para las nuevas ubicaciones. Se recuperaron la vista PNG del mapa y el modelo de referencia GIM8108; se movieron dos ZIP CAD ya existentes y seis videos desde la raíz, sin cambiar sus bytes.

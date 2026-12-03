@@ -13,6 +13,13 @@ Proyecto académico de manipulación móvil autónoma: base mecanum, brazo de 4 
 | [MOMA_FILI/remoto](MOMA_FILI/remoto/) | Acceso desde fuera del laboratorio por WireGuard, panel de estado y [guía de la primera prueba](MOMA_FILI/remoto/GUIA-PRIMERA-PRUEBA.md) |
 | [firmware](firmware/) | Firmware final del brazo y gripper (Tlaloc V3.1-NC, NXP FRDM-A-S32K344): proyecto de S32 Design Studio y `.elf` listo para grabar |
 
+## Acceso directo a archivos del equipo
+
+- [CAD, modelos y planos](01_Mechanical/CAD/README.md)
+- [Mapa del laboratorio](04_ROS2/Mapas/README.md)
+- [Videos de funcionamiento](10_Evidence/Videos_Funcionamiento/README.md)
+- [Trazabilidad de la organización de archivos](09_Documentation/organizacion-activos.md)
+
 ## Documentación complementaria del artículo IEEE
 
 IEEE Journal, máximo 15 páginas. Los documentos siguientes indexan archivos existentes y sintetizan datos para revisión por los responsables; no sustituyen las fuentes originales.

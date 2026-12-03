@@ -4,8 +4,8 @@ Corte del inventario: commit `b785f5a0821b18453203ffe507880313fb19461e`. Se enla
 
 | Archivo de origen | Tratamiento |
 |---|---|
-| [Diseño Chasis AGV.zip](../Dise%C3%B1o%20Chasis%20AGV.zip) | Conservar en origen; consultar y verificar vigencia |
-| [ROBOT_UR2.zip](../ROBOT_UR2.zip) | Conservar en origen; consultar y verificar vigencia |
+| [Diseno_Chasis_AGV.zip](CAD/Diseno_Chasis_AGV.zip) | CAD centralizado; verificar vigencia |
+| [ROBOT_UR2.zip](CAD/ROBOT_UR2.zip) | CAD centralizado; verificar vigencia |
 | [proyecto-reto/04-fabricacion/banco-tolerancias.md](../proyecto-reto/04-fabricacion/banco-tolerancias.md) | Conservar en origen; consultar y verificar vigencia |
 | [proyecto-reto/04-fabricacion/fixture-barrenos-mdf/Fixture_MDF_nesting.dxf](../proyecto-reto/04-fabricacion/fixture-barrenos-mdf/Fixture_MDF_nesting.dxf) | Conservar en origen; consultar y verificar vigencia |
 | [proyecto-reto/04-fabricacion/fixture-barrenos-mdf/README.md](../proyecto-reto/04-fabricacion/fixture-barrenos-mdf/README.md) | Conservar en origen; consultar y verificar vigencia |
@@ -53,3 +53,9 @@ Corte del inventario: commit `b785f5a0821b18453203ffe507880313fb19461e`. Se enla
 - [Síntesis IEEE del brazo](../09_Documentation/filiberto-resumen-ieee.md)
 
 Documentos posteriores al corte histórico del inventario. Los registros de pruebas son preliminares y requieren sus fuentes originales.
+
+
+## CAD centralizado
+
+- [Índice de modelos CAD, planos y referencias](CAD/README.md)
+- [Modelo de referencia GIM8108](CAD/GIM8108-48-3D-Model.STEP_motor.SLDASM)
