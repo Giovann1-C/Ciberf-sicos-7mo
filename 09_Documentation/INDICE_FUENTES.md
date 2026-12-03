@@ -56,3 +56,7 @@ Documentos posteriores al corte histórico del inventario. Los registros de prue
 - [Inventario comparativo y procedencia](../09_Documentation/integracion-tecnica/README.md)
 
 La documentación de control SYNC4 de noviembre corresponde a la etapa inicial; consultar la evolución TRJ y el workspace actual antes de citar.
+
+## Organización de activos
+
+- [Trazabilidad de CAD, mapa y videos](organizacion-activos.md)
