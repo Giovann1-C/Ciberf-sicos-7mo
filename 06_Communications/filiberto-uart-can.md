@@ -20,4 +20,4 @@ No reconstruir sintaxis SYNC4, bytes CAN ni terminadores por inferencia. IDs ló
 
 Registrar marcas temporales monotónicas, comando/respuesta, firmware/hash, estados, referencia y medida, incluidos fallos. Los servicios ROS no equivalen por sí solos a E-stop certificado.
 
-**Procedencia:** memoria técnica del 7/11/2026 y sesiones de integración del 10–21/11, contrastadas con el [README técnico del equipo](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md). No se repitieron ensayos ni se inspeccionó el código instalado. Los archivos y logs originales prevalecen sobre esta síntesis.
+**Procedencia:** memoria técnica del 7/11/2026 y sesiones de integración del 10–21/11, contrastadas con el [README técnico del equipo](../09_Documentation/datos-moma-articulo/README.md). No se repitieron ensayos ni se inspeccionó el código instalado. Los archivos y logs originales prevalecen sobre esta síntesis.

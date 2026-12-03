@@ -17,4 +17,4 @@ La postura de guardado se adoptó el 19/11. La configuración vertical de ceros 
 ## Pendientes
 CAD completo, planos, masas, centros de masa, tensores de inercia, longitudes entre ejes, ejes reales, análisis de torque, estabilidad y carga. Documentar interfaz de herramientas, rigidez, repetibilidad y cambio medido. Calibrar sensor y verificar agarres.
 
-**Procedencia:** memoria técnica del 7/11/2026 y sesiones de integración del 10–21/11, contrastadas con el [README técnico del equipo](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md). No se repitieron ensayos ni se inspeccionó el código instalado. Los archivos y logs originales prevalecen sobre esta síntesis.
+**Procedencia:** memoria técnica del 7/11/2026 y sesiones de integración del 10–21/11, contrastadas con el [README técnico del equipo](../09_Documentation/datos-moma-articulo/README.md). No se repitieron ensayos ni se inspeccionó el código instalado. Los archivos y logs originales prevalecen sobre esta síntesis.

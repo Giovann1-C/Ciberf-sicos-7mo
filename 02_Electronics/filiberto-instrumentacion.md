@@ -14,4 +14,4 @@ No deducir torque continuo, consumo, capacidad de carga ni voltajes a partir de 
 
 Recopilar esquema de potencia y señales, terminaciones CAN, fuentes del brazo y NUC, protecciones, tierra, conectores, pinout, fotos y datos de calibración. No publicar credenciales ni identificadores privados.
 
-**Procedencia:** memoria técnica del 7/11/2026 y sesiones de integración del 10–21/11, contrastadas con el [README técnico del equipo](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md). No se repitieron ensayos ni se inspeccionó el código instalado. Los archivos y logs originales prevalecen sobre esta síntesis.
+**Procedencia:** memoria técnica del 7/11/2026 y sesiones de integración del 10–21/11, contrastadas con el [README técnico del equipo](../09_Documentation/datos-moma-articulo/README.md). No se repitieron ensayos ni se inspeccionó el código instalado. Los archivos y logs originales prevalecen sobre esta síntesis.

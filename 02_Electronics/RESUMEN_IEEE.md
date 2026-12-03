@@ -7,8 +7,8 @@ Cuatro CHP 42GP-775, 24 V, i=49, 165 rpm de salida; dos RoboClaw 2×45 A, firmwa
 **Pendiente:** esquemático final, alimentación NUC/brazo, fichas técnicas verificadas, calibraciones, medición de ticks y consumo.
 
 ## Fuentes
-- [proyecto-reto/06-documentacion/datos-moma-articulo/README.md](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md)
-- [proyecto-reto/08-software/control/firmware-frdm-s32k344/docs/imu-bno055.md](../proyecto-reto/08-software/control/firmware-frdm-s32k344/docs/imu-bno055.md)
-- [proyecto-reto/08-software/control/firmware-frdm-s32k344/docs/hechos-frdm-a-s32k344.md](../proyecto-reto/08-software/control/firmware-frdm-s32k344/docs/hechos-frdm-a-s32k344.md)
-- [proyecto-reto/02-proveeduria/catalogo-materiales.csv](../proyecto-reto/02-proveeduria/catalogo-materiales.csv)
+- [09_Documentation/datos-moma-articulo/README.md](../09_Documentation/datos-moma-articulo/README.md)
+- [03_Embedded/AMR/control/firmware-frdm-s32k344/docs/imu-bno055.md](../03_Embedded/AMR/control/firmware-frdm-s32k344/docs/imu-bno055.md)
+- [03_Embedded/AMR/control/firmware-frdm-s32k344/docs/hechos-frdm-a-s32k344.md](../03_Embedded/AMR/control/firmware-frdm-s32k344/docs/hechos-frdm-a-s32k344.md)
+- [11_PMI/02-proveeduria/catalogo-materiales.csv](../11_PMI/02-proveeduria/catalogo-materiales.csv)
 - [Índice de fuentes](INDICE_FUENTES.md)

@@ -7,9 +7,9 @@ Los ensayos de 3/10 y los CSV de banco de 6–7/11 tienen montajes y controlador
 **Pendiente:** conservar CSV originales y condiciones, calcular métricas con resolución real del encoder, generar gráficas, distinguir FEA V6 de prueba física y medir ciclo integrado.
 
 ## Fuentes
-- [proyecto-reto/06-documentacion/datos-moma-articulo/README.md](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md)
-- [proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/README.md](../proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/README.md)
-- [proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/README.md](../proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/README.md)
-- [proyecto-reto/04-fabricacion/simulacion/rueda-mecanum-simulacion-fea.md](../proyecto-reto/04-fabricacion/simulacion/rueda-mecanum-simulacion-fea.md)
-- [proyecto-reto/08-software/navegacion/seguimiento-fases.md](../proyecto-reto/08-software/navegacion/seguimiento-fases.md)
+- [09_Documentation/datos-moma-articulo/README.md](../09_Documentation/datos-moma-articulo/README.md)
+- [03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/README.md](../03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/README.md)
+- [03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/README.md](../03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/README.md)
+- [01_Mechanical/Fabricacion/simulacion/rueda-mecanum-simulacion-fea.md](../01_Mechanical/Fabricacion/simulacion/rueda-mecanum-simulacion-fea.md)
+- [04_ROS2/AMR_historico/navegacion/seguimiento-fases.md](../04_ROS2/AMR_historico/navegacion/seguimiento-fases.md)
 - [Índice de fuentes](INDICE_FUENTES.md)

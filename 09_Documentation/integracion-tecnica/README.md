@@ -36,3 +36,5 @@ No se declara que todo el repositorio haya sido revisado línea por línea: se i
 ## Actualización posterior: organización de activos
 
 El inventario comparativo CSV registra las rutas en el commit de partida, no la ubicación actual de todos los archivos. Consultar [organización de CAD, mapas y videos](../organizacion-activos.md) para las nuevas ubicaciones. Se recuperaron la vista PNG del mapa y el modelo de referencia GIM8108; se movieron dos ZIP CAD ya existentes y seis videos desde la raíz, sin cambiar sus bytes.
+
+> Actualización posterior: la gestión original se redistribuyó en las áreas técnicas y `11_PMI/`. Consultar el [registro de reorganización](../reorganizacion-pmi.md). Las referencias anteriores describen el corte histórico de este documento.

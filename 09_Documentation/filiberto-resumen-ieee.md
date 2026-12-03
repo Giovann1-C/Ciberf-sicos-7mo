@@ -18,4 +18,4 @@ Se reporta efector intercambiable con dedos flexibles y sensor resistivo; la opc
 - [Trazabilidad](filiberto-trazabilidad-versiones.md)
 - [Evidencias pendientes](../10_Evidence/filiberto-evidencias-pendientes.md)
 
-Borrador basado en memoria técnica del 7/11, historial de integración 10–21/11 y [README del equipo](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md). No se repitieron pruebas. Mantener el artículo IEEE Journal en un único main.tex de máximo 15 páginas, con anexos por commit.
+Borrador basado en memoria técnica del 7/11, historial de integración 10–21/11 y [README del equipo](../09_Documentation/datos-moma-articulo/README.md). No se repitieron pruebas. Mantener el artículo IEEE Journal en un único main.tex de máximo 15 páginas, con anexos por commit.

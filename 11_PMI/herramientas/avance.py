@@ -3,14 +3,14 @@
 
 Flujo:
   1. git pull del repo del equipo
-  2. recorre los archivos y los cruza contra sistema/evidencias.json
+  2. recorre los archivos y los cruza contra 11_PMI/herramientas/evidencias.json
   3. reporta qué tareas del tablero pasarían a "en curso" o "hecha"
   4. con --aplicar, actualiza el tablero local (luego hay que republicarlo)
 
 Uso:
-  python sistema/avance.py                 solo reporta, no toca nada
-  python sistema/avance.py --aplicar       actualiza el tablero
-  python sistema/avance.py --sin-pull      no baja del remoto (trabaja con lo local)
+  python 11_PMI/herramientas/avance.py                 solo reporta, no toca nada
+  python 11_PMI/herramientas/avance.py --aplicar       actualiza el tablero
+  python 11_PMI/herramientas/avance.py --sin-pull      no baja del remoto (trabaja con lo local)
 
 Marca en HECHA (2) solo lo que tiene evidencia clara. Lo dudoso lo deja en
 EN CURSO (1) y lo enlista aparte para que lo revise una persona.
@@ -18,17 +18,17 @@ EN CURSO (1) y lo enlista aparte para que lo revise una persona.
 import os, sys, re, csv, json, io, unicodedata, subprocess, datetime
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-REPO = r"C:\Users\rodri\Documents\GitHub\Ciberf-sicos-7mo"
-TABLERO = os.path.join(RAIZ, "proyecto-reto", "06-documentacion", "tablero-avance.html")
-MAPA = os.path.join(RAIZ, "sistema", "evidencias.json")
-BITACORA = os.path.join(RAIZ, "proyecto-reto", "05-calidad", "bitacora-evidencias.md")
+REPO = os.path.dirname(RAIZ)
+TABLERO = os.path.join(RAIZ, "06-documentacion", "tablero-avance.html")
+MAPA = os.path.join(RAIZ, "herramientas", "evidencias.json")
+BITACORA = os.path.join(RAIZ, "05-calidad", "bitacora-evidencias.md")
 
 # Archivos que ya existían al crear el tablero: no cuentan como evidencia nueva
 BASE = {
     "readme.md", ".gitignore",
-    "proyecto-reto/06-documentacion/tablero-avance.html",
-    "proyecto-reto/06-documentacion/diagrama-celda.html",
-    "proyecto-reto/06-documentacion/readme.md",
+    "11_pmi/06-documentacion/tablero-avance.html",
+    "11_pmi/06-documentacion/diagrama-celda.html",
+    "11_pmi/06-documentacion/readme.md",
 }
 IGNORAR_DIR = {".git", "node_modules", "__pycache__"}
 
@@ -84,7 +84,7 @@ def archivos_repo():
 
 # --------------------------------------------------------------- reglas
 def regla_bom_sin_pendientes(_):
-    ruta = os.path.join(REPO, "proyecto-reto", "02-proveeduria", "catalogo-materiales.csv")
+    ruta = os.path.join(RAIZ, "02-proveeduria", "catalogo-materiales.csv")
     if not os.path.exists(ruta):
         return None, "no hay catalogo"
     with io.open(ruta, encoding="utf-8") as f:
@@ -98,7 +98,7 @@ def regla_bom_sin_pendientes(_):
 
 
 def regla_po_criticas(_):
-    ruta = os.path.join(REPO, "proyecto-reto", "03-compras", "registro-po.csv")
+    ruta = os.path.join(RAIZ, "03-compras", "registro-po.csv")
     if not os.path.exists(ruta):
         return None, "no hay registro de PO"
     with io.open(ruta, encoding="utf-8") as f:
@@ -126,6 +126,9 @@ REGLAS = {
 
 def main():
     aplicar = "--aplicar" in sys.argv
+    if aplicar:
+        print("Tablero PMI histórico: la actualización automática está suspendida hasta revisar los criterios de evidencia.")
+        return 1
 
     if "--sin-pull" not in sys.argv:
         print("=== Bajando del repositorio del equipo ===")
@@ -204,7 +207,7 @@ def main():
     if not aplicar:
         if subir or revisar:
             print("Esto fue solo un reporte. Para aplicarlo:")
-            print("  python sistema/avance.py --aplicar --sin-pull")
+            print("  python 11_PMI/herramientas/avance.py --aplicar --sin-pull")
         return 0
 
     for tid, n, ant, nue, mot in subir + revisar:
@@ -220,7 +223,7 @@ def main():
         if not existe:
             f.write("# Bitacora de evidencias\n\n")
             f.write("Registro automatico de que archivo del repositorio movio que tarea.\n")
-            f.write("Generado por `sistema/avance.py`.\n\n")
+            f.write("Generado por `11_PMI/herramientas/avance.py`.\n\n")
         f.write("\n## %s\n\n" % datetime.date.today().isoformat())
         f.write("| Tarea | ID | Estado | Evidencia |\n|---|---|---|---|\n")
         for tid, n, ant, nue, mot in subir + revisar:

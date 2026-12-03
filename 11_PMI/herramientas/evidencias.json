@@ -1,11 +1,11 @@
 {
   "_leeme": [
     "Mapa de evidencias: qué archivo del repositorio demuestra qué tarea del tablero.",
-    "Las claves son los IDs de tarea del tablero (proyecto-reto/06-documentacion/tablero-avance.html).",
+    "Las claves son los IDs de tarea del tablero (11_PMI/06-documentacion/tablero-avance.html).",
     "Cada 'p' es una lista de fragmentos que se buscan en la RUTA del archivo, sin acentos",
     "y en minúsculas. Si alguno aparece, la tarea cuenta con evidencia.",
     "'min' exige ese número de archivos distintos (por defecto 1).",
-    "'regla' activa una comprobación especial programada en sistema/avance.py.",
+    "'regla' activa una comprobación especial programada en 11_PMI/herramientas/avance.py.",
     "Agrega o corrige patrones libremente: es un archivo de texto, no hay que tocar código."
   ],
 

@@ -39,3 +39,5 @@ Corte remoto: `b785f5a0821b18453203ffe507880313fb19461e`, 375 archivos. Rama de 
 Inventario remoto, índices temáticos y síntesis de documentación técnica revisada previamente. No es una auditoría funcional línea por línea, ni certificación de seguridad, ni validación de SolidWorks o firmware. Los resúmenes son borradores para revisión del equipo.
 
 No ejecutar herramientas de actualización del tablero antes de revisar sus patrones de evidencia.
+
+> Actualización posterior: la gestión original se redistribuyó en las áreas técnicas y `11_PMI/`. Consultar el [registro de reorganización](reorganizacion-pmi.md). Las referencias anteriores describen el corte histórico de este documento.

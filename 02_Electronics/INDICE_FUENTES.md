@@ -4,18 +4,18 @@ Corte del inventario: commit `b785f5a0821b18453203ffe507880313fb19461e`. Se enla
 
 | Archivo de origen | Tratamiento |
 |---|---|
-| [proyecto-reto/02-proveeduria/catalogo-materiales.csv](../proyecto-reto/02-proveeduria/catalogo-materiales.csv) | Conservar en origen; consultar y verificar vigencia |
-| [proyecto-reto/02-proveeduria/fichas/INT-COM-SBC-ROS2/README.md](../proyecto-reto/02-proveeduria/fichas/INT-COM-SBC-ROS2/README.md) | Conservar en origen; consultar y verificar vigencia |
-| [proyecto-reto/02-proveeduria/fichas/INT-MIC-FRDM-S32K344/README.md](../proyecto-reto/02-proveeduria/fichas/INT-MIC-FRDM-S32K344/README.md) | Conservar en origen; consultar y verificar vigencia |
-| [proyecto-reto/02-proveeduria/fichas/MEC-INS-ROSCADO-LOTE/README.md](../proyecto-reto/02-proveeduria/fichas/MEC-INS-ROSCADO-LOTE/README.md) | Conservar en origen; consultar y verificar vigencia |
-| [proyecto-reto/02-proveeduria/fichas/MEC-SOL-AL6061-025X4/README.md](../proyecto-reto/02-proveeduria/fichas/MEC-SOL-AL6061-025X4/README.md) | Conservar en origen; consultar y verificar vigencia |
-| [proyecto-reto/02-proveeduria/fichas/MEC-SOL-AL6061-025X6/README.md](../proyecto-reto/02-proveeduria/fichas/MEC-SOL-AL6061-025X6/README.md) | Conservar en origen; consultar y verificar vigencia |
-| [proyecto-reto/02-proveeduria/fichas/MEC-SOL-AL6061-050X4/README.md](../proyecto-reto/02-proveeduria/fichas/MEC-SOL-AL6061-050X4/README.md) | Conservar en origen; consultar y verificar vigencia |
-| [proyecto-reto/02-proveeduria/fichas/MEC-SOP-ESQUINA-LOTE/README.md](../proyecto-reto/02-proveeduria/fichas/MEC-SOP-ESQUINA-LOTE/README.md) | Conservar en origen; consultar y verificar vigencia |
-| [proyecto-reto/02-proveeduria/fichas/MEC-TUB-AC-CAL18-LOTE/README.md](../proyecto-reto/02-proveeduria/fichas/MEC-TUB-AC-CAL18-LOTE/README.md) | Conservar en origen; consultar y verificar vigencia |
-| [proyecto-reto/06-documentacion/datos-moma-articulo/README.md](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md) | Conservar en origen; consultar y verificar vigencia |
-| [proyecto-reto/08-software/control/firmware-frdm-s32k344/docs/hechos-frdm-a-s32k344.md](../proyecto-reto/08-software/control/firmware-frdm-s32k344/docs/hechos-frdm-a-s32k344.md) | Conservar en origen; consultar y verificar vigencia |
-| [proyecto-reto/08-software/control/firmware-frdm-s32k344/docs/imu-bno055.md](../proyecto-reto/08-software/control/firmware-frdm-s32k344/docs/imu-bno055.md) | Conservar en origen; consultar y verificar vigencia |
+| [11_PMI/02-proveeduria/catalogo-materiales.csv](../11_PMI/02-proveeduria/catalogo-materiales.csv) | Conservar en origen; consultar y verificar vigencia |
+| [11_PMI/02-proveeduria/fichas/INT-COM-SBC-ROS2/README.md](../11_PMI/02-proveeduria/fichas/INT-COM-SBC-ROS2/README.md) | Conservar en origen; consultar y verificar vigencia |
+| [11_PMI/02-proveeduria/fichas/INT-MIC-FRDM-S32K344/README.md](../11_PMI/02-proveeduria/fichas/INT-MIC-FRDM-S32K344/README.md) | Conservar en origen; consultar y verificar vigencia |
+| [11_PMI/02-proveeduria/fichas/MEC-INS-ROSCADO-LOTE/README.md](../11_PMI/02-proveeduria/fichas/MEC-INS-ROSCADO-LOTE/README.md) | Conservar en origen; consultar y verificar vigencia |
+| [11_PMI/02-proveeduria/fichas/MEC-SOL-AL6061-025X4/README.md](../11_PMI/02-proveeduria/fichas/MEC-SOL-AL6061-025X4/README.md) | Conservar en origen; consultar y verificar vigencia |
+| [11_PMI/02-proveeduria/fichas/MEC-SOL-AL6061-025X6/README.md](../11_PMI/02-proveeduria/fichas/MEC-SOL-AL6061-025X6/README.md) | Conservar en origen; consultar y verificar vigencia |
+| [11_PMI/02-proveeduria/fichas/MEC-SOL-AL6061-050X4/README.md](../11_PMI/02-proveeduria/fichas/MEC-SOL-AL6061-050X4/README.md) | Conservar en origen; consultar y verificar vigencia |
+| [11_PMI/02-proveeduria/fichas/MEC-SOP-ESQUINA-LOTE/README.md](../11_PMI/02-proveeduria/fichas/MEC-SOP-ESQUINA-LOTE/README.md) | Conservar en origen; consultar y verificar vigencia |
+| [11_PMI/02-proveeduria/fichas/MEC-TUB-AC-CAL18-LOTE/README.md](../11_PMI/02-proveeduria/fichas/MEC-TUB-AC-CAL18-LOTE/README.md) | Conservar en origen; consultar y verificar vigencia |
+| [09_Documentation/datos-moma-articulo/README.md](../09_Documentation/datos-moma-articulo/README.md) | Conservar en origen; consultar y verificar vigencia |
+| [03_Embedded/AMR/control/firmware-frdm-s32k344/docs/hechos-frdm-a-s32k344.md](../03_Embedded/AMR/control/firmware-frdm-s32k344/docs/hechos-frdm-a-s32k344.md) | Conservar en origen; consultar y verificar vigencia |
+| [03_Embedded/AMR/control/firmware-frdm-s32k344/docs/imu-bno055.md](../03_Embedded/AMR/control/firmware-frdm-s32k344/docs/imu-bno055.md) | Conservar en origen; consultar y verificar vigencia |
 
 [Resumen IEEE](RESUMEN_IEEE.md) · [Inventario general](../09_Documentation/inventario-repositorio.csv)
 
@@ -25,3 +25,8 @@ Corte del inventario: commit `b785f5a0821b18453203ffe507880313fb19461e`. Se enla
 - [Síntesis IEEE del brazo](../09_Documentation/filiberto-resumen-ieee.md)
 
 Documentos posteriores al corte histórico del inventario. Los registros de pruebas son preliminares y requieren sus fuentes originales.
+
+## Material técnico recuperado de PMI
+
+- [BOM y antecedentes de proveeduría](bom-y-proveeduria.md)
+- [Arquitectura de cómputo inicial](arquitectura-computo-diseno-inicial.md)

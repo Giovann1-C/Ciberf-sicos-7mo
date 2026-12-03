@@ -7,6 +7,6 @@ No se identificó un proyecto PLC, exportación Optix, programa Kinova/UR3 o con
 **Pendiente:** programas autorizados, mapa de tags, estados, coordenadas, versiones, diagramas y logs de ciclo. Documentar interbloqueos; no afirmar que están validados.
 
 ## Fuentes
-- [proyecto-reto/06-documentacion/datos-moma-articulo/README.md](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md)
-- [proyecto-reto/06-documentacion/diagrama-celda.html](../proyecto-reto/06-documentacion/diagrama-celda.html)
+- [09_Documentation/datos-moma-articulo/README.md](../09_Documentation/datos-moma-articulo/README.md)
+- [11_PMI/06-documentacion/diagrama-celda.html](../11_PMI/06-documentacion/diagrama-celda.html)
 - [Índice de fuentes](INDICE_FUENTES.md)

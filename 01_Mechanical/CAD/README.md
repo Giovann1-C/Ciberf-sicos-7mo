@@ -9,8 +9,8 @@
 Se preservan los contenidos binarios por hash. No se han abierto los ensamblajes en SolidWorks ni comprobado referencias externas, dimensiones, versión física o completitud de Pack and Go. Un .SLDASM por sí solo puede requerir piezas externas. Se conserva el CAD operativo de ROS en sus paquetes, las mallas y los archivos de manufactura en su ubicación original.
 
 ## Recursos relacionados
-- [Vistas CAD y FEA del artículo](../../proyecto-reto/06-documentacion/datos-moma-articulo/imagenes-cad/)
-- [Planos DXF y manufactura](../../proyecto-reto/04-fabricacion/)
+- [Vistas CAD y FEA del artículo](../../10_Evidence/CAD_y_FEA/)
+- [Planos DXF y manufactura](../../01_Mechanical/Fabricacion/)
 - [Mallas del brazo](../../MOMA_FILI/src/moma_arm_description/meshes/)
 - [Mallas del chasis](../../MOMA_FILI/src/moma_chassis_description/meshes/)
 - [Índice de mecánica](../INDICE_FUENTES.md)

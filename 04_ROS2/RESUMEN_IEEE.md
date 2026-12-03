@@ -7,8 +7,8 @@ El README de 30/11 reporta Intel NUC Ubuntu 24.04, ROS 2 Jazzy, Nav2 MPPI omnidi
 **Pendiente:** subir versión de NUC realmente ejecutada, mapas reales, rosbag/logs, parámetros Nav2/EKF, URDF y MoveIt del brazo, pruebas reproducibles. La documentación anterior menciona S32K312; etiquetarla histórica.
 
 ## Fuentes
-- [proyecto-reto/06-documentacion/datos-moma-articulo/README.md](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md)
-- [proyecto-reto/08-software/navegacion/seguimiento-fases.md](../proyecto-reto/08-software/navegacion/seguimiento-fases.md)
-- [proyecto-reto/08-software/navegacion/guia-nuc-ros2.md](../proyecto-reto/08-software/navegacion/guia-nuc-ros2.md)
-- [proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/cad/README.md](../proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/cad/README.md)
+- [09_Documentation/datos-moma-articulo/README.md](../09_Documentation/datos-moma-articulo/README.md)
+- [04_ROS2/AMR_historico/navegacion/seguimiento-fases.md](../04_ROS2/AMR_historico/navegacion/seguimiento-fases.md)
+- [04_ROS2/AMR_historico/navegacion/guia-nuc-ros2.md](../04_ROS2/AMR_historico/navegacion/guia-nuc-ros2.md)
+- [04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/cad/README.md](../04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/cad/README.md)
 - [Índice de fuentes](INDICE_FUENTES.md)

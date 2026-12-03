@@ -7,6 +7,6 @@ El README del 30/11 reporta YOLO11n ONNX en CPU y cámara C270 para localizar pi
 **Pendiente:** código/modelo autorizado, dataset, procedencia, calibración, métricas, criterios pass/fail, perfiles y método de transferencia de coordenadas. No atribuir resultados de entrenamiento inexistentes.
 
 ## Fuentes
-- [proyecto-reto/06-documentacion/datos-moma-articulo/README.md](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md)
-- [proyecto-reto/08-software/vision/README.md](../proyecto-reto/08-software/vision/README.md)
+- [09_Documentation/datos-moma-articulo/README.md](../09_Documentation/datos-moma-articulo/README.md)
+- [07_Perception/Diseno_historico/README.md](../07_Perception/Diseno_historico/README.md)
 - [Índice de fuentes](INDICE_FUENTES.md)
