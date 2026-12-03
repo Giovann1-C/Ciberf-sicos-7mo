@@ -103,7 +103,7 @@ Actualizado el mismo día con lo que corre en el robot real (software de la NUC 
 3. **Maquinado CNC** de 5 eslabones del brazo en una **Haas VF-3** (OF-2026-BRZ-001…005).
 4. **Corte de placas** (MDF / acrílico) a partir de DXF.
 
-## 11. Cálculos y simulaciones (archivos en `proyecto-reto/04-fabricacion/simulacion/`)
+## 11. Cálculos y simulaciones (archivos en `01_Mechanical/Fabricacion/simulacion/`)
 - **Memoria de cargas.** W = 35·9.81 = 343 N. Por rueda: 85.8 N. En el peor rodillo: F = 85.8·K_d·K_r.
 - **Par.** Límite por patinado T = μ·N·r = 0.4·85.8·0.0762 = 2.6 N·m. Par de diseño: 3.0 N·m.
 - **Capacidad estimada por elemento.** Alojamiento del eje, flexión del eje, contacto de Hertz, PV del buje, hexágono y tornillos.
@@ -129,10 +129,10 @@ Actualizado el mismo día con lo que corre en el robot real (software de la NUC 
 - **LiFePO4 de 24 V:** es la tensión nominal de los motores y de los RoboClaw. La entregó el socio formador.
 
 ## 13. Archivos
-- `imagenes-cad/`: 5 vistas del ensamble completo (isométrica, trimétrica, frente, lateral, planta), exportadas de SolidWorks.
+- [CAD y FEA](../../10_Evidence/CAD_y_FEA/): 5 vistas del ensamble completo (isométrica, trimétrica, frente, lateral, planta), exportadas de SolidWorks.
 - CAD: `Documents\CAD_y_Diseno\solid\7° semestre\AMR\AMR_COMPLETO.SLDASM`. Para compartirlo hay que hacer **Pack and Go** en SolidWorks (499 componentes).
 - Planos: solo existen `Brazo4_1_fab.SLDDRW` y los DXF de corte (bases, cubiertas, soportes de la NUC y de los reguladores, fixtures). ⏳ No hay plano general ni del chasis.
-- Simulación: `Mecanum_wheel\Simulacion_rueda_V6\imagenes\comparacion_estudio_1..3.png` y los .md de `04-fabricacion/simulacion/`.
+- Simulación: `Mecanum_wheel\Simulacion_rueda_V6\imagenes\comparacion_estudio_1..3.png` y los .md de [simulaciones](../../01_Mechanical/Fabricacion/simulacion/).
 - Fotos de fabricación: ⏳ no hay en el repo.
 - Fichas técnicas: ⏳ no hay de motores, RoboClaw ni batería. Solo está el manual de la FRDM (UM12406).
 

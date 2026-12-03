@@ -19,3 +19,6 @@ Documentación histórica de Project Management del equipo (PMI/PMBOK). El plan 
 El plan original mezcla diseño, presupuesto y gestión; se mantiene íntegro como fuente y sus seis subsecciones técnicas se recuperan en las áreas 01, 02, 03, 04, 05 y 07. El BOM administrativo se conserva aquí para el ERP; la información técnica se enlaza desde electrónica. No se recalculan presupuestos ni se cierran tareas a partir de nombres de archivos.
 
 **Herramientas antiguas:** no ejecutar la actualización automática del tablero hasta revisar patrones y estados: el nombre de un archivo no demuestra un resultado. Las rutas de ERP se adaptan a la estructura actual; la gestión cotidiana continúa por Issues/PR. Consultar [manual histórico](README-historico.md).
+
+
+La opción `--aplicar` del actualizador de tablero se ha suspendido deliberadamente para evitar cierres automáticos incorrectos. Se puede consultar el tablero existente sin modificarlo. Los cambios de ruta del ERP y del script de avance no han sido probados en ejecución.

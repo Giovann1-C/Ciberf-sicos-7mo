@@ -2,17 +2,17 @@
 """ERP del Reto: codigos de material, ordenes de compra (PO), ordenes de
 fabricacion (OF) y hojas viajeras. Formato identico a las plantillas del profe.
 
-  python sistema/erp.py estado
-  python sistema/erp.py material --categoria MECANICA --tipo Rueda --parte MEC-100 \
+  python 11_PMI/herramientas/erp.py estado
+  python 11_PMI/herramientas/erp.py material --categoria MECANICA --tipo Rueda --parte MEC-100 \
          --desc "Rueda mecanum 100mm" --marca Nexus --costo 1800 --lead 3 --sub AMR
-  python sistema/erp.py po --proveedor "Nexus Robot" --contacto "Ventas" \
+  python 11_PMI/herramientas/erp.py po --proveedor "Nexus Robot" --contacto "Ventas" \
          --email ventas@nexus.com --items "MEC-RUE-MECANUM-100:4,INS-LID-2D-360:1"
-  python sistema/erp.py of --parte "AMR Mecanum" --cantidad 1 --entrega 2026-10-18
+  python 11_PMI/herramientas/erp.py of --parte "AMR Mecanum" --cantidad 1 --entrega 2026-10-18
 """
 import os, sys, csv, argparse, datetime, unicodedata
 
 RAIZ   = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-PROY   = os.path.join(RAIZ, "proyecto-reto")
+PROY   = RAIZ
 CAT    = os.path.join(PROY, "02-proveeduria", "catalogo-materiales.csv")
 ORD    = os.path.join(PROY, "03-compras", "ordenes")
 REG_PO = os.path.join(PROY, "03-compras", "registro-po.csv")
@@ -121,7 +121,7 @@ def cmd_actualizar(a):
             break
     if fila is None:
         print("No existe el codigo %s" % a.codigo)
-        print("Revisa la lista con: python sistema/erp.py estado")
+        print("Revisa la lista con: python 11_PMI/herramientas/erp.py estado")
         return 1
 
     cambios = []
@@ -135,7 +135,7 @@ def cmd_actualizar(a):
 
     if not cambios:
         print("No indicaste nada que cambiar. Ejemplo:")
-        print('  python sistema/erp.py actualizar --codigo %s --proveedor "Nexus" --costo 1750 --lead 3' % a.codigo)
+        print('  python 11_PMI/herramientas/erp.py actualizar --codigo %s --proveedor "Nexus" --costo 1750 --lead 3' % a.codigo)
         return 1
 
     guardar_catalogo(filas)
