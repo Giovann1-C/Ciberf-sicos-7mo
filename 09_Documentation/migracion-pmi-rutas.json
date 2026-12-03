@@ -1,0 +1,2532 @@
+{
+  "base": "4905f96990354df1a20e8c81b09beedc7527e59a",
+  "moves": [
+    {
+      "old": "herramientas/avance.py",
+      "new": "11_PMI/herramientas/avance.py",
+      "sha": "035b43222a3f8dfd305af7dd533310f079acd81b",
+      "mode": "100644",
+      "size": 9335
+    },
+    {
+      "old": "herramientas/erp.py",
+      "new": "11_PMI/herramientas/erp.py",
+      "sha": "7c7290bcab9d2b4357c4b0c3f36471aa8b640607",
+      "mode": "100644",
+      "size": 21240
+    },
+    {
+      "old": "herramientas/evidencias.json",
+      "new": "11_PMI/herramientas/evidencias.json",
+      "sha": "83e07f763abb635803980a051dbc47079934201b",
+      "mode": "100644",
+      "size": 5463
+    },
+    {
+      "old": "herramientas/generar-presentacion.py",
+      "new": "11_PMI/herramientas/generar-presentacion.py",
+      "sha": "5c7db292ce0a2829e369f448e7482419c31acdf1",
+      "mode": "100644",
+      "size": 28483
+    },
+    {
+      "old": "proyecto-reto/01-planeacion/Carta-Proyecto-Automatizacion-CNC.docx",
+      "new": "11_PMI/01-planeacion/Carta-Proyecto-Automatizacion-CNC.docx",
+      "sha": "3410cbd01fe272fbabcc0eb0e15b61a24c117f25",
+      "mode": "100644",
+      "size": 39359
+    },
+    {
+      "old": "proyecto-reto/01-planeacion/Carta-Proyecto-Automatizacion-CNC.pdf",
+      "new": "11_PMI/01-planeacion/Carta-Proyecto-Automatizacion-CNC.pdf",
+      "sha": "5d72e27a4252a854dc506742786a3749da507155",
+      "mode": "100644",
+      "size": 84369
+    },
+    {
+      "old": "proyecto-reto/01-planeacion/carta-proyecto.md",
+      "new": "11_PMI/01-planeacion/carta-proyecto.md",
+      "sha": "8423ab596600bc52a38eaf350ae3c17b0137905d",
+      "mode": "100644",
+      "size": 6649
+    },
+    {
+      "old": "proyecto-reto/01-planeacion/plan-de-trabajo.md",
+      "new": "11_PMI/01-planeacion/plan-de-trabajo.md",
+      "sha": "35339aa203a9c312ba3d904801822f0be007f38f",
+      "mode": "100644",
+      "size": 7194
+    },
+    {
+      "old": "proyecto-reto/01-planeacion/pmi-plan-direccion-proyecto.md",
+      "new": "11_PMI/01-planeacion/pmi-plan-direccion-proyecto.md",
+      "sha": "2fd88896e3dea86d29b8f31d0711803eec36ae84",
+      "mode": "100644",
+      "size": 31619
+    },
+    {
+      "old": "proyecto-reto/01-planeacion/preguntas-socio-formador.md",
+      "new": "11_PMI/01-planeacion/preguntas-socio-formador.md",
+      "sha": "665555d238706af8e122017f47e1de1358247b98",
+      "mode": "100644",
+      "size": 12488
+    },
+    {
+      "old": "proyecto-reto/02-proveeduria/catalogo-materiales.csv",
+      "new": "11_PMI/02-proveeduria/catalogo-materiales.csv",
+      "sha": "7ec1b67b3102e701121143007116c5ec47e54f9a",
+      "mode": "100644",
+      "size": 4932
+    },
+    {
+      "old": "proyecto-reto/02-proveeduria/fichas/INT-COM-SBC-ROS2/README.md",
+      "new": "11_PMI/02-proveeduria/fichas/INT-COM-SBC-ROS2/README.md",
+      "sha": "eed85e079eea5ecbd684564fecb16eb1f9fb981d",
+      "mode": "100644",
+      "size": 512
+    },
+    {
+      "old": "proyecto-reto/02-proveeduria/fichas/INT-MIC-FRDM-S32K344/README.md",
+      "new": "11_PMI/02-proveeduria/fichas/INT-MIC-FRDM-S32K344/README.md",
+      "sha": "e15195ad10d8b86ab9370fbe9f366727110e5631",
+      "mode": "100644",
+      "size": 479
+    },
+    {
+      "old": "proyecto-reto/02-proveeduria/fichas/MEC-INS-ROSCADO-LOTE/README.md",
+      "new": "11_PMI/02-proveeduria/fichas/MEC-INS-ROSCADO-LOTE/README.md",
+      "sha": "8e3c2668b13eaa76346a972460a2d3f3c2739a50",
+      "mode": "100644",
+      "size": 436
+    },
+    {
+      "old": "proyecto-reto/02-proveeduria/fichas/MEC-SOL-AL6061-025X4/README.md",
+      "new": "11_PMI/02-proveeduria/fichas/MEC-SOL-AL6061-025X4/README.md",
+      "sha": "6a2b496a07ad1e711efb8f13671c4f5a747d1588",
+      "mode": "100644",
+      "size": 2111
+    },
+    {
+      "old": "proyecto-reto/02-proveeduria/fichas/MEC-SOL-AL6061-025X6/README.md",
+      "new": "11_PMI/02-proveeduria/fichas/MEC-SOL-AL6061-025X6/README.md",
+      "sha": "07f4d1efdd9d253ae117b65a4be9a8040daac46f",
+      "mode": "100644",
+      "size": 1716
+    },
+    {
+      "old": "proyecto-reto/02-proveeduria/fichas/MEC-SOL-AL6061-050X4/README.md",
+      "new": "11_PMI/02-proveeduria/fichas/MEC-SOL-AL6061-050X4/README.md",
+      "sha": "9e0b809556ee5a9591cf2d21c30cd20dbfc8fbb2",
+      "mode": "100644",
+      "size": 1638
+    },
+    {
+      "old": "proyecto-reto/02-proveeduria/fichas/MEC-SOP-ESQUINA-LOTE/README.md",
+      "new": "11_PMI/02-proveeduria/fichas/MEC-SOP-ESQUINA-LOTE/README.md",
+      "sha": "61de9079d84ec9e83fea429f913bd1bd995da0ba",
+      "mode": "100644",
+      "size": 451
+    },
+    {
+      "old": "proyecto-reto/02-proveeduria/fichas/MEC-TUB-AC-CAL18-LOTE/README.md",
+      "new": "11_PMI/02-proveeduria/fichas/MEC-TUB-AC-CAL18-LOTE/README.md",
+      "sha": "1dab72d9587e8dd42265075418647a244b4ec357",
+      "mode": "100644",
+      "size": 436
+    },
+    {
+      "old": "proyecto-reto/03-compras/como-emitir-una-orden.md",
+      "new": "11_PMI/03-compras/como-emitir-una-orden.md",
+      "sha": "bab42374ff80137bddc86d96ab6da87fe6049f5b",
+      "mode": "100644",
+      "size": 6613
+    },
+    {
+      "old": "proyecto-reto/03-compras/ordenes/OC-2026-001_Slamtec-distribuidor-MX.xlsx",
+      "new": "11_PMI/03-compras/ordenes/OC-2026-001_Slamtec-distribuidor-MX.xlsx",
+      "sha": "5153523f040ec95543db7c4d69f47477fa181162",
+      "mode": "100644",
+      "size": 5867
+    },
+    {
+      "old": "proyecto-reto/03-compras/ordenes/OC-2026-002_NXP.xlsx",
+      "new": "11_PMI/03-compras/ordenes/OC-2026-002_NXP.xlsx",
+      "sha": "ec3d0027c669213d06f764cd7a48adf95364c0c3",
+      "mode": "100644",
+      "size": 5820
+    },
+    {
+      "old": "proyecto-reto/03-compras/ordenes/OC-2026-003_NXP.xlsx",
+      "new": "11_PMI/03-compras/ordenes/OC-2026-003_NXP.xlsx",
+      "sha": "4bc45efa2f5f284950cd855a581d5edd3dc77eb3",
+      "mode": "100644",
+      "size": 5846
+    },
+    {
+      "old": "proyecto-reto/03-compras/ordenes/OC-2026-004_Amazon.xlsx",
+      "new": "11_PMI/03-compras/ordenes/OC-2026-004_Amazon.xlsx",
+      "sha": "c7d373724caeb36de543efa0b96c117dc5ccf6d4",
+      "mode": "100644",
+      "size": 5764
+    },
+    {
+      "old": "proyecto-reto/03-compras/ordenes/OC-2026-005_Metales-MarChina.xlsx",
+      "new": "11_PMI/03-compras/ordenes/OC-2026-005_Metales-MarChina.xlsx",
+      "sha": "5aa16b90b60f398ee40ff27e4973a6ff0195731c",
+      "mode": "100644",
+      "size": 5847
+    },
+    {
+      "old": "proyecto-reto/03-compras/ordenes/OC-2026-006_Marsa.xlsx",
+      "new": "11_PMI/03-compras/ordenes/OC-2026-006_Marsa.xlsx",
+      "sha": "86a04a445714e20f3057fa5ff6a1110382ab1c33",
+      "mode": "100644",
+      "size": 5767
+    },
+    {
+      "old": "proyecto-reto/03-compras/ordenes/OC-2026-007_Amazon.xlsx",
+      "new": "11_PMI/03-compras/ordenes/OC-2026-007_Amazon.xlsx",
+      "sha": "80965982c6f24122817f70ebadb1871915953352",
+      "mode": "100644",
+      "size": 5798
+    },
+    {
+      "old": "proyecto-reto/03-compras/ordenes/OC-2026-008_Metales-MarChina.xlsx",
+      "new": "11_PMI/03-compras/ordenes/OC-2026-008_Metales-MarChina.xlsx",
+      "sha": "1252af42ddc2457f6a12885a9054265bf7df92ac",
+      "mode": "100644",
+      "size": 5775
+    },
+    {
+      "old": "proyecto-reto/03-compras/ordenes/OC-2026-009_Metales-MarChina.xlsx",
+      "new": "11_PMI/03-compras/ordenes/OC-2026-009_Metales-MarChina.xlsx",
+      "sha": "f02295c3c1c0c4156272f07f12333d9d18e5089a",
+      "mode": "100644",
+      "size": 5883
+    },
+    {
+      "old": "proyecto-reto/03-compras/ordenes/OC-2026-010_Metales-MarChina.xlsx",
+      "new": "11_PMI/03-compras/ordenes/OC-2026-010_Metales-MarChina.xlsx",
+      "sha": "c8a86ed97e5ead76be1fa27923a1bda61d21f7b0",
+      "mode": "100644",
+      "size": 6035
+    },
+    {
+      "old": "proyecto-reto/03-compras/registro-po.csv",
+      "new": "11_PMI/03-compras/registro-po.csv",
+      "sha": "5af7bea2e94c885582f02f67eb24f917e8c0135e",
+      "mode": "100644",
+      "size": 741
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/banco-tolerancias.md",
+      "new": "01_Mechanical/Fabricacion/banco-tolerancias.md",
+      "sha": "1b1d8d5b1f6e6ac7a781fcd1644e3c0326bb3b4e",
+      "mode": "100644",
+      "size": 4253
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/Fixture_MDF_nesting.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/Fixture_MDF_nesting.dxf",
+      "sha": "14a16e1d99e4fbfe1603d7a9e7b924607df45460",
+      "mode": "100644",
+      "size": 9224
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/Fixture_MDF_nesting.png",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/Fixture_MDF_nesting.png",
+      "sha": "0915fa6aa466c818887f625f83e3684ab46621f1",
+      "mode": "100644",
+      "size": 57523
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/Fixture_explosionado.png",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/Fixture_explosionado.png",
+      "sha": "991e13b988917a36beab057314da60d7f71cfc85",
+      "mode": "100644",
+      "size": 184334
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/README.md",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/README.md",
+      "sha": "ce5cde6095a833ae0b1fbaca10056ebd37006378",
+      "mode": "100644",
+      "size": 6817
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado/fixture_en_chasis.png",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado/fixture_en_chasis.png",
+      "sha": "6777fcf214138743aeebd1584f07c8f86425fff2",
+      "mode": "100644",
+      "size": 232143
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado/piezas_individuales_DXF/MDF_larguero_x2.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado/piezas_individuales_DXF/MDF_larguero_x2.dxf",
+      "sha": "a1f593213ffaf470d6ca1fa9a3c3a7f4bebf437a",
+      "mode": "100644",
+      "size": 2146
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado/piezas_individuales_DXF/MDF_refuerzo_x2.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado/piezas_individuales_DXF/MDF_refuerzo_x2.dxf",
+      "sha": "c2ca2373d84f8e0b1622fc6700d5532305c6e418",
+      "mode": "100644",
+      "size": 1026
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado/piezas_individuales_DXF/MDF_travesano_frontal_x1.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado/piezas_individuales_DXF/MDF_travesano_frontal_x1.dxf",
+      "sha": "ee7de9d1759b5d4f2f0d329db08aa330ae8e1d5b",
+      "mode": "100644",
+      "size": 1428
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado/piezas_individuales_DXF/MDF_travesano_x2.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado/piezas_individuales_DXF/MDF_travesano_x2.dxf",
+      "sha": "2157a61f3eb07dbc3b4cf819b4eed36e31b084f1",
+      "mode": "100644",
+      "size": 860
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_medio/medio_fixture_en_chasis.png",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_medio/medio_fixture_en_chasis.png",
+      "sha": "054a6931fb59d9cb23ac727b6f4386c3a6ea33b1",
+      "mode": "100644",
+      "size": 236312
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_medio/piezas_individuales_DXF/MDF_medio_larguero_x2.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_medio/piezas_individuales_DXF/MDF_medio_larguero_x2.dxf",
+      "sha": "afff7617a1e74c7550283909410c5d65d1fd7257",
+      "mode": "100644",
+      "size": 1362
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_medio/piezas_individuales_DXF/MDF_medio_refuerzo_x2.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_medio/piezas_individuales_DXF/MDF_medio_refuerzo_x2.dxf",
+      "sha": "54176b522b663ca7f4620dac5ff85992d85d18ae",
+      "mode": "100644",
+      "size": 526
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_medio/piezas_individuales_DXF/MDF_medio_travesano_frontal_x1.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_medio/piezas_individuales_DXF/MDF_medio_travesano_frontal_x1.dxf",
+      "sha": "ee7de9d1759b5d4f2f0d329db08aa330ae8e1d5b",
+      "mode": "100644",
+      "size": 1428
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_medio/piezas_individuales_DXF/MDF_medio_travesano_x1.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_medio/piezas_individuales_DXF/MDF_medio_travesano_x1.dxf",
+      "sha": "2157a61f3eb07dbc3b4cf819b4eed36e31b084f1",
+      "mode": "100644",
+      "size": 860
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_min/Fixture_min_CORTE_1_juego.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_min/Fixture_min_CORTE_1_juego.dxf",
+      "sha": "f11dace0becb1b74872e082a10a94e2727c6c927",
+      "mode": "100644",
+      "size": 5548
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_min/Hoja_65x44.png",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_min/Hoja_65x44.png",
+      "sha": "2ebf9dc95b35115c9a16cb8712bcfe546aaa1d3a",
+      "mode": "100644",
+      "size": 42499
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_min/Hoja_65x44_juego_y_repuesto.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_min/Hoja_65x44_juego_y_repuesto.dxf",
+      "sha": "b2a8d8693cc6dc757a509660c63f1fa6620f29cd",
+      "mode": "100644",
+      "size": 11216
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_min/min_fixture_en_chasis.png",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_min/min_fixture_en_chasis.png",
+      "sha": "06803c3620dd976b795fb5acc0e72a770ca780e4",
+      "mode": "100644",
+      "size": 234446
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_min/piezas_individuales_DXF/MDF_min_larguero_x2.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_min/piezas_individuales_DXF/MDF_min_larguero_x2.dxf",
+      "sha": "8ce17a17377fe6645e5e17417390dfdd717f2d29",
+      "mode": "100644",
+      "size": 1252
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_min/piezas_individuales_DXF/MDF_min_refuerzo_x2.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_min/piezas_individuales_DXF/MDF_min_refuerzo_x2.dxf",
+      "sha": "e4175d92447d9cd5a20c03770d71ce2b1bb1c5d5",
+      "mode": "100644",
+      "size": 412
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_min/piezas_individuales_DXF/MDF_min_travesano_frontal_x1.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_min/piezas_individuales_DXF/MDF_min_travesano_frontal_x1.dxf",
+      "sha": "ee7de9d1759b5d4f2f0d329db08aa330ae8e1d5b",
+      "mode": "100644",
+      "size": 1428
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/chasis_soldado_min/piezas_individuales_DXF/MDF_min_travesano_x1.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/chasis_soldado_min/piezas_individuales_DXF/MDF_min_travesano_x1.dxf",
+      "sha": "2157a61f3eb07dbc3b4cf819b4eed36e31b084f1",
+      "mode": "100644",
+      "size": 860
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/piezas_individuales_DXF/MDF_base_x1.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/piezas_individuales_DXF/MDF_base_x1.dxf",
+      "sha": "e09a4c813e364a8fdf16d9bddf4c8a5cdbba64ef",
+      "mode": "100644",
+      "size": 2248
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/piezas_individuales_DXF/MDF_pared_x2.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/piezas_individuales_DXF/MDF_pared_x2.dxf",
+      "sha": "441c172fbe7c3525ed5e7d276207daba2cb3a28f",
+      "mode": "100644",
+      "size": 2198
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/piezas_individuales_DXF/MDF_puente_x3.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/piezas_individuales_DXF/MDF_puente_x3.dxf",
+      "sha": "565d8ed8dc281ed5f0a3e90705d97da6e68b7488",
+      "mode": "100644",
+      "size": 304
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-mdf/piezas_individuales_DXF/MDF_tope_x1.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-mdf/piezas_individuales_DXF/MDF_tope_x1.dxf",
+      "sha": "b2d97b4c53530555d5a7f825e1a8c73e0e82f603",
+      "mode": "100644",
+      "size": 576
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-sup-mdf/Fixture_sup_CORTE_1_juego.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-sup-mdf/Fixture_sup_CORTE_1_juego.dxf",
+      "sha": "62a042dfb8a35a763bbb758b3d9125130d1bf400",
+      "mode": "100644",
+      "size": 5296
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-sup-mdf/README.md",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-sup-mdf/README.md",
+      "sha": "1b7a7b7fe874b4ad1aa59965b0a155eecb6d7b5f",
+      "mode": "100644",
+      "size": 3145
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-sup-mdf/fixture_sup_en_chasis.png",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-sup-mdf/fixture_sup_en_chasis.png",
+      "sha": "215d0abc0a573f5c9926794802241b8a02ee26e1",
+      "mode": "100644",
+      "size": 228843
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-sup-mdf/piezas_individuales_DXF/MDF_sup_puente_x2.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-sup-mdf/piezas_individuales_DXF/MDF_sup_puente_x2.dxf",
+      "sha": "34e6cdb3378b8a70c35fa92b0ef86e8e676af5c0",
+      "mode": "100644",
+      "size": 1700
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/fixture-barrenos-sup-mdf/piezas_individuales_DXF/MDF_sup_regleta_x2.dxf",
+      "new": "01_Mechanical/Fabricacion/fixture-barrenos-sup-mdf/piezas_individuales_DXF/MDF_sup_regleta_x2.dxf",
+      "sha": "39d453d0a7e47057b32e4ba67e0016276f0ece91",
+      "mode": "100644",
+      "size": 969
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/hojas-viajeras/OF-2026-AGV-001_hoja-viajera.xlsx",
+      "new": "11_PMI/04-fabricacion/hojas-viajeras/OF-2026-AGV-001_hoja-viajera.xlsx",
+      "sha": "18b8e218b3066132682be0d32bdecadce8a4fbca",
+      "mode": "100644",
+      "size": 5973
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/hojas-viajeras/OF-2026-AGV-002_hoja-viajera.xlsx",
+      "new": "11_PMI/04-fabricacion/hojas-viajeras/OF-2026-AGV-002_hoja-viajera.xlsx",
+      "sha": "72eacf36909049c9dea79a4aac14fc11641fe3d5",
+      "mode": "100644",
+      "size": 6028
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/hojas-viajeras/OF-2026-BRZ-001_hoja-viajera.xlsx",
+      "new": "11_PMI/04-fabricacion/hojas-viajeras/OF-2026-BRZ-001_hoja-viajera.xlsx",
+      "sha": "406499cf89d29f6b0388b8aa87f8e124653b222e",
+      "mode": "100644",
+      "size": 6088
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/hojas-viajeras/OF-2026-BRZ-002_hoja-viajera.xlsx",
+      "new": "11_PMI/04-fabricacion/hojas-viajeras/OF-2026-BRZ-002_hoja-viajera.xlsx",
+      "sha": "db08d23ccfe01b9006101ae2b666dcc8ec85281c",
+      "mode": "100644",
+      "size": 6091
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/hojas-viajeras/OF-2026-BRZ-003_hoja-viajera.xlsx",
+      "new": "11_PMI/04-fabricacion/hojas-viajeras/OF-2026-BRZ-003_hoja-viajera.xlsx",
+      "sha": "4ecb5b36d67f18c117a864b62102e448b3d614da",
+      "mode": "100644",
+      "size": 6086
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/hojas-viajeras/OF-2026-BRZ-004_hoja-viajera.xlsx",
+      "new": "11_PMI/04-fabricacion/hojas-viajeras/OF-2026-BRZ-004_hoja-viajera.xlsx",
+      "sha": "cd76a439d08dff277c857db38a6e2ea5634e50ba",
+      "mode": "100644",
+      "size": 6085
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/hojas-viajeras/OF-2026-BRZ-005_hoja-viajera.xlsx",
+      "new": "11_PMI/04-fabricacion/hojas-viajeras/OF-2026-BRZ-005_hoja-viajera.xlsx",
+      "sha": "a7526237c80b74e63972fd893018618cad015a41",
+      "mode": "100644",
+      "size": 6204
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/impresion-rodillos-tpu.md",
+      "new": "01_Mechanical/Fabricacion/impresion-rodillos-tpu.md",
+      "sha": "9b764b306398f99ad9fee41867565f0684574be2",
+      "mode": "100644",
+      "size": 5030
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/ordenes-fabricacion/registro-of.csv",
+      "new": "11_PMI/04-fabricacion/ordenes-fabricacion/registro-of.csv",
+      "sha": "958708344a706dbc8309346c2bcc5d500023c4cd",
+      "mode": "100644",
+      "size": 755
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/rueda-mecanum-v7-corte.png",
+      "new": "01_Mechanical/Fabricacion/rueda-mecanum-v7-corte.png",
+      "sha": "9c86f5fbce5304622754d9683fc25e067084aafb",
+      "mode": "100644",
+      "size": 73669
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/rueda-mecanum-v7.md",
+      "new": "01_Mechanical/Fabricacion/rueda-mecanum-v7.md",
+      "sha": "ba6a65f68a4f0273f5ccc197f54607b591db6c41",
+      "mode": "100644",
+      "size": 10068
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/simulacion/rueda-mecanum-capacidad-estimada.md",
+      "new": "01_Mechanical/Fabricacion/simulacion/rueda-mecanum-capacidad-estimada.md",
+      "sha": "16dcd58a2878db7be317232ed15cefe8dcc0c97b",
+      "mode": "100644",
+      "size": 9066
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/simulacion/rueda-mecanum-cargas-y-estudio-1.md",
+      "new": "01_Mechanical/Fabricacion/simulacion/rueda-mecanum-cargas-y-estudio-1.md",
+      "sha": "2b468c111a312e3acedbf9b2f48c2c25884ef08b",
+      "mode": "100644",
+      "size": 5676
+    },
+    {
+      "old": "proyecto-reto/04-fabricacion/simulacion/rueda-mecanum-simulacion-fea.md",
+      "new": "01_Mechanical/Fabricacion/simulacion/rueda-mecanum-simulacion-fea.md",
+      "sha": "a07a739556161bd98a2e5cf323dfbd997eb298a2",
+      "mode": "100644",
+      "size": 12393
+    },
+    {
+      "old": "proyecto-reto/05-calidad/bitacora-evidencias.md",
+      "new": "11_PMI/05-calidad/bitacora-evidencias.md",
+      "sha": "dcce87a78e6a605216a566ec36f83298080e1ecf",
+      "mode": "100644",
+      "size": 509
+    },
+    {
+      "old": "proyecto-reto/05-calidad/registro-controles.md",
+      "new": "08_Experimental_Data/registro-controles-calidad.md",
+      "sha": "bc5bc1d170412fde971f192258401e7f95653a1a",
+      "mode": "100644",
+      "size": 2345
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/README.md",
+      "new": "11_PMI/06-documentacion/README.md",
+      "sha": "d94a39a1f3212f8adba415e629d10e05a4849931",
+      "mode": "100644",
+      "size": 1161
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/como-editar-las-paginas.md",
+      "new": "11_PMI/06-documentacion/como-editar-las-paginas.md",
+      "sha": "c6668dcf5b26a3b9214f762596e48ece64b27fc3",
+      "mode": "100644",
+      "size": 4461
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/datos-moma-articulo/README.md",
+      "new": "09_Documentation/datos-moma-articulo/README.md",
+      "sha": "1a93bc39f19d98f6710a6edc1d4ff6fdd910d4ad",
+      "mode": "100644",
+      "size": 11815
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/datos-moma-articulo/imagenes-cad/comparacion_estudio_1.png",
+      "new": "10_Evidence/CAD_y_FEA/comparacion_estudio_1.png",
+      "sha": "098faf648f686493229e30efd64b68db5a7d60bb",
+      "mode": "100644",
+      "size": 1217900
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/datos-moma-articulo/imagenes-cad/comparacion_estudio_2.png",
+      "new": "10_Evidence/CAD_y_FEA/comparacion_estudio_2.png",
+      "sha": "c7a814f27022db858dfca22bcdf7b658397bc94e",
+      "mode": "100644",
+      "size": 1226297
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/datos-moma-articulo/imagenes-cad/comparacion_estudio_3.png",
+      "new": "10_Evidence/CAD_y_FEA/comparacion_estudio_3.png",
+      "sha": "e9e16dc9c0a256daa6bcc91c854c13b295360ef7",
+      "mode": "100644",
+      "size": 1233675
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/datos-moma-articulo/imagenes-cad/moma_frente.png",
+      "new": "10_Evidence/CAD_y_FEA/moma_frente.png",
+      "sha": "304f84761e64ee211ce963a7ab4d1714b1b5eb94",
+      "mode": "100644",
+      "size": 380332
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/datos-moma-articulo/imagenes-cad/moma_isometrica.png",
+      "new": "10_Evidence/CAD_y_FEA/moma_isometrica.png",
+      "sha": "a77df2a09bb21f8495c9fcd77f1fbdffd667e500",
+      "mode": "100644",
+      "size": 405689
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/datos-moma-articulo/imagenes-cad/moma_lateral.png",
+      "new": "10_Evidence/CAD_y_FEA/moma_lateral.png",
+      "sha": "dba97cd1f424d3d007487b81f999a643d41d4ed3",
+      "mode": "100644",
+      "size": 361520
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/datos-moma-articulo/imagenes-cad/moma_planta.png",
+      "new": "10_Evidence/CAD_y_FEA/moma_planta.png",
+      "sha": "26487fd7faa4ae8960eae7fb3ef47975eff89242",
+      "mode": "100644",
+      "size": 413540
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/datos-moma-articulo/imagenes-cad/moma_trimetrica.png",
+      "new": "10_Evidence/CAD_y_FEA/moma_trimetrica.png",
+      "sha": "01b8dce4919b084dc86dffa94151fb70aaa8ee34",
+      "mode": "100644",
+      "size": 411574
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/datos-moma-articulo/imagenes-cad/rueda-mecanum-v7-corte.png",
+      "new": "10_Evidence/CAD_y_FEA/rueda-mecanum-v7-corte.png",
+      "sha": "9c86f5fbce5304622754d9683fc25e067084aafb",
+      "mode": "100644",
+      "size": 73669
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/diagrama-celda.html",
+      "new": "11_PMI/06-documentacion/diagrama-celda.html",
+      "sha": "8f9abd985e8b98272ff901bcc2725a06faec4739",
+      "mode": "100644",
+      "size": 53028
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/reto-celda-ciberfisica.pptx",
+      "new": "11_PMI/06-documentacion/reto-celda-ciberfisica.pptx",
+      "sha": "8e40d39fbff3e0837fcefb0f4ee979cb9eb13410",
+      "mode": "100644",
+      "size": 70268
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/sistema-de-trabajo.pptx",
+      "new": "11_PMI/06-documentacion/sistema-de-trabajo.pptx",
+      "sha": "8a23ace152f59f0f41d11d4e6e6ffed06f7c41b5",
+      "mode": "100644",
+      "size": 54205
+    },
+    {
+      "old": "proyecto-reto/06-documentacion/tablero-avance.html",
+      "new": "11_PMI/06-documentacion/tablero-avance.html",
+      "sha": "5ffe1ad951a3f13efda69e4c4c5d67a7e0b5b729",
+      "mode": "100644",
+      "size": 22110
+    },
+    {
+      "old": "proyecto-reto/07-equipo/como-trabaja-el-equipo.md",
+      "new": "11_PMI/07-equipo/como-trabaja-el-equipo.md",
+      "sha": "351604f2b2f26c30ae489d80bdba932c33161d6b",
+      "mode": "100644",
+      "size": 5834
+    },
+    {
+      "old": "proyecto-reto/08-software/README.md",
+      "new": "09_Documentation/software-historico.md",
+      "sha": "9cf55bf7992a569de65de37c6d31eec2f25aa51b",
+      "mode": "100644",
+      "size": 2760
+    },
+    {
+      "old": "proyecto-reto/08-software/comunicacion/README.md",
+      "new": "06_Communications/Diseno_historico/README.md",
+      "sha": "147f755d0a7ff78aa80c665bddfcfdabce8ae68f",
+      "mode": "100644",
+      "size": 711
+    },
+    {
+      "old": "proyecto-reto/08-software/control/README.md",
+      "new": "03_Embedded/AMR/control/README.md",
+      "sha": "4803207467d6b268f714f965af3e02efa6ecc94e",
+      "mode": "100644",
+      "size": 3133
+    },
+    {
+      "old": "proyecto-reto/08-software/control/ensayos/2026-10-03-laboratorio-nxp/ensayo_01.csv",
+      "new": "08_Experimental_Data/Ensayos_AMR/2026-10-03-laboratorio-nxp/ensayo_01.csv",
+      "sha": "1e7e8aa9216f5b36f862d264989e6c79cbe6f453",
+      "mode": "100644",
+      "size": 319
+    },
+    {
+      "old": "proyecto-reto/08-software/control/ensayos/2026-10-03-laboratorio-nxp/ensayo_02.csv",
+      "new": "08_Experimental_Data/Ensayos_AMR/2026-10-03-laboratorio-nxp/ensayo_02.csv",
+      "sha": "57d1e8396ab9a2607f361b72cf854ae6b8604d0f",
+      "mode": "100644",
+      "size": 20702
+    },
+    {
+      "old": "proyecto-reto/08-software/control/ensayos/2026-10-03-laboratorio-nxp/ensayo_03.csv",
+      "new": "08_Experimental_Data/Ensayos_AMR/2026-10-03-laboratorio-nxp/ensayo_03.csv",
+      "sha": "b0f4aec83f97ea5e94112aadf9d39d517f992e1d",
+      "mode": "100644",
+      "size": 204113
+    },
+    {
+      "old": "proyecto-reto/08-software/control/ensayos/2026-10-03-laboratorio-nxp/lectura_01.csv",
+      "new": "08_Experimental_Data/Ensayos_AMR/2026-10-03-laboratorio-nxp/lectura_01.csv",
+      "sha": "1e7e8aa9216f5b36f862d264989e6c79cbe6f453",
+      "mode": "100644",
+      "size": 319
+    },
+    {
+      "old": "proyecto-reto/08-software/control/ensayos/2026-10-03-laboratorio-nxp/lectura_02.csv",
+      "new": "08_Experimental_Data/Ensayos_AMR/2026-10-03-laboratorio-nxp/lectura_02.csv",
+      "sha": "50ee5e63ed61d6457859b03c5fe53dec6e1172c5",
+      "mode": "100644",
+      "size": 15402
+    },
+    {
+      "old": "proyecto-reto/08-software/control/esp32-control-remoto/LEEME.md",
+      "new": "03_Embedded/AMR/control/esp32-control-remoto/LEEME.md",
+      "sha": "53a23a6aa9e53d41be5297a62fbc51e72f1d5810",
+      "mode": "100644",
+      "size": 3325
+    },
+    {
+      "old": "proyecto-reto/08-software/control/esp32-control-remoto/amr_control_remoto/amr_control_remoto.ino",
+      "new": "03_Embedded/AMR/control/esp32-control-remoto/amr_control_remoto/amr_control_remoto.ino",
+      "sha": "3ef5a97f266cc3750248f7fb29d5ad4c1493d856",
+      "mode": "100644",
+      "size": 4471
+    },
+    {
+      "old": "proyecto-reto/08-software/control/esp32-control-remoto/esp32_teleop.py",
+      "new": "03_Embedded/AMR/control/esp32-control-remoto/esp32_teleop.py",
+      "sha": "c4d451581c1bfa887ba84145c95123df292f2e73",
+      "mode": "100644",
+      "size": 3971
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/README.md",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/README.md",
+      "sha": "367262c390d5e9ec216b6916491add9a7eaaa358",
+      "mode": "100644",
+      "size": 9323
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/amr_app.c",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/amr_app.c",
+      "sha": "b8f3cbd290b36be347a7a5f8da7ea66aeb9a40c3",
+      "mode": "100644",
+      "size": 6940
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/amr_app.h",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/amr_app.h",
+      "sha": "12115ba86b6b80aa5e18b84694d48ec3a7eb8329",
+      "mode": "100644",
+      "size": 641
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/amr_config.h",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/amr_config.h",
+      "sha": "4279091c12a103df93b5f094892154806af8f48c",
+      "mode": "100644",
+      "size": 7348
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/amr_hal.h",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/amr_hal.h",
+      "sha": "577d3b4ddb4be10e19d4f3ed2cccfec3fc23e5ec",
+      "mode": "100644",
+      "size": 1980
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/amr_proto.c",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/amr_proto.c",
+      "sha": "8aa30fe0d2152dd459797778ad161d6a79fd41ad",
+      "mode": "100644",
+      "size": 4708
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/amr_proto.h",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/amr_proto.h",
+      "sha": "44cb57c41f5fbffa11232f11050ff187d217c83b",
+      "mode": "100644",
+      "size": 3047
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/bringup.c",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/bringup.c",
+      "sha": "733bf4868d4a141d3df0010e7ac072c67cd1a4f4",
+      "mode": "100644",
+      "size": 23456
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/bringup.h",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/bringup.h",
+      "sha": "8fc994c60af10b9c2f26af5e633209f11b7cf5b4",
+      "mode": "100644",
+      "size": 1101
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/imu.c",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/imu.c",
+      "sha": "6873650f7142181d7dd97380787538c2a64b3165",
+      "mode": "100644",
+      "size": 7103
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/imu.h",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/imu.h",
+      "sha": "4f048ef99e7a421829379b4b698d7e27e814c97d",
+      "mode": "100644",
+      "size": 1967
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/roboclaw.c",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/roboclaw.c",
+      "sha": "29778607dd19fd503764cdb5bc9db8ebcadc9e36",
+      "mode": "100644",
+      "size": 4644
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/roboclaw.h",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/roboclaw.h",
+      "sha": "371e82c2139c24e675aff3f29bf1b0025bce2999",
+      "mode": "100644",
+      "size": 1901
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/wheels.c",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/wheels.c",
+      "sha": "841f9a58a3a3e93f197a5f31f7fba3a5d9c5813e",
+      "mode": "100644",
+      "size": 6053
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/core/wheels.h",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/core/wheels.h",
+      "sha": "3eb55379e04968557ee8d11de3c8742f642b7339",
+      "mode": "100644",
+      "size": 1744
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/README.md",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/README.md",
+      "sha": "c62df506cf73cc4a0079015a002ff1444a20ce1f",
+      "mode": "100644",
+      "size": 1760
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/pid_w0_ref0.8.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/pid_w0_ref0.8.csv",
+      "sha": "33d225bce93f9966a989b8da8ea85fca7502235b",
+      "mode": "100644",
+      "size": 11188
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/pid_w1_ref0.8.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/pid_w1_ref0.8.csv",
+      "sha": "17aee10baad6f13396d3e914c63596d862ab32db",
+      "mode": "100644",
+      "size": 11188
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/step_w0_d1500.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/step_w0_d1500.csv",
+      "sha": "1fb2ef5c69bf717141ca00142c5a3dbe995d150d",
+      "mode": "100644",
+      "size": 4325
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/step_w0_d2500.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/step_w0_d2500.csv",
+      "sha": "5c5983a328a7a6bad40730b782c22ba97f52ea55",
+      "mode": "100644",
+      "size": 4504
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/step_w0_d3500.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/step_w0_d3500.csv",
+      "sha": "54249bebd433781f92fa10192d39e6f730b9af10",
+      "mode": "100644",
+      "size": 4545
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/step_w1_d1500.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/step_w1_d1500.csv",
+      "sha": "80eeb8ad9893c5ab3b781fd416ecb7903711121f",
+      "mode": "100644",
+      "size": 4325
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/step_w1_d2500.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/step_w1_d2500.csv",
+      "sha": "9792445838ce2f37defeaf41b098b5be15b090f5",
+      "mode": "100644",
+      "size": 4493
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/step_w1_d3500.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-06-banco-un-roboclaw/step_w1_d3500.csv",
+      "sha": "db68e1ae3151992c638cb4a71c3935cb28f404ee",
+      "mode": "100644",
+      "size": 4539
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/README.md",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/README.md",
+      "sha": "9695d871683479ebc9b983675ca903c2754e5625",
+      "mode": "100644",
+      "size": 1091
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/pid_w2_ref0.8.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/pid_w2_ref0.8.csv",
+      "sha": "beeaa1a757076e4fe1dc7b367fc51b6589457feb",
+      "mode": "100644",
+      "size": 11188
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/pid_w2_ref0.8_antiwindup.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/pid_w2_ref0.8_antiwindup.csv",
+      "sha": "a3dfc206c0c108fd83423ba9504f3f79e0692943",
+      "mode": "100644",
+      "size": 11508
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/pid_w3_ref0.8.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/pid_w3_ref0.8.csv",
+      "sha": "d59591664997786963a6ae989477fb504f2cf429",
+      "mode": "100644",
+      "size": 11188
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/pid_w3_ref0.8_antiwindup.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/pid_w3_ref0.8_antiwindup.csv",
+      "sha": "a173f6fd9259fba91924acf5e9d35f72d66f605d",
+      "mode": "100644",
+      "size": 7301
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/step_w2_d1500.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/step_w2_d1500.csv",
+      "sha": "d647490a2ac3e7d3a795e76fdd38809453b26e91",
+      "mode": "100644",
+      "size": 4363
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/step_w2_d2500.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/step_w2_d2500.csv",
+      "sha": "cab91c5e700d6a5bd4bdefa29b4feaf4cde15fdc",
+      "mode": "100644",
+      "size": 4545
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/step_w2_d3500.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/step_w2_d3500.csv",
+      "sha": "0d22d744cc6d858808019b6fcb274171096b41db",
+      "mode": "100644",
+      "size": 4545
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/step_w3_d1500.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/step_w3_d1500.csv",
+      "sha": "07288874d9cf76706f1bd55a4a943a396738e7a3",
+      "mode": "100644",
+      "size": 4342
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/step_w3_d2500.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/step_w3_d2500.csv",
+      "sha": "d5d419d458d5a578f2ad50324f04d2462bcc489d",
+      "mode": "100644",
+      "size": 4545
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/step_w3_d3500.csv",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/datos/2026-11-07-banco-dos-roboclaw/step_w3_d3500.csv",
+      "sha": "acebdd4efb15cd78819fcc2a9efd426221b8d8bb",
+      "mode": "100644",
+      "size": 4545
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/docs/etapas-control-motores.md",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/docs/etapas-control-motores.md",
+      "sha": "7f6c45010c2be5121bfae2db8504c7ce50c58848",
+      "mode": "100644",
+      "size": 12465
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/docs/hechos-frdm-a-s32k344.md",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/docs/hechos-frdm-a-s32k344.md",
+      "sha": "c3f455b8c1f87e0447e20979e85050f589bb0bc3",
+      "mode": "100644",
+      "size": 3428
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/docs/imu-bno055.md",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/docs/imu-bno055.md",
+      "sha": "991374f7e717647bf06ac7ef898ff0cafdb8c305",
+      "mode": "100644",
+      "size": 4955
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/port/posix/Makefile",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/port/posix/Makefile",
+      "sha": "91bb7c74106627776267b9f2bc2dc54788f80160",
+      "mode": "100644",
+      "size": 800
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/port/posix/amr_fw_sim",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/port/posix/amr_fw_sim",
+      "sha": "6dc35d64c912ed5e531f82b6eb0a4cc68f9aeb4d",
+      "mode": "100644",
+      "size": 45680
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/port/posix/hal_posix.c",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/port/posix/hal_posix.c",
+      "sha": "fe950d327182fab8910a8382970dfcf73d2fcf5d",
+      "mode": "100644",
+      "size": 8080
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/port/posix/main_posix.c",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/port/posix/main_posix.c",
+      "sha": "380ca5f10bd1cf5c2e86f5d941a38da41068b165",
+      "mode": "100644",
+      "size": 2039
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/port/posix/test_core",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/port/posix/test_core",
+      "sha": "37a27b7d272dcd82f1cf94b327cc758b803a148c",
+      "mode": "100644",
+      "size": 44104
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/port/s32k3_rtd/amr_board.h",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/port/s32k3_rtd/amr_board.h",
+      "sha": "365a5fdca740a2971afaef53675bab489a320fe3",
+      "mode": "100644",
+      "size": 7726
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/port/s32k3_rtd/hal_s32k3.c",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/port/s32k3_rtd/hal_s32k3.c",
+      "sha": "9bd828ffe4f2fd4ffa900f1b2b5b9d8d5c03cac2",
+      "mode": "100644",
+      "size": 13966
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/port/s32k3_rtd/main.c",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/port/s32k3_rtd/main.c",
+      "sha": "8f062e8079910b784736b8f5d43bd131098d7258",
+      "mode": "100644",
+      "size": 899
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/tests/test_core.c",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/tests/test_core.c",
+      "sha": "8fee9242164b832600e1eaaa2e3fa40451008dd1",
+      "mode": "100644",
+      "size": 11459
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/tools/diagnostico_solo_lectura.py",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/tools/diagnostico_solo_lectura.py",
+      "sha": "a777251fb492113e09b1cac583a145a43a32edb3",
+      "mode": "100644",
+      "size": 4202
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/tools/fwconsole.py",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/tools/fwconsole.py",
+      "sha": "6d5bfa4b2123e6b0d4a81ddf55056f7da30d8d78",
+      "mode": "100644",
+      "size": 3082
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/tools/hmi_ruedas.py",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/tools/hmi_ruedas.py",
+      "sha": "f84e1c1c8e094a5d2ab446bfdd47ee52ecbe455a",
+      "mode": "100644",
+      "size": 14193
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/tools/ident_pid.py",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/tools/ident_pid.py",
+      "sha": "d84a93c03cc84fc27d87f7048ed215ec4f702cb9",
+      "mode": "100644",
+      "size": 5011
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/tools/perfiles_direccion.py",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/tools/perfiles_direccion.py",
+      "sha": "bd5643b7ee2e10d5de32c0894e22791530e2d3a9",
+      "mode": "100644",
+      "size": 3700
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/tools/rc_probe.ps1",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/tools/rc_probe.ps1",
+      "sha": "f938fca6726c577a2109d6e31888ddbe0adf53cd",
+      "mode": "100644",
+      "size": 3031
+    },
+    {
+      "old": "proyecto-reto/08-software/control/firmware-frdm-s32k344/tools/test_bringup_sim.py",
+      "new": "03_Embedded/AMR/control/firmware-frdm-s32k344/tools/test_bringup_sim.py",
+      "sha": "2abf41fdc9bbea534df708f3b3bcd2bebe071ce1",
+      "mode": "100644",
+      "size": 6693
+    },
+    {
+      "old": "proyecto-reto/08-software/control/motor_control_AMR.cfg",
+      "new": "03_Embedded/AMR/control/motor_control_AMR.cfg",
+      "sha": "4763f36c5e9fb6ee16a9761826886bb122993fe7",
+      "mode": "100644",
+      "size": 58276
+    },
+    {
+      "old": "proyecto-reto/08-software/diagnostico/README.md",
+      "new": "03_Embedded/AMR/diagnostico/README.md",
+      "sha": "4002f442d6aa40d66ed2784e303eccd9a13b24f4",
+      "mode": "100644",
+      "size": 614
+    },
+    {
+      "old": "proyecto-reto/08-software/etapas-control-motores.md",
+      "new": "03_Embedded/AMR/etapas-control-motores.md",
+      "sha": "7f6c45010c2be5121bfae2db8504c7ce50c58848",
+      "mode": "100644",
+      "size": 12465
+    },
+    {
+      "old": "proyecto-reto/08-software/librerias/README.md",
+      "new": "03_Embedded/AMR/librerias/README.md",
+      "sha": "623e24b2f6cacdf642596413d67f5411a43a9cca",
+      "mode": "100644",
+      "size": 715
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/README.md",
+      "new": "04_ROS2/AMR_historico/navegacion/README.md",
+      "sha": "03f5805948e77edbf0c8b8d7e2c2dc738a77787e",
+      "mode": "100644",
+      "size": 1605
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/amr_bridge/__init__.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/amr_bridge/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/amr_bridge/bridge_node.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/amr_bridge/bridge_node.py",
+      "sha": "0199c7a038cc22cb35638fe2ceeacaada75910e5",
+      "mode": "100644",
+      "size": 11468
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/amr_bridge/fake_mcu.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/amr_bridge/fake_mcu.py",
+      "sha": "8f9a1db08aedcefa3e10cf5fbff743c2aae48887",
+      "mode": "100644",
+      "size": 3509
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/amr_bridge/kinematics.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/amr_bridge/kinematics.py",
+      "sha": "0a40a0bf2d67baa7e61450ad8363b5dee975697e",
+      "mode": "100644",
+      "size": 1094
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/amr_bridge/odometry.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/amr_bridge/odometry.py",
+      "sha": "a6d9a5836ee0f8b1df22daaec585119e876aa597",
+      "mode": "100644",
+      "size": 1254
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/amr_bridge/protocol.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/amr_bridge/protocol.py",
+      "sha": "02cd2647f7f5157b4bc86372018932978020c6de",
+      "mode": "100644",
+      "size": 4871
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/package.xml",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/package.xml",
+      "sha": "6a475074c65c2bae9b7c2ac0da9e6a24ff15a2fe",
+      "mode": "100644",
+      "size": 689
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/resource/amr_bridge",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/resource/amr_bridge",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/setup.cfg",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/setup.cfg",
+      "sha": "b41425c5a463f7bbfa0a6bed50e77253a006bff4",
+      "mode": "100644",
+      "size": 89
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/setup.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/setup.py",
+      "sha": "01826faaf10f71b9ca9b661f05e605e083576acb",
+      "mode": "100644",
+      "size": 706
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/test/test_fake_mcu.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/test/test_fake_mcu.py",
+      "sha": "2fd001cf4d16c45b14007b50f8246df85a957d5b",
+      "mode": "100644",
+      "size": 1135
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/test/test_kinematics.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/test/test_kinematics.py",
+      "sha": "aa692cde89f32ca721ff773169d0cf212007f862",
+      "mode": "100644",
+      "size": 1910
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bridge/test/test_protocol.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bridge/test/test_protocol.py",
+      "sha": "2e581328f0176de5f9031bc307ab2a249dc709fb",
+      "mode": "100644",
+      "size": 2133
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bringup/CMakeLists.txt",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bringup/CMakeLists.txt",
+      "sha": "b5d074cbdaa98876750f5cd617a6ff4c222a51d1",
+      "mode": "100644",
+      "size": 175
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bringup/config/amr.yaml",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bringup/config/amr.yaml",
+      "sha": "15b10be2f08d692a30058ab2fda66302a381a0b9",
+      "mode": "100644",
+      "size": 625
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bringup/launch/fake.launch.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bringup/launch/fake.launch.py",
+      "sha": "de936cf3f18f6a23369b2689f4096abcf0ad5920",
+      "mode": "100644",
+      "size": 959
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bringup/launch/robot.launch.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bringup/launch/robot.launch.py",
+      "sha": "47666e632dc7ad49dbeafe353654ffca1376b73b",
+      "mode": "100644",
+      "size": 1125
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_bringup/package.xml",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_bringup/package.xml",
+      "sha": "607f7ca21bb94d5526d1fdf57470d2c9426ffb60",
+      "mode": "100644",
+      "size": 566
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/CMakeLists.txt",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/CMakeLists.txt",
+      "sha": "e6a81b241d14be583185f5dfd72ce81d9ddaccd4",
+      "mode": "100644",
+      "size": 184
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/cad/README.md",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/cad/README.md",
+      "sha": "a2937db1d1bfa8a71fbd542ab939345621568812",
+      "mode": "100644",
+      "size": 3384
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/cad/cad_params.json",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/cad/cad_params.json",
+      "sha": "a295b7fc412ea692a1a12e214e9f212fcae79d32",
+      "mode": "100644",
+      "size": 786
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/cad/masas_solidworks.json",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/cad/masas_solidworks.json",
+      "sha": "0985d76b97e4ff620a47aea510ef8e025346ccca",
+      "mode": "100644",
+      "size": 2230
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/cad/preparar_mallas.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/cad/preparar_mallas.py",
+      "sha": "d4eb9e5acbabaf997edb984ae2db06fc3c0c415e",
+      "mode": "100644",
+      "size": 3768
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/cad/solidworks/exportar_chasis.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/cad/solidworks/exportar_chasis.py",
+      "sha": "5b7539d001150e06f4d615a52ad9724454adeebf",
+      "mode": "100644",
+      "size": 1436
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/cad/solidworks/exportar_ruedas.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/cad/solidworks/exportar_ruedas.py",
+      "sha": "a541e936e28e43424434e66a6972b66af4523e40",
+      "mode": "100644",
+      "size": 1214
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/cad/solidworks/masas_inercias.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/cad/solidworks/masas_inercias.py",
+      "sha": "d2fc5f6ed61b0c4c15097072b1e52defedb3767d",
+      "mode": "100644",
+      "size": 2172
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/cad/stlio.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/cad/stlio.py",
+      "sha": "662d284026374b8bd7a62ba0963cecba1dcf6ca5",
+      "mode": "100644",
+      "size": 1009
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/cad/verificacion_vistas.png",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/cad/verificacion_vistas.png",
+      "sha": "34b92859e2786b6ced7f776d7ce198d65b0ff9a0",
+      "mode": "100644",
+      "size": 81884
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/launch/display.launch.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/launch/display.launch.py",
+      "sha": "bbd0c3d9a4c6e3860194c6fc41be63098dd88924",
+      "mode": "100644",
+      "size": 740
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/launch/display_cad.launch.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/launch/display_cad.launch.py",
+      "sha": "133921df5cc6f928462ab54b53fbec49f6b3bbdd",
+      "mode": "100644",
+      "size": 769
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/package.xml",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/package.xml",
+      "sha": "3fc7a711c7f3f57934d2114a384451cd38d7b8f0",
+      "mode": "100644",
+      "size": 595
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/urdf/amr.urdf.xacro",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/urdf/amr.urdf.xacro",
+      "sha": "25b1f4df785f4a037ae222122f7ac058b927c9fd",
+      "mode": "100644",
+      "size": 4006
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_description/urdf/amr_cad.urdf.xacro",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_description/urdf/amr_cad.urdf.xacro",
+      "sha": "383e72cd491066db695413ba5a009a4aa761389c",
+      "mode": "100644",
+      "size": 4890
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_mission/amr_mission/__init__.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_mission/amr_mission/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_mission/amr_mission/dock_logic.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_mission/amr_mission/dock_logic.py",
+      "sha": "f097f39c3cfb5e26b9e0559d4191182eec8d13f1",
+      "mode": "100644",
+      "size": 1399
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_mission/amr_mission/fsm.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_mission/amr_mission/fsm.py",
+      "sha": "84a7a443c28c3fbe64c63dfbf1a3236e61bab514",
+      "mode": "100644",
+      "size": 2296
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_mission/amr_mission/go_to.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_mission/amr_mission/go_to.py",
+      "sha": "aa0477ec51244a57549d317d2fd6acbf7ef93d94",
+      "mode": "100644",
+      "size": 1701
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_mission/package.xml",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_mission/package.xml",
+      "sha": "3e33028925944b7a611edef6c4a5777bb56ce8e5",
+      "mode": "100644",
+      "size": 552
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_mission/resource/amr_mission",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_mission/resource/amr_mission",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_mission/setup.cfg",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_mission/setup.cfg",
+      "sha": "560563ba6b44f03ce8d08960058cb8873ce8a115",
+      "mode": "100644",
+      "size": 91
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_mission/setup.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_mission/setup.py",
+      "sha": "be6d7fc09c5599a29fef066fb0064b54c2a0e797",
+      "mode": "100644",
+      "size": 580
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_mission/test/test_dock.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_mission/test/test_dock.py",
+      "sha": "186e8921f1082764d0437e6922e89a9f6ead42b0",
+      "mode": "100644",
+      "size": 1104
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_mission/test/test_fsm.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_mission/test/test_fsm.py",
+      "sha": "a0c95e4b56717e453b9121e1a6cca9728d0f4b50",
+      "mode": "100644",
+      "size": 1521
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_navigation/CMakeLists.txt",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_navigation/CMakeLists.txt",
+      "sha": "120ecbd410f802b31123472af4ae323c01d9afb6",
+      "mode": "100644",
+      "size": 183
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_navigation/config/nav2.yaml",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_navigation/config/nav2.yaml",
+      "sha": "936d7e7b7d98f4fefb8e9637603d33d7d578441b",
+      "mode": "100644",
+      "size": 11360
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_navigation/launch/nav.launch.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_navigation/launch/nav.launch.py",
+      "sha": "ceb942c977b45adc34eeb76576a42c554acdad8e",
+      "mode": "100644",
+      "size": 1188
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_navigation/launch/sim.launch.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_navigation/launch/sim.launch.py",
+      "sha": "fcbcea0becc5f462ab299b5ce1d9bd4ca082ec9e",
+      "mode": "100644",
+      "size": 1205
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_navigation/maps/room.pgm",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_navigation/maps/room.pgm",
+      "sha": "eb5adb6d6aefca1c840f533349738f0dad54de2a",
+      "mode": "100644",
+      "size": 19215
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_navigation/maps/room.yaml",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_navigation/maps/room.yaml",
+      "sha": "4c8e8904b497b509b7e37343aa8e077d23e6c94e",
+      "mode": "100644",
+      "size": 123
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_navigation/package.xml",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_navigation/package.xml",
+      "sha": "ea231010c8dc5220b2a1e877fc00602b356fbaf0",
+      "mode": "100644",
+      "size": 527
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_sim/amr_sim/__init__.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_sim/amr_sim/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_sim/amr_sim/fake_lidar.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_sim/amr_sim/fake_lidar.py",
+      "sha": "0a8b1ffe757f9209cc635c4156af5a0814d4f51e",
+      "mode": "100644",
+      "size": 3857
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_sim/package.xml",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_sim/package.xml",
+      "sha": "166ca9d818be05dcac05ec1f2af660905de6b072",
+      "mode": "100644",
+      "size": 562
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_sim/resource/amr_sim",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_sim/resource/amr_sim",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_sim/setup.cfg",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_sim/setup.cfg",
+      "sha": "f0e7719fbb2557fac87174042ccc98f50c7568a1",
+      "mode": "100644",
+      "size": 83
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/src/amr_sim/setup.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/src/amr_sim/setup.py",
+      "sha": "293a4076b602feb4de74497efb8bb70de04b6d47",
+      "mode": "100644",
+      "size": 599
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/tools/make_nav2_params.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/tools/make_nav2_params.py",
+      "sha": "4f9848b15294b27ccfd06c3c2624ccda353d0ed0",
+      "mode": "100644",
+      "size": 3349
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/amr_ws/tools/make_room_map.py",
+      "new": "04_ROS2/AMR_historico/navegacion/amr_ws/tools/make_room_map.py",
+      "sha": "e7bd1663a1b2d29e0b559cb3dd92c395e233d7dc",
+      "mode": "100644",
+      "size": 1729
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/guia-nuc-ros2.md",
+      "new": "04_ROS2/AMR_historico/navegacion/guia-nuc-ros2.md",
+      "sha": "e7557c4d74bb69aac5e8c194b091cf603d185921",
+      "mode": "100644",
+      "size": 14162
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/nuc/00-diagnostico.sh",
+      "new": "04_ROS2/AMR_historico/navegacion/nuc/00-diagnostico.sh",
+      "sha": "9bf8cf9912af2491b31b927d6a61e5ab5501b5ab",
+      "mode": "100644",
+      "size": 1098
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/nuc/01-base.sh",
+      "new": "04_ROS2/AMR_historico/navegacion/nuc/01-base.sh",
+      "sha": "adf82c338a277cd39fe38cf791c12b73fa0084c3",
+      "mode": "100644",
+      "size": 665
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/nuc/02-ros-jazzy.sh",
+      "new": "04_ROS2/AMR_historico/navegacion/nuc/02-ros-jazzy.sh",
+      "sha": "dc62671aae50278da9865664fcc894adf9df87e9",
+      "mode": "100644",
+      "size": 1948
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/nuc/03-udev-mcu.sh",
+      "new": "04_ROS2/AMR_historico/navegacion/nuc/03-udev-mcu.sh",
+      "sha": "f27e4c436b4357db70094b39906441feb38a712e",
+      "mode": "100644",
+      "size": 1190
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/nuc/04-servicio-systemd.sh",
+      "new": "04_ROS2/AMR_historico/navegacion/nuc/04-servicio-systemd.sh",
+      "sha": "506238f487bfdc6c63af38aeb6ef6557549b98b7",
+      "mode": "100644",
+      "size": 1186
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/nuc/05-xrdp-privado.sh",
+      "new": "04_ROS2/AMR_historico/navegacion/nuc/05-xrdp-privado.sh",
+      "sha": "c14f930e9f53a3bcd6ced7f3459a29db2f99e96e",
+      "mode": "100644",
+      "size": 2221
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/nuc/06-cambiar-red.sh",
+      "new": "04_ROS2/AMR_historico/navegacion/nuc/06-cambiar-red.sh",
+      "sha": "e5b6a730f3840e778c372453f41dd9a778971f54",
+      "mode": "100644",
+      "size": 1475
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/nuc/README.md",
+      "new": "04_ROS2/AMR_historico/navegacion/nuc/README.md",
+      "sha": "1ce604dc92a6bb953dff8523dd342b0ee358bf5b",
+      "mode": "100644",
+      "size": 2218
+    },
+    {
+      "old": "proyecto-reto/08-software/navegacion/seguimiento-fases.md",
+      "new": "04_ROS2/AMR_historico/navegacion/seguimiento-fases.md",
+      "sha": "a5001eb314912d356d8c4c106a46bcf5f8a45d82",
+      "mode": "100644",
+      "size": 3743
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/CLAUDE.md",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/CLAUDE.md",
+      "sha": "e88ea864c229d756c722797530264afd9eadec38",
+      "mode": "100644",
+      "size": 11181
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/LEEME.md",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/LEEME.md",
+      "sha": "00ecdc6083e31bd06cfe040e6d7eb8f2c02ba2dd",
+      "mode": "100644",
+      "size": 835
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/amr_bridge/__init__.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/amr_bridge/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/amr_bridge/bridge_node.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/amr_bridge/bridge_node.py",
+      "sha": "0199c7a038cc22cb35638fe2ceeacaada75910e5",
+      "mode": "100644",
+      "size": 11468
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/amr_bridge/fake_mcu.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/amr_bridge/fake_mcu.py",
+      "sha": "8f9a1db08aedcefa3e10cf5fbff743c2aae48887",
+      "mode": "100644",
+      "size": 3509
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/amr_bridge/kinematics.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/amr_bridge/kinematics.py",
+      "sha": "0a40a0bf2d67baa7e61450ad8363b5dee975697e",
+      "mode": "100644",
+      "size": 1094
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/amr_bridge/odometry.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/amr_bridge/odometry.py",
+      "sha": "a6d9a5836ee0f8b1df22daaec585119e876aa597",
+      "mode": "100644",
+      "size": 1254
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/amr_bridge/protocol.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/amr_bridge/protocol.py",
+      "sha": "02cd2647f7f5157b4bc86372018932978020c6de",
+      "mode": "100644",
+      "size": 4871
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/package.xml",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/package.xml",
+      "sha": "6a475074c65c2bae9b7c2ac0da9e6a24ff15a2fe",
+      "mode": "100644",
+      "size": 689
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/resource/amr_bridge",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/resource/amr_bridge",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/setup.cfg",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/setup.cfg",
+      "sha": "b41425c5a463f7bbfa0a6bed50e77253a006bff4",
+      "mode": "100644",
+      "size": 89
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/setup.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/setup.py",
+      "sha": "01826faaf10f71b9ca9b661f05e605e083576acb",
+      "mode": "100644",
+      "size": 706
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/test/test_fake_mcu.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/test/test_fake_mcu.py",
+      "sha": "2fd001cf4d16c45b14007b50f8246df85a957d5b",
+      "mode": "100644",
+      "size": 1135
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/test/test_kinematics.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/test/test_kinematics.py",
+      "sha": "aa692cde89f32ca721ff773169d0cf212007f862",
+      "mode": "100644",
+      "size": 1910
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bridge/test/test_protocol.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bridge/test/test_protocol.py",
+      "sha": "2e581328f0176de5f9031bc307ab2a249dc709fb",
+      "mode": "100644",
+      "size": 2133
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bringup/CMakeLists.txt",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bringup/CMakeLists.txt",
+      "sha": "b5d074cbdaa98876750f5cd617a6ff4c222a51d1",
+      "mode": "100644",
+      "size": 175
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bringup/config/amr.yaml",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bringup/config/amr.yaml",
+      "sha": "15b10be2f08d692a30058ab2fda66302a381a0b9",
+      "mode": "100644",
+      "size": 625
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bringup/launch/fake.launch.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bringup/launch/fake.launch.py",
+      "sha": "de936cf3f18f6a23369b2689f4096abcf0ad5920",
+      "mode": "100644",
+      "size": 959
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bringup/launch/robot.launch.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bringup/launch/robot.launch.py",
+      "sha": "47666e632dc7ad49dbeafe353654ffca1376b73b",
+      "mode": "100644",
+      "size": 1125
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_bringup/package.xml",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_bringup/package.xml",
+      "sha": "607f7ca21bb94d5526d1fdf57470d2c9426ffb60",
+      "mode": "100644",
+      "size": 566
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_description/CMakeLists.txt",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_description/CMakeLists.txt",
+      "sha": "c579f105a8721dcc12a07a4689478f2de6927312",
+      "mode": "100644",
+      "size": 177
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_description/launch/display.launch.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_description/launch/display.launch.py",
+      "sha": "bbd0c3d9a4c6e3860194c6fc41be63098dd88924",
+      "mode": "100644",
+      "size": 740
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_description/package.xml",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_description/package.xml",
+      "sha": "3fc7a711c7f3f57934d2114a384451cd38d7b8f0",
+      "mode": "100644",
+      "size": 595
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_description/urdf/amr.urdf.xacro",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_description/urdf/amr.urdf.xacro",
+      "sha": "25b1f4df785f4a037ae222122f7ac058b927c9fd",
+      "mode": "100644",
+      "size": 4006
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_mission/amr_mission/__init__.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_mission/amr_mission/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_mission/amr_mission/dock_logic.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_mission/amr_mission/dock_logic.py",
+      "sha": "f097f39c3cfb5e26b9e0559d4191182eec8d13f1",
+      "mode": "100644",
+      "size": 1399
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_mission/amr_mission/fsm.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_mission/amr_mission/fsm.py",
+      "sha": "84a7a443c28c3fbe64c63dfbf1a3236e61bab514",
+      "mode": "100644",
+      "size": 2296
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_mission/amr_mission/go_to.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_mission/amr_mission/go_to.py",
+      "sha": "aa0477ec51244a57549d317d2fd6acbf7ef93d94",
+      "mode": "100644",
+      "size": 1701
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_mission/package.xml",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_mission/package.xml",
+      "sha": "3e33028925944b7a611edef6c4a5777bb56ce8e5",
+      "mode": "100644",
+      "size": 552
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_mission/resource/amr_mission",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_mission/resource/amr_mission",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_mission/setup.cfg",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_mission/setup.cfg",
+      "sha": "560563ba6b44f03ce8d08960058cb8873ce8a115",
+      "mode": "100644",
+      "size": 91
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_mission/setup.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_mission/setup.py",
+      "sha": "be6d7fc09c5599a29fef066fb0064b54c2a0e797",
+      "mode": "100644",
+      "size": 580
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_mission/test/test_dock.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_mission/test/test_dock.py",
+      "sha": "186e8921f1082764d0437e6922e89a9f6ead42b0",
+      "mode": "100644",
+      "size": 1104
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_mission/test/test_fsm.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_mission/test/test_fsm.py",
+      "sha": "a0c95e4b56717e453b9121e1a6cca9728d0f4b50",
+      "mode": "100644",
+      "size": 1521
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_navigation/CMakeLists.txt",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_navigation/CMakeLists.txt",
+      "sha": "120ecbd410f802b31123472af4ae323c01d9afb6",
+      "mode": "100644",
+      "size": 183
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_navigation/config/nav2.yaml",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_navigation/config/nav2.yaml",
+      "sha": "936d7e7b7d98f4fefb8e9637603d33d7d578441b",
+      "mode": "100644",
+      "size": 11360
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_navigation/launch/nav.launch.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_navigation/launch/nav.launch.py",
+      "sha": "ceb942c977b45adc34eeb76576a42c554acdad8e",
+      "mode": "100644",
+      "size": 1188
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_navigation/launch/sim.launch.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_navigation/launch/sim.launch.py",
+      "sha": "fcbcea0becc5f462ab299b5ce1d9bd4ca082ec9e",
+      "mode": "100644",
+      "size": 1205
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_navigation/maps/room.pgm",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_navigation/maps/room.pgm",
+      "sha": "eb5adb6d6aefca1c840f533349738f0dad54de2a",
+      "mode": "100644",
+      "size": 19215
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_navigation/maps/room.yaml",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_navigation/maps/room.yaml",
+      "sha": "4c8e8904b497b509b7e37343aa8e077d23e6c94e",
+      "mode": "100644",
+      "size": 123
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_navigation/package.xml",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_navigation/package.xml",
+      "sha": "ea231010c8dc5220b2a1e877fc00602b356fbaf0",
+      "mode": "100644",
+      "size": 527
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_sim/amr_sim/__init__.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_sim/amr_sim/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_sim/amr_sim/fake_lidar.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_sim/amr_sim/fake_lidar.py",
+      "sha": "0a8b1ffe757f9209cc635c4156af5a0814d4f51e",
+      "mode": "100644",
+      "size": 3857
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_sim/package.xml",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_sim/package.xml",
+      "sha": "166ca9d818be05dcac05ec1f2af660905de6b072",
+      "mode": "100644",
+      "size": 562
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_sim/resource/amr_sim",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_sim/resource/amr_sim",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_sim/setup.cfg",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_sim/setup.cfg",
+      "sha": "f0e7719fbb2557fac87174042ccc98f50c7568a1",
+      "mode": "100644",
+      "size": 83
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/src/amr_sim/setup.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/src/amr_sim/setup.py",
+      "sha": "293a4076b602feb4de74497efb8bb70de04b6d47",
+      "mode": "100644",
+      "size": 599
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/tools/make_nav2_params.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/tools/make_nav2_params.py",
+      "sha": "4f9848b15294b27ccfd06c3c2624ccda353d0ed0",
+      "mode": "100644",
+      "size": 3349
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/amr_ws/tools/make_room_map.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/amr_ws/tools/make_room_map.py",
+      "sha": "e7bd1663a1b2d29e0b559cb3dd92c395e233d7dc",
+      "mode": "100644",
+      "size": 1729
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/docs/guia-nuc-ros2.md",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/docs/guia-nuc-ros2.md",
+      "sha": "e7557c4d74bb69aac5e8c194b091cf603d185921",
+      "mode": "100644",
+      "size": 14162
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/docs/seguimiento-fases.md",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/docs/seguimiento-fases.md",
+      "sha": "a5001eb314912d356d8c4c106a46bcf5f8a45d82",
+      "mode": "100644",
+      "size": 3743
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/README.md",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/README.md",
+      "sha": "367262c390d5e9ec216b6916491add9a7eaaa358",
+      "mode": "100644",
+      "size": 9323
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/core/amr_app.c",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/core/amr_app.c",
+      "sha": "0f02304d2cbb904e64b4bf035d9d8cc3cb245a39",
+      "mode": "100644",
+      "size": 6626
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/core/amr_app.h",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/core/amr_app.h",
+      "sha": "12115ba86b6b80aa5e18b84694d48ec3a7eb8329",
+      "mode": "100644",
+      "size": 641
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/core/amr_config.h",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/core/amr_config.h",
+      "sha": "65094181dacdd40a41c5c1ded4ed1075272b8b78",
+      "mode": "100644",
+      "size": 6223
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/core/amr_hal.h",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/core/amr_hal.h",
+      "sha": "8e2d4d926a9d08a46518375f2d73fc3099369194",
+      "mode": "100644",
+      "size": 1567
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/core/amr_proto.c",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/core/amr_proto.c",
+      "sha": "01dbc844bfd3e83a9da2fe93bdb81bdd3f67f4c6",
+      "mode": "100644",
+      "size": 4158
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/core/amr_proto.h",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/core/amr_proto.h",
+      "sha": "a51c9c3e67be098eb3153cd7aa757b6fb222860a",
+      "mode": "100644",
+      "size": 2514
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/core/bringup.c",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/core/bringup.c",
+      "sha": "ab00c836fcb11740f834bc5a6d80de37c28693da",
+      "mode": "100644",
+      "size": 21987
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/core/bringup.h",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/core/bringup.h",
+      "sha": "8fc994c60af10b9c2f26af5e633209f11b7cf5b4",
+      "mode": "100644",
+      "size": 1101
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/core/roboclaw.c",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/core/roboclaw.c",
+      "sha": "29778607dd19fd503764cdb5bc9db8ebcadc9e36",
+      "mode": "100644",
+      "size": 4644
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/core/roboclaw.h",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/core/roboclaw.h",
+      "sha": "371e82c2139c24e675aff3f29bf1b0025bce2999",
+      "mode": "100644",
+      "size": 1901
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/core/wheels.c",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/core/wheels.c",
+      "sha": "841f9a58a3a3e93f197a5f31f7fba3a5d9c5813e",
+      "mode": "100644",
+      "size": 6053
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/core/wheels.h",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/core/wheels.h",
+      "sha": "3eb55379e04968557ee8d11de3c8742f642b7339",
+      "mode": "100644",
+      "size": 1744
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/datos/2026-11-06-banco-un-roboclaw/README.md",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/datos/2026-11-06-banco-un-roboclaw/README.md",
+      "sha": "c62df506cf73cc4a0079015a002ff1444a20ce1f",
+      "mode": "100644",
+      "size": 1760
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/datos/2026-11-07-banco-dos-roboclaw/README.md",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/datos/2026-11-07-banco-dos-roboclaw/README.md",
+      "sha": "9695d871683479ebc9b983675ca903c2754e5625",
+      "mode": "100644",
+      "size": 1091
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/docs/etapas-control-motores.md",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/docs/etapas-control-motores.md",
+      "sha": "7f6c45010c2be5121bfae2db8504c7ce50c58848",
+      "mode": "100644",
+      "size": 12465
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/docs/hechos-frdm-a-s32k344.md",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/docs/hechos-frdm-a-s32k344.md",
+      "sha": "c3f455b8c1f87e0447e20979e85050f589bb0bc3",
+      "mode": "100644",
+      "size": 3428
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/port/posix/Makefile",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/port/posix/Makefile",
+      "sha": "c05b906adc959bafb4f1f8d5f38879811e43fc48",
+      "mode": "100644",
+      "size": 786
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/port/posix/hal_posix.c",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/port/posix/hal_posix.c",
+      "sha": "2562f454dba9c085efd0d0ca63a45a5d10204e76",
+      "mode": "100644",
+      "size": 7740
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/port/posix/main_posix.c",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/port/posix/main_posix.c",
+      "sha": "380ca5f10bd1cf5c2e86f5d941a38da41068b165",
+      "mode": "100644",
+      "size": 2039
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/port/s32k3_rtd/amr_board.h",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/port/s32k3_rtd/amr_board.h",
+      "sha": "ccd431d02c7aa9c222213f7b39330b6afd8fa064",
+      "mode": "100644",
+      "size": 6393
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/port/s32k3_rtd/hal_s32k3.c",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/port/s32k3_rtd/hal_s32k3.c",
+      "sha": "e3eb8819acb0d197c7dc421fac10bb23dd32b9a5",
+      "mode": "100644",
+      "size": 11576
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/tests/test_core.c",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/tests/test_core.c",
+      "sha": "00228ecae272a189019a2e1b3ebc0f79089601b3",
+      "mode": "100644",
+      "size": 7739
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/tools/diagnostico_solo_lectura.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/tools/diagnostico_solo_lectura.py",
+      "sha": "a777251fb492113e09b1cac583a145a43a32edb3",
+      "mode": "100644",
+      "size": 4202
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/tools/fwconsole.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/tools/fwconsole.py",
+      "sha": "6d5bfa4b2123e6b0d4a81ddf55056f7da30d8d78",
+      "mode": "100644",
+      "size": 3082
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/tools/hmi_ruedas.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/tools/hmi_ruedas.py",
+      "sha": "f84e1c1c8e094a5d2ab446bfdd47ee52ecbe455a",
+      "mode": "100644",
+      "size": 14193
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/tools/ident_pid.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/tools/ident_pid.py",
+      "sha": "d84a93c03cc84fc27d87f7048ed215ec4f702cb9",
+      "mode": "100644",
+      "size": 5011
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/tools/perfiles_direccion.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/tools/perfiles_direccion.py",
+      "sha": "bd5643b7ee2e10d5de32c0894e22791530e2d3a9",
+      "mode": "100644",
+      "size": 3700
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/tools/rc_probe.ps1",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/tools/rc_probe.ps1",
+      "sha": "f938fca6726c577a2109d6e31888ddbe0adf53cd",
+      "mode": "100644",
+      "size": 3031
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/firmware/tools/test_bringup_sim.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/firmware/tools/test_bringup_sim.py",
+      "sha": "2abf41fdc9bbea534df708f3b3bcd2bebe071ce1",
+      "mode": "100644",
+      "size": 6693
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/nuc/00-diagnostico.sh",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/nuc/00-diagnostico.sh",
+      "sha": "9bf8cf9912af2491b31b927d6a61e5ab5501b5ab",
+      "mode": "100644",
+      "size": 1098
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/nuc/02-ros-jazzy.sh",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/nuc/02-ros-jazzy.sh",
+      "sha": "dc62671aae50278da9865664fcc894adf9df87e9",
+      "mode": "100644",
+      "size": 1948
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/nuc/03-udev-mcu.sh",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/nuc/03-udev-mcu.sh",
+      "sha": "f27e4c436b4357db70094b39906441feb38a712e",
+      "mode": "100644",
+      "size": 1190
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/nuc/04-servicio-systemd.sh",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/nuc/04-servicio-systemd.sh",
+      "sha": "506238f487bfdc6c63af38aeb6ef6557549b98b7",
+      "mode": "100644",
+      "size": 1186
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/scripts/01-preparar-mint.sh",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/scripts/01-preparar-mint.sh",
+      "sha": "a0262b203f1839de40303d7e4fd4d6b0b57f9808",
+      "mode": "100644",
+      "size": 1389
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/scripts/02-probar-sin-hardware.sh",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/scripts/02-probar-sin-hardware.sh",
+      "sha": "6eff0ab6a0da9ebbe0ad645afcda18fbff0d0ce3",
+      "mode": "100644",
+      "size": 2216
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/scripts/03-detectar-frdm.sh",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/scripts/03-detectar-frdm.sh",
+      "sha": "22857042878d383ceb1d37198465ee59577bdeb7",
+      "mode": "100644",
+      "size": 1042
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-amr-linux/scripts/sonda-run.py",
+      "new": "04_ROS2/AMR_historico/paquete-amr-linux/scripts/sonda-run.py",
+      "sha": "306fe99d3132c2b25106b5f7dc40fac6b1cc7d60",
+      "mode": "100644",
+      "size": 1458
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/LEEME.md",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/LEEME.md",
+      "sha": "01baf479673797956f95a4b556f8c29375e4aec9",
+      "mode": "100644",
+      "size": 8484
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/diagnostico.bat",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/diagnostico.bat",
+      "sha": "455b3fc514bbec49d6ac963b397e7ce56c3a1f92",
+      "mode": "100644",
+      "size": 122
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/diagnostico.sh",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/diagnostico.sh",
+      "sha": "84b6fc6954f08710745bf9f818400f711473a758",
+      "mode": "100644",
+      "size": 139
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/README.md",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/README.md",
+      "sha": "367262c390d5e9ec216b6916491add9a7eaaa358",
+      "mode": "100644",
+      "size": 9323
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/core/amr_app.c",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/core/amr_app.c",
+      "sha": "0f02304d2cbb904e64b4bf035d9d8cc3cb245a39",
+      "mode": "100644",
+      "size": 6626
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/core/amr_app.h",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/core/amr_app.h",
+      "sha": "12115ba86b6b80aa5e18b84694d48ec3a7eb8329",
+      "mode": "100644",
+      "size": 641
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/core/amr_config.h",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/core/amr_config.h",
+      "sha": "65094181dacdd40a41c5c1ded4ed1075272b8b78",
+      "mode": "100644",
+      "size": 6223
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/core/amr_hal.h",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/core/amr_hal.h",
+      "sha": "8e2d4d926a9d08a46518375f2d73fc3099369194",
+      "mode": "100644",
+      "size": 1567
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/core/amr_proto.c",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/core/amr_proto.c",
+      "sha": "01dbc844bfd3e83a9da2fe93bdb81bdd3f67f4c6",
+      "mode": "100644",
+      "size": 4158
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/core/amr_proto.h",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/core/amr_proto.h",
+      "sha": "a51c9c3e67be098eb3153cd7aa757b6fb222860a",
+      "mode": "100644",
+      "size": 2514
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/core/bringup.c",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/core/bringup.c",
+      "sha": "ab00c836fcb11740f834bc5a6d80de37c28693da",
+      "mode": "100644",
+      "size": 21987
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/core/bringup.h",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/core/bringup.h",
+      "sha": "8fc994c60af10b9c2f26af5e633209f11b7cf5b4",
+      "mode": "100644",
+      "size": 1101
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/core/roboclaw.c",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/core/roboclaw.c",
+      "sha": "29778607dd19fd503764cdb5bc9db8ebcadc9e36",
+      "mode": "100644",
+      "size": 4644
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/core/roboclaw.h",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/core/roboclaw.h",
+      "sha": "371e82c2139c24e675aff3f29bf1b0025bce2999",
+      "mode": "100644",
+      "size": 1901
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/core/wheels.c",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/core/wheels.c",
+      "sha": "841f9a58a3a3e93f197a5f31f7fba3a5d9c5813e",
+      "mode": "100644",
+      "size": 6053
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/core/wheels.h",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/core/wheels.h",
+      "sha": "3eb55379e04968557ee8d11de3c8742f642b7339",
+      "mode": "100644",
+      "size": 1744
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/docs/etapas-control-motores.md",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/docs/etapas-control-motores.md",
+      "sha": "7f6c45010c2be5121bfae2db8504c7ce50c58848",
+      "mode": "100644",
+      "size": 12465
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/docs/hechos-frdm-a-s32k344.md",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/docs/hechos-frdm-a-s32k344.md",
+      "sha": "c3f455b8c1f87e0447e20979e85050f589bb0bc3",
+      "mode": "100644",
+      "size": 3428
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/port/posix/Makefile",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/port/posix/Makefile",
+      "sha": "c05b906adc959bafb4f1f8d5f38879811e43fc48",
+      "mode": "100644",
+      "size": 786
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/port/posix/hal_posix.c",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/port/posix/hal_posix.c",
+      "sha": "2562f454dba9c085efd0d0ca63a45a5d10204e76",
+      "mode": "100644",
+      "size": 7740
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/port/posix/main_posix.c",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/port/posix/main_posix.c",
+      "sha": "380ca5f10bd1cf5c2e86f5d941a38da41068b165",
+      "mode": "100644",
+      "size": 2039
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/port/s32k3_rtd/amr_board.h",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/port/s32k3_rtd/amr_board.h",
+      "sha": "ccd431d02c7aa9c222213f7b39330b6afd8fa064",
+      "mode": "100644",
+      "size": 6393
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/port/s32k3_rtd/hal_s32k3.c",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/port/s32k3_rtd/hal_s32k3.c",
+      "sha": "e3eb8819acb0d197c7dc421fac10bb23dd32b9a5",
+      "mode": "100644",
+      "size": 11576
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/port/s32k3_rtd/main.c",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/port/s32k3_rtd/main.c",
+      "sha": "8f062e8079910b784736b8f5d43bd131098d7258",
+      "mode": "100644",
+      "size": 899
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/tests/test_core.c",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/tests/test_core.c",
+      "sha": "00228ecae272a189019a2e1b3ebc0f79089601b3",
+      "mode": "100644",
+      "size": 7739
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/tools/diagnostico_solo_lectura.py",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/tools/diagnostico_solo_lectura.py",
+      "sha": "a777251fb492113e09b1cac583a145a43a32edb3",
+      "mode": "100644",
+      "size": 4202
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/tools/fwconsole.py",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/tools/fwconsole.py",
+      "sha": "6d5bfa4b2123e6b0d4a81ddf55056f7da30d8d78",
+      "mode": "100644",
+      "size": 3082
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/tools/hmi_ruedas.py",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/tools/hmi_ruedas.py",
+      "sha": "f84e1c1c8e094a5d2ab446bfdd47ee52ecbe455a",
+      "mode": "100644",
+      "size": 14193
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/tools/ident_pid.py",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/tools/ident_pid.py",
+      "sha": "d84a93c03cc84fc27d87f7048ed215ec4f702cb9",
+      "mode": "100644",
+      "size": 5011
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/tools/perfiles_direccion.py",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/tools/perfiles_direccion.py",
+      "sha": "bd5643b7ee2e10d5de32c0894e22791530e2d3a9",
+      "mode": "100644",
+      "size": 3700
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/firmware/tools/test_bringup_sim.py",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/firmware/tools/test_bringup_sim.py",
+      "sha": "2abf41fdc9bbea534df708f3b3bcd2bebe071ce1",
+      "mode": "100644",
+      "size": 6693
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/iniciar-hmi.bat",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/iniciar-hmi.bat",
+      "sha": "636c13a37803dacd039bc1d2af9c2bfcbda55010",
+      "mode": "100644",
+      "size": 177
+    },
+    {
+      "old": "proyecto-reto/08-software/paquete-motores-equipo/iniciar-hmi.sh",
+      "new": "03_Embedded/AMR/paquete-motores-equipo/iniciar-hmi.sh",
+      "sha": "7a479eac422572c1072b882b9c67ac4911821754",
+      "mode": "100644",
+      "size": 178
+    },
+    {
+      "old": "proyecto-reto/08-software/seguridad/README.md",
+      "new": "03_Embedded/AMR/seguridad/README.md",
+      "sha": "4a32bfe1cc94db29aa3d7c01851cdc89ca74a5cc",
+      "mode": "100644",
+      "size": 702
+    },
+    {
+      "old": "proyecto-reto/08-software/vision/README.md",
+      "new": "07_Perception/Diseno_historico/README.md",
+      "sha": "01801c538dfd4846e8a61519c989cf86dbffef42",
+      "mode": "100644",
+      "size": 612
+    },
+    {
+      "old": "proyecto-reto/09-entregas/actividad-5-m3/README.md",
+      "new": "11_PMI/09-entregas/actividad-5-m3/README.md",
+      "sha": "61bd8355b45541caf761273d7d21ea19ed5461c5",
+      "mode": "100644",
+      "size": 6540
+    },
+    {
+      "old": "proyecto-reto/09-entregas/seguimiento-trazabilidad-m3/Seguimiento-Trazabilidad-M3.docx",
+      "new": "11_PMI/09-entregas/seguimiento-trazabilidad-m3/Seguimiento-Trazabilidad-M3.docx",
+      "sha": "4a5e90193edfe64d3dafcfbc38ff73af23b2fc11",
+      "mode": "100644",
+      "size": 42796
+    },
+    {
+      "old": "proyecto-reto/09-entregas/seguimiento-trazabilidad-m3/resumen-ejecutivo.md",
+      "new": "11_PMI/09-entregas/seguimiento-trazabilidad-m3/resumen-ejecutivo.md",
+      "sha": "1eba4c6a63cfcb04f80b8e9481fb3da56bb2a5c1",
+      "mode": "100644",
+      "size": 10554
+    }
+  ]
+}
