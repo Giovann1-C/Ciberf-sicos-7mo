@@ -9,8 +9,8 @@ La rueda V7 reduce el volumen de PETG de ≈590 a 397 cm³ por rueda respecto a 
 **Pendiente:** pesar robot, confirmar versión fabricada, aleaciones, dimensiones y diámetro, verificar cálculo de 482 N, documentar gripper intercambiable y CAD completo con Pack and Go autorizado.
 
 ## Fuentes
-- [proyecto-reto/06-documentacion/datos-moma-articulo/README.md](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md)
-- [proyecto-reto/04-fabricacion/rueda-mecanum-v7.md](../proyecto-reto/04-fabricacion/rueda-mecanum-v7.md)
-- [proyecto-reto/04-fabricacion/simulacion/rueda-mecanum-simulacion-fea.md](../proyecto-reto/04-fabricacion/simulacion/rueda-mecanum-simulacion-fea.md)
-- [proyecto-reto/04-fabricacion/simulacion/rueda-mecanum-cargas-y-estudio-1.md](../proyecto-reto/04-fabricacion/simulacion/rueda-mecanum-cargas-y-estudio-1.md)
+- [09_Documentation/datos-moma-articulo/README.md](../09_Documentation/datos-moma-articulo/README.md)
+- [01_Mechanical/Fabricacion/rueda-mecanum-v7.md](../01_Mechanical/Fabricacion/rueda-mecanum-v7.md)
+- [01_Mechanical/Fabricacion/simulacion/rueda-mecanum-simulacion-fea.md](../01_Mechanical/Fabricacion/simulacion/rueda-mecanum-simulacion-fea.md)
+- [01_Mechanical/Fabricacion/simulacion/rueda-mecanum-cargas-y-estudio-1.md](../01_Mechanical/Fabricacion/simulacion/rueda-mecanum-cargas-y-estudio-1.md)
 - [Índice de fuentes](INDICE_FUENTES.md)

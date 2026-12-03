@@ -7,7 +7,7 @@ El README actualizado identifica Packet Serial NXP ruedas–RoboClaw 115200 baud
 **Pendiente:** tabla de enlaces reales, formatos, QoS, timeouts, ACK, latencia, recuperación y seguridad. No subir credenciales, claves o identificadores internos innecesarios.
 
 ## Fuentes
-- [proyecto-reto/06-documentacion/datos-moma-articulo/README.md](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md)
-- [proyecto-reto/08-software/control/firmware-frdm-s32k344/core/amr_proto.h](../proyecto-reto/08-software/control/firmware-frdm-s32k344/core/amr_proto.h)
-- [proyecto-reto/08-software/comunicacion/README.md](../proyecto-reto/08-software/comunicacion/README.md)
+- [09_Documentation/datos-moma-articulo/README.md](../09_Documentation/datos-moma-articulo/README.md)
+- [03_Embedded/AMR/control/firmware-frdm-s32k344/core/amr_proto.h](../03_Embedded/AMR/control/firmware-frdm-s32k344/core/amr_proto.h)
+- [06_Communications/Diseno_historico/README.md](../06_Communications/Diseno_historico/README.md)
 - [Índice de fuentes](INDICE_FUENTES.md)

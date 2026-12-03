@@ -7,6 +7,6 @@ Hay cinco vistas CAD del ensamblaje, imágenes de FEA y del fixture, además de 
 **Pendiente:** fotografías físicas fechadas del chasis, brazo, gripper, electrónica y estaciones; videos de ensayos con descripción y enlaces de almacenamiento autorizado. No publicar rostros o información privada sin permiso.
 
 ## Fuentes
-- [proyecto-reto/06-documentacion/datos-moma-articulo/README.md](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md)
-- [proyecto-reto/05-calidad/bitacora-evidencias.md](../proyecto-reto/05-calidad/bitacora-evidencias.md)
+- [09_Documentation/datos-moma-articulo/README.md](../09_Documentation/datos-moma-articulo/README.md)
+- [11_PMI/05-calidad/bitacora-evidencias.md](../11_PMI/05-calidad/bitacora-evidencias.md)
 - [Índice de fuentes](INDICE_FUENTES.md)
