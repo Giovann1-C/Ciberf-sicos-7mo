@@ -10,7 +10,7 @@ Todos los comandos se corren desde `C:\Users\rodri\Claude enviromental`.
 ## Paso 0 — Mira qué tienes
 
 ```bash
-python sistema/erp.py estado
+python 11_PMI/herramientas/erp.py estado
 ```
 
 Te dice tres cosas:
@@ -42,7 +42,7 @@ por ejemplo `INS-LID-2D-360`. Ese código es el que usas para todo lo demás.
 **Si no existe**, dalo de alta. El código se genera solo:
 
 ```bash
-python sistema/erp.py material --categoria MECANICA --tipo Rueda --parte MEC-100 --desc "Rueda mecanum 100 mm" --marca Nexus --costo 1800 --lead 3 --sub AMR
+python 11_PMI/herramientas/erp.py material --categoria MECANICA --tipo Rueda --parte MEC-100 --desc "Rueda mecanum 100 mm" --marca Nexus --costo 1800 --lead 3 --sub AMR
 ```
 
 | Bandera | Qué es |
@@ -68,7 +68,7 @@ El catálogo trae precios estimados. Cuando te llegue la cotización de verdad,
 métela:
 
 ```bash
-python sistema/erp.py actualizar --codigo MEC-RUE-MECANUM-100 --proveedor "Nexus Robot MX" --costo 1750 --lead 3 --estado cotizado
+python 11_PMI/herramientas/erp.py actualizar --codigo MEC-RUE-MECANUM-100 --proveedor "Nexus Robot MX" --costo 1750 --lead 3 --estado cotizado
 ```
 
 Te muestra qué cambió:
@@ -93,7 +93,7 @@ Aquí es donde metes los productos. Van en `--items`, separados por comas, con e
 formato `CÓDIGO:CANTIDAD`:
 
 ```bash
-python sistema/erp.py po --proveedor "Nexus Robot MX" --contacto "Ing. Ventas" --email "ventas@ejemplo.mx" --items "MEC-RUE-MECANUM-100:4,MEC-MOT-CHP42GP775:4,INS-IMU-9DOF:1"
+python 11_PMI/herramientas/erp.py po --proveedor "Nexus Robot MX" --contacto "Ing. Ventas" --email "ventas@ejemplo.mx" --items "MEC-RUE-MECANUM-100:4,MEC-MOT-CHP42GP775:4,INS-IMU-9DOF:1"
 ```
 
 Eso mete **tres productos** en una sola orden: 4 ruedas, 4 motorreductores y 1 IMU.
@@ -132,7 +132,7 @@ El número (`OC-2026-002`) se asigna solo, en secuencia. No lo inventes tú.
 ## Paso 4 — Cuando llegue el material
 
 ```bash
-python sistema/erp.py recibir --orden OC-2026-002 --items "MEC-RUE-MECANUM-100:4,MEC-MOT-CHP42GP775:4"
+python 11_PMI/herramientas/erp.py recibir --orden OC-2026-002 --items "MEC-RUE-MECANUM-100:4,MEC-MOT-CHP42GP775:4"
 ```
 
 Marca la orden como recibida y **sube el stock** de cada material. Si llegó
@@ -154,7 +154,7 @@ Actualiza el material con `actualizar` y **emite la orden de nuevo**. La vieja s
 cancela. El Excel viejo se queda en la carpeta como historial — no lo borres.
 
 ### ¿Cómo sé qué me falta cotizar?
-`python sistema/erp.py estado` te lo dice al final, en el bloque
+`python 11_PMI/herramientas/erp.py estado` te lo dice al final, en el bloque
 **SIN PROVEEDOR**. Esos son los que bloquean todo.
 
 ### ¿Dónde guardo la cotización que me mandó el proveedor?
@@ -171,16 +171,16 @@ que tenerlo fuera del sistema.
 
 ```bash
 # 1. ¿Existe? Sí: MEC-RUE-MECANUM-100
-python sistema/erp.py estado
+python 11_PMI/herramientas/erp.py estado
 
 # 2. Llegó la cotización de Nexus: $1,750 c/u, 3 semanas
-python sistema/erp.py actualizar --codigo MEC-RUE-MECANUM-100 --proveedor "Nexus Robot MX" --costo 1750 --lead 3 --estado cotizado
+python 11_PMI/herramientas/erp.py actualizar --codigo MEC-RUE-MECANUM-100 --proveedor "Nexus Robot MX" --costo 1750 --lead 3 --estado cotizado
 
 # 3. Emitir la orden por las 4 ruedas
-python sistema/erp.py po --proveedor "Nexus Robot MX" --contacto "Ing. Ventas" --email "ventas@nexus.mx" --items "MEC-RUE-MECANUM-100:4"
+python 11_PMI/herramientas/erp.py po --proveedor "Nexus Robot MX" --contacto "Ing. Ventas" --email "ventas@nexus.mx" --items "MEC-RUE-MECANUM-100:4"
 
 # 4. Tres semanas después, llegaron
-python sistema/erp.py recibir --orden OC-2026-002 --items "MEC-RUE-MECANUM-100:4"
+python 11_PMI/herramientas/erp.py recibir --orden OC-2026-002 --items "MEC-RUE-MECANUM-100:4"
 
 # 5. Subir todo al repositorio
 python sistema/sincronizar-github.py

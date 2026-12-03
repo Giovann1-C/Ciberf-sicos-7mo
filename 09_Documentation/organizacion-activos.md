@@ -27,3 +27,5 @@ MOMA_FILI y firmware mantienen sus rutas funcionales; el mapa operativo continú
 
 ## Pendientes
 Identificar el contenido de cada video; recuperar CAD completo mediante Pack and Go si hace falta; validar versiones y permisos; comprobar las referencias externas no visibles en GitHub y evaluar métricas del mapa. No se modificó software funcional ni se validó el robot.
+
+> Actualización posterior: la gestión original se redistribuyó en las áreas técnicas y `11_PMI/`. Consultar el [registro de reorganización](reorganizacion-pmi.md). Las referencias anteriores describen el corte histórico de este documento.

@@ -171,7 +171,7 @@ cronograma, costo y riesgo. **Ningún cambio se implementa sin registro.**
 | CC-001 | 2026-10-10 | **La integración con el CNC Haas sale del alcance del Reto** (MTConnect, SMB, handshake por M-códigos). Queda como reto personal opcional de Rodrigo. | Se eliminan los paquetes 1.5.2 y 1.5.4. El módulo I/O Ethernet (`INT-MOD-IO-ETH`) ya no se necesita. La celda cierra en el ciclo AMR + brazo + visión. |
 | CC-002 | 2026-10-10 | **Driver de motores: RoboClaw ST 2x45A** (2 piezas, 2 canales c/u) en lugar del "driver 4CH" genérico. | El PI corre en el S32K312 y al RoboClaw solo se le manda el duty por Packet Serial. El encoder se lee desde el RoboClaw. |
 | CC-003 | 2026-10-10 | **Ruedas mecanum de fabricación propia** (PETG + rodillos TPU 95A, V6) en lugar de comprarlas. | Sale de la lista de compras sin proveedor. Entra a fabricación, con banco de tolerancias como control de calidad previo. |
-| CC-004 | 2026-10-27 | **Cómputo supervisor: Intel NUC7i3BNK (i3-7100U, 8 GB, Ubuntu 24.04) prestada por la materia** en lugar de la SBC clase Jetson Orin Nano. **ROS 2 Jazzy** en lugar de Humble. | Si la Jetson no se ha comprado, se evitan $12,000 MXN y 5 semanas de lead time. Riesgos: CPU de 2 núcleos justa para SLAM + Nav2 + cámara (medir en F5); es préstamo y hay que confirmar que puede quedar instalada hasta fin de semestre; falta convertidor DC-DC 24 V a ~19 V. Guía: `08-software/navegacion/guia-nuc-ros2.md`. |
+| CC-004 | 2026-10-27 | **Cómputo supervisor: Intel NUC7i3BNK (i3-7100U, 8 GB, Ubuntu 24.04) prestada por la materia** en lugar de la SBC clase Jetson Orin Nano. **ROS 2 Jazzy** en lugar de Humble. | Si la Jetson no se ha comprado, se evitan $12,000 MXN y 5 semanas de lead time. Riesgos: CPU de 2 núcleos justa para SLAM + Nav2 + cámara (medir en F5); es préstamo y hay que confirmar que puede quedar instalada hasta fin de semestre; falta convertidor DC-DC 24 V a ~19 V. Guía: [guía histórica NUC](../../04_ROS2/AMR_historico/navegacion/guia-nuc-ros2.md). |
 
 ---
 
@@ -245,7 +245,7 @@ candidato: reducir la carrera de 2.5 m a 1.5 m y reubicar la estación de handof
 
 ## 4.3 Control de costos
 Toda erogación pasa por una **PO registrada** en `03-compras/registro-po.csv`.
-Sin PO no hay compra. El comando `python sistema/erp.py estado` da el
+Sin PO no hay compra. El comando `python 11_PMI/herramientas/erp.py estado` da el
 consolidado en cualquier momento.
 
 ---
@@ -409,9 +409,9 @@ Necesidad → alta en catálogo → cotización (2 proveedores) → PO → trán
 
 | Paso | Herramienta | Comando |
 |---|---|---|
-| Alta de material | ERP local | `python sistema/erp.py material ...` |
-| Consulta de estado | ERP local | `python sistema/erp.py estado` |
-| Emisión de PO | ERP local | `python sistema/erp.py po ...` |
+| Alta de material | ERP local | `python 11_PMI/herramientas/erp.py material ...` |
+| Consulta de estado | ERP local | `python 11_PMI/herramientas/erp.py estado` |
+| Emisión de PO | ERP local | `python 11_PMI/herramientas/erp.py po ...` |
 | Seguimiento | Notion "BOM y Compras" | Manual del equipo |
 
 Cada material genera automáticamente su **carpeta de proveeduría** en
@@ -578,7 +578,7 @@ para detectar drift por vibración.
 
 | Función | Cómo |
 |---|---|
-| **Detección de avance** | Lee el repositorio, cruza los archivos contra `sistema/evidencias.json` y actualiza el tablero. Deja bitácora de qué archivo movió qué tarea |
+| **Detección de avance** | Lee el repositorio, cruza los archivos contra `11_PMI/herramientas/evidencias.json` y actualiza el tablero. Deja bitácora de qué archivo movió qué tarea |
 | **Memoria del proyecto** | Todo dato duradero se escribe en archivos versionados; no se pierde entre sesiones ni entre computadoras |
 | **Emisión de documentos** | PO, OF y hojas viajeras en el formato del profe, numeradas y registradas |
 | **Vigilancia de riesgos** | Calcula fechas de llegada por lead time y avisa qué está en riesgo |
@@ -602,7 +602,7 @@ para detectar drift por vibración.
 ```
 Alguien termina algo
   → lo sube a GitHub con el nombre correcto
-    → `python sistema/avance.py` cruza archivos contra el mapa de evidencias
+    → `python 11_PMI/herramientas/avance.py` cruza archivos contra el mapa de evidencias
       → propone qué tareas mover (hecha / en curso)
         → se aplica y queda bitácora en 05-calidad/
           → se republica el tablero

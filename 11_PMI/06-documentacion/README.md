@@ -10,7 +10,7 @@
 ## Regenerar
 
 ```
-python sistema/generar-presentacion.py "proyecto-reto/06-documentacion/reto-celda-ciberfisica.pptx"
+python 11_PMI/herramientas/generar-presentacion.py "11_PMI/06-documentacion/reto-celda-ciberfisica.pptx"
 ```
 
 El diagrama se actualiza republicando `diagrama-celda.html` como Artifact — conserva
