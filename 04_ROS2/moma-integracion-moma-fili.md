@@ -15,4 +15,4 @@ MPPI omnidireccional, NavFn, límites configurados 0.15 m/s longitudinal/lateral
 
 La rutina local automatiza navegación a estación de recogida, búsqueda, agarre, transporte, depósito y retorno; no equivale al ciclo industrial completo con UR3/Cognex, Kinova, PLC y MQTT. Conservar la configuración de red del destino. No se ejecutaron scripts ni pruebas físicas.
 
-[Fuente e inventario](../09_Documentation/aportaciones-osmar/README.md)
+[Fuente e inventario](../09_Documentation/integracion-tecnica/README.md)

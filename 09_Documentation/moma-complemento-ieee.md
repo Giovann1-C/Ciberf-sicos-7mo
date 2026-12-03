@@ -6,4 +6,4 @@ El AMR integra Nav2/MPPI, EKF, SLAM/AMCL y navegación sobre mapa guardado; el d
 
 Materiales físicos confirmados: cubiertas y rodillos PETG, ejes de rodillos aluminio, flechas de rueda varilla hexagonal de aluminio. Las hipótesis TPU/acero permanecen históricas.
 
-Usar [evolución del control](../03_Embedded/osmar-evolucion-trayectorias.md), [ROS 2](../04_ROS2/osmar-integracion-moma-fili.md), [percepción](../07_Perception/osmar-percepcion-agarre.md) y [evidencia](../08_Experimental_Data/osmar-evidencias-validacion.md). [Inventario y procedencia](aportaciones-osmar/README.md). Mantener IEEE Journal, único main.tex y máximo 15 páginas. No se alteró el manuscrito en esta rama.
+Usar [evolución del control](../03_Embedded/moma-evolucion-trayectorias.md), [ROS 2](../04_ROS2/moma-integracion-moma-fili.md), [percepción](../07_Perception/moma-percepcion-agarre.md) y [evidencia](../08_Experimental_Data/moma-evidencias-validacion.md). [Inventario y procedencia](integracion-tecnica/README.md). Mantener IEEE Journal, único main.tex y máximo 15 páginas. No se alteró el manuscrito en esta rama.

@@ -1,4 +1,4 @@
-# Consolidación de aportaciones de Osmar — MoMA
+# Consolidación de aportaciones del equipo — MoMA
 
 Origen: [Sistemas-Ciber-Fisicos](https://github.com/OsmarGonzalez267/Sistemas-Ciber-Fisicos) (solo lectura), commit [87675ce](https://github.com/OsmarGonzalez267/Sistemas-Ciber-Fisicos/commit/87675cee9bb48816a8187f00e9e6896e8ef9e8df). Destino comparado: 3edc28e71e745a9e2a5e55167ad3532c2d468ea3. Se mantiene la procedencia del equipo, no se atribuye autoría nueva a los archivos recuperados.
 
@@ -25,10 +25,10 @@ Se preserva el texto original de código propio seleccionado con la ruta de orig
 
 
 ## Documentación actual
-- [Evolución de control y trazabilidad](../../03_Embedded/osmar-evolucion-trayectorias.md)
-- [Workspace y navegación](../../04_ROS2/osmar-integracion-moma-fili.md)
-- [Percepción y agarre](../../07_Perception/osmar-percepcion-agarre.md)
-- [Resultados y límites de validación](../../08_Experimental_Data/osmar-evidencias-validacion.md)
-- [Síntesis para IEEE](../osmar-complemento-ieee.md)
+- [Evolución de control y trazabilidad](../../03_Embedded/moma-evolucion-trayectorias.md)
+- [Workspace y navegación](../../04_ROS2/moma-integracion-moma-fili.md)
+- [Percepción y agarre](../../07_Perception/moma-percepcion-agarre.md)
+- [Resultados y límites de validación](../../08_Experimental_Data/moma-evidencias-validacion.md)
+- [Síntesis para IEEE](../moma-complemento-ieee.md)
 
 No se declara que todo el repositorio haya sido revisado línea por línea: se inventariaron todas las rutas y se inspeccionaron los README y archivos centrales seleccionados. Mantener abiertas las tareas de verificación de firmware instalado, reproducción y ensayos.

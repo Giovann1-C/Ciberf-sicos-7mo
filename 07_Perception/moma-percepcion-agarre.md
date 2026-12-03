@@ -8,4 +8,4 @@ El [firmware de gripper](../firmware/Tlaloc_Cobot/src/gripper.c) usa PWM, ADC y 
 
 Pendientes: dataset/modelo y licencia, evaluación de detector (precision, recall y métricas según datos), calibración y registros de pose, verificación agarre con instrumento, profilometría y clasificación industrial. No confundir detector de pieza con clasificador dimensional.
 
-[Fuente e inventario](../09_Documentation/aportaciones-osmar/README.md)
+[Fuente e inventario](../09_Documentation/integracion-tecnica/README.md)

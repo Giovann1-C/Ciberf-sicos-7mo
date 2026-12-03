@@ -17,4 +17,4 @@ La versión SYNC4 descrita en filiberto-firmware-y-seguridad.md es histórica. E
 
 PTA17 NC y PTB20 RECOVER son configuración documentada; el paro físico bloquea órdenes del gripper y conserva posición, el STOP por software no tiene el mismo alcance. No certificar seguridad funcional por inspección del código. Confirmar versión flasheada, configuración efectiva, trazas, ensayos y evaluación de riesgos. No se modificó el firmware.
 
-[Proyecto S32DS y ELF](../firmware/README.md) · [Trazabilidad de origen](../09_Documentation/aportaciones-osmar/README.md)
+[Proyecto S32DS y ELF](../firmware/README.md) · [Trazabilidad de origen](../09_Documentation/integracion-tecnica/README.md)

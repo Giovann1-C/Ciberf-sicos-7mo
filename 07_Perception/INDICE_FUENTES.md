@@ -9,9 +9,9 @@ Corte del inventario: commit `b785f5a0821b18453203ffe507880313fb19461e`. Se enla
 
 [Resumen IEEE](RESUMEN_IEEE.md) · [Inventario general](../09_Documentation/inventario-repositorio.csv)
 
-## Consolidación de aportaciones de Osmar (3/12/2026)
+## Consolidación de aportaciones del equipo (3/12/2026)
 
-- [osmar-percepcion-agarre.md](osmar-percepcion-agarre.md)
-- [Inventario comparativo y procedencia](../09_Documentation/aportaciones-osmar/README.md)
+- [moma-percepcion-agarre.md](moma-percepcion-agarre.md)
+- [Inventario comparativo y procedencia](../09_Documentation/integracion-tecnica/README.md)
 
 La documentación de control SYNC4 de noviembre corresponde a la etapa inicial; consultar la evolución TRJ y el workspace actual antes de citar.

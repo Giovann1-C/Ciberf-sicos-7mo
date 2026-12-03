@@ -1,4 +1,4 @@
-# Evidencia recuperada de aportaciones de Osmar
+# Evidencia recuperada del desarrollo del equipo
 
 | Registro | Alcance | Limitación |
 |---|---|---|
