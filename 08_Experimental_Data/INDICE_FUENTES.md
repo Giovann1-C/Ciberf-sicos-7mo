@@ -46,3 +46,10 @@ Corte del inventario: commit `b785f5a0821b18453203ffe507880313fb19461e`. Se enla
 - [Síntesis IEEE del brazo](../09_Documentation/filiberto-resumen-ieee.md)
 
 Documentos posteriores al corte histórico del inventario. Los registros de pruebas son preliminares y requieren sus fuentes originales.
+
+## Consolidación de aportaciones de Osmar (3/12/2026)
+
+- [osmar-evidencias-validacion.md](osmar-evidencias-validacion.md)
+- [Inventario comparativo y procedencia](../09_Documentation/aportaciones-osmar/README.md)
+
+La documentación de control SYNC4 de noviembre corresponde a la etapa inicial; consultar la evolución TRJ y el workspace actual antes de citar.
