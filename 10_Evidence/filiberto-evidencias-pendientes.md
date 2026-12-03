@@ -15,4 +15,4 @@ No se adjuntan capturas, videos ni fotografías fabricadas.
 
 Nombrar evidencias por fecha, ID de prueba y versión. Usar enlaces autorizados para archivos pesados. Revisar permisos, anonimizar datos privados. [Registro de pruebas](../08_Experimental_Data/filiberto-validacion-preliminar.md).
 
-**Procedencia:** memoria técnica del 7/11/2026 y sesiones de integración del 10–21/11, contrastadas con el [README técnico del equipo](../proyecto-reto/06-documentacion/datos-moma-articulo/README.md). No se repitieron ensayos ni se inspeccionó el código instalado. Los archivos y logs originales prevalecen sobre esta síntesis.
+**Procedencia:** memoria técnica del 7/11/2026 y sesiones de integración del 10–21/11, contrastadas con el [README técnico del equipo](../09_Documentation/datos-moma-articulo/README.md). No se repitieron ensayos ni se inspeccionó el código instalado. Los archivos y logs originales prevalecen sobre esta síntesis.
