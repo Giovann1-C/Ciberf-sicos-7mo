@@ -7,3 +7,8 @@ El AMR integra Nav2/MPPI, EKF, SLAM/AMCL y navegación sobre mapa guardado; el d
 Materiales físicos confirmados: cubiertas y rodillos PETG, ejes de rodillos aluminio, flechas de rueda varilla hexagonal de aluminio. Las hipótesis TPU/acero permanecen históricas.
 
 Usar [evolución del control](../03_Embedded/moma-evolucion-trayectorias.md), [ROS 2](../04_ROS2/moma-integracion-moma-fili.md), [percepción](../07_Perception/moma-percepcion-agarre.md) y [evidencia](../08_Experimental_Data/moma-evidencias-validacion.md). [Inventario y procedencia](integracion-tecnica/README.md). Mantener IEEE Journal, único main.tex y máximo 15 páginas. No se alteró el manuscrito en esta rama.
+
+
+## Revisión posterior (5/12/2026)
+
+Consultar [revisión de los tres respaldos finales](actualizacion-respaldos-2026-12-05.md): incluye cambios de teleoperación, MQTT/Optix, parámetros de agarre y firmware AMR/IMU y Tláloc. La documentación de la nueva versión no constituye validación experimental ni sustituye la incorporación conjunta de los fuentes.
