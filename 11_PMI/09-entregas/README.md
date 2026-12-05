@@ -1,11 +1,18 @@
-# Entregas académicas
+# Entregas académicas históricas
 
-Archivo de actividades y seguimiento M3. Los reportes previos mantienen su fecha y no representan la configuración de diciembre.
+[Inicio del repositorio](../../README.md) · [Índice PMI](../README.md) · [Expediente de cierre](../08-cierre/README.md)
 
-| Recurso | Acceso |
+## Propósito
+
+Entregas académicas conservadas según su fecha y alcance. No representan por sí solas una constancia de entrega del artículo final.
+
+## Archivos y subsecciones
+
+| Recurso | Contenido |
 |---|---|
-| Actividad 5 M3 | [Abrir](actividad-5-m3/README.md) |
-| Seguimiento M3 | [Abrir](seguimiento-trazabilidad-m3/resumen-ejecutivo.md) |
-| Cierre documental | [Abrir](../08-cierre/README.md) |
+| [actividad-5-m3](actividad-5-m3) | Subsección con documentos originales. |
+| [seguimiento-trazabilidad-m3](seguimiento-trazabilidad-m3) | Subsección con documentos originales. |
 
-[Índice PMI](../README.md)
+## Lectura y trazabilidad
+
+Consultar la [conciliación de registros](../08-cierre/conciliacion-registros.md), el [inventario de configuración](../08-cierre/inventario-configuracion.md) y la [matriz de aceptación](../08-cierre/matriz-aceptacion.md) para el corte del 5 de diciembre de 2026. Los registros originales se preservan sin inventar compras, firmas, costos o entregables.

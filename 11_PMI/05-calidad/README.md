@@ -1,11 +1,17 @@
-# Calidad y evidencia
+# Calidad y evidencias
 
-Bitácora original de agosto; los ensayos y controles técnicos se conservan en el área experimental. El cierre clasifica evidencia por alcance y suficiencia.
+[Inicio del repositorio](../../README.md) · [Índice PMI](../README.md) · [Expediente de cierre](../08-cierre/README.md)
 
-| Recurso | Acceso |
+## Propósito
+
+Bitácora histórica y acceso a los controles técnicos. La matriz de aceptación actual distingue fuente, reporte del equipo y evidencia insuficiente.
+
+## Archivos y subsecciones
+
+| Recurso | Contenido |
 |---|---|
-| Bitácora histórica | [Abrir](bitacora-evidencias.md) |
-| Controles de calidad | [Abrir](../../08_Experimental_Data/registro-controles-calidad.md) |
-| Matriz de aceptación | [Abrir](../08-cierre/matriz-aceptacion.md) |
+| [bitacora-evidencias.md](bitacora-evidencias.md) | Documento de gestión y trazabilidad. |
 
-[Índice PMI](../README.md)
+## Lectura y trazabilidad
+
+Consultar la [conciliación de registros](../08-cierre/conciliacion-registros.md), el [inventario de configuración](../08-cierre/inventario-configuracion.md) y la [matriz de aceptación](../08-cierre/matriz-aceptacion.md) para el corte del 5 de diciembre de 2026. Los registros originales se preservan sin inventar compras, firmas, costos o entregables.

@@ -219,7 +219,7 @@ vision_env/bin/pip install onnxruntime
 ./start.sh build
 ```
 
-Antes de operar el hardware: consultar el [manual completo](MOMA_FILI/README.md), identificar los dos puertos seriales, verificar la versión del firmware, colocar el brazo en GUARDADO sobre los topes antes de reiniciar su NXP, mantener la base inmóvil para calibración de IMU y despejar la zona. No ejecutar una rutina sin supervisión ni personas fuera del alcance de riesgo.
+Antes de operar el hardware: consultar el [manual completo](MOMA_FILI/README.md), identificar los dos puertos seriales, verificar la versión del firmware, colocar el brazo en GUARDADO sobre los topes antes de reiniciar su NXP, mantener la base inmóvil para calibración de IMU y despejar la zona. Ejecutar únicamente con supervisión presencial y mantener a las personas fuera del alcance de riesgo.
 
 | Herramienta | Uso |
 |---|---|
