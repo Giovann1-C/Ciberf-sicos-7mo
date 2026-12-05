@@ -2,7 +2,7 @@
 
 ## Procedencia y alcance
 
-Se inspeccionaron los tres ZIP proporcionados por el equipo: `Team_MOMA_Final_Project.zip` (420 archivos), `COBOT.zip` (3) y `LLANTAS.zip` (293). Los tres archivos del COBOT son idénticos byte por byte a `firmware/cobot/` del respaldo de la NUC; los 293 archivos de LLANTAS son idénticos a `firmware/llantas/` de ese mismo respaldo. Por tanto, no deben almacenarse tres copias. La comparación se realizó contra main en el commit 950410a2220829751b64bfe22ebb472930b3d637. Este documento registra la revisión; no implica que los binarios hayan sido flasheados, ni que el código nuevo ya se haya incorporado al árbol ejecutable.
+Se inspeccionaron los tres ZIP proporcionados por el equipo: `Team_MOMA_Final_Project.zip` (420 archivos), `COBOT.zip` (3) y `LLANTAS.zip` (293). Los tres archivos del COBOT son idénticos byte por byte a `firmware/cobot/` del respaldo de la NUC; los 293 archivos de LLANTAS son idénticos a `firmware/llantas/` de ese mismo respaldo. Por tanto, no deben almacenarse tres copias. La comparación se realizó contra main en el commit 950410a2220829751b64bfe22ebb472930b3d637. Este documento registra la revisión y la posterior incorporación de fuentes seleccionados; no implica que los binarios hayan sido compilados o flasheados.
 
 ## NUC y ROS 2
 
@@ -38,12 +38,16 @@ El proyecto de S32 Design Studio contiene 19 fuentes/cabeceras propias en src/, 
 
 El firmware incluye cinemática mecanum, rampas, realimentación de velocidad, watchdog, estados de falla, calibración del bias del giroscopio, reintento de IMU y protocolo binario con sincronización AA 55. Tramas CMD 0x01 (14 bytes), STATE 0x02 (40 bytes), IMU 0x03 (34 bytes), CAN TX/RX 0x10/0x11 (13 bytes de payload). El puente ROS interpreta STATE con <I4f4iHH e IMU con <I3f3ffH. Los períodos y parámetros anteriores no prueban que se hayan sostenido bajo carga real.
 
-## Incorporación y verificación pendientes
+## Incorporación y verificación
 
-Conservar código histórico y actualizar en conjunto los archivos propios de NUC y COBOT; incorporar fuentes propias AMR en firmware/Motores_AMR_IMU/src junto con la configuración de proyecto que pueda publicarse. No añadir Debug_FLASH, objetos, dependencias generadas, ELF ni RTD/archivos NXP con avisos de confidencialidad sin confirmar licencia. Los cambios de fuentes aún deben transferirse desde el respaldo local; esta revisión no sustituye el código fuente. No se realizaron compilaciones S32DS, ROS ni ensayos físicos en esta revisión. Mantener el artículo IEEE Journal de máximo 15 páginas y diferenciar parámetros, observaciones reportadas y resultados medidos.
+Se incorporaron juntos los tres fuentes de COBOT, los 19 de AMR y seis archivos de configuración S32DS, y 31 archivos seleccionados de NUC (incluyendo README y paquete Xbox). Los blobs transferidos coinciden con los originales, excepto run.sh, que sustituye los números de serie USB por variables de entorno; los README se editan para explicar el estado. Se conserva código histórico en Git. No se agregaron Debug_FLASH, objetos, dependencias generadas, ELF ni RTD/archivos NXP con avisos de confidencialidad sin confirmar licencia. Las configuraciones privadas y los ZIP originales permanecen fuera del repositorio público. Se verificó sintaxis de Python y Bash. No se realizaron compilaciones S32DS, ROS ni ensayos físicos en esta revisión. Mantener el artículo IEEE Journal de máximo 15 páginas y diferenciar parámetros, observaciones reportadas y resultados medidos.
 
 Video señalado en README_AI: https://youtu.be/Q15CuhS-AMk (enlace aportado por el equipo; contenido no verificado en esta revisión).
 
 ## Nota de reconciliación
 
 La revisión de los tres ZIP confirma que el comentario de amr_config.h sobre 115200 baudios corresponde a una prueba anterior. El valor generado actual LPUART6 es 232558U y el puente ROS 2 declara BAUD=230400. LPUART4/11 tienen 115942U generado (115200 nominal). Confirmar el binario realmente instalado antes de operar. No se modificó el firmware para resolver esta discrepancia documental.
+
+## Identificación de las placas (confirmada por el equipo)
+
+La NXP superior controla el brazo y utiliza 115200 baudios con cadenas de texto. La NXP inferior controla el AMR y utiliza 230400 baudios con tramas binarias. El doble de baud rate corresponde a enlaces independientes, no a un cambio de velocidad en la misma placa. [Firmware](../firmware/README.md) · [NUC](../MOMA_FILI/README.md).

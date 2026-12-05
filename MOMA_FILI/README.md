@@ -1,6 +1,6 @@
 # MoMa — robot completo (brazo + gripper + ruedas + Nav2 + LiDAR + IMU + cámara + visión)
 
-Versión final (2026-11-30). Une el trabajo del equipo del brazo (filiV5: puente V5, gripper, MoveIt,
+Base integrada del 30/11/2026, actualizada con el respaldo recibido el 5/12/2026. Une el trabajo del equipo del brazo (filiV5: puente V5, gripper, MoveIt,
 `moma_horizontal`, demo) con el de la plataforma (chasis, puente de ruedas, Nav2, LiDAR, IMU, cámara),
 la navegación sobre el mapa del laboratorio (AMCL) y la detección de la pieza con la cámara (YOLO).
 Un solo comando arranca todo el robot. En la NUC vive en `~/MOMA_FILI`.
@@ -19,8 +19,8 @@ Cámara C270 ─────── /camara/image_raw, /camara/camera_info (calib
 
 | Placa | Firmware | Velocidad del puerto |
 |---|---|---|
-| Tlaloc del brazo (NXP) | Tlaloc V3.1 (proyecto S32DS Tlaloc_Cobot) | 115200 |
-| Tlaloc de ruedas | Motores_AMR_IMU | 230400 |
+| Tlaloc superior del brazo (NXP) | Tlaloc V3.1 (proyecto S32DS Tlaloc_Cobot) | 115200, strings |
+| Tlaloc inferior de ruedas | Motores_AMR_IMU | 230400, tramas binarias |
 
 ## Antes de cada sesión
 
@@ -416,3 +416,8 @@ Sin cambio: joints (`Joint_0`..`Joint_3`), frames (`base_link`, `amr_base_link`,
 
 - Grabar las estaciones `recoger` y `dejar` y la pose `dejar` del brazo, y probar `./ruta.sh` completa.
 - Ajustar `FONDO` en `tools/vision.py` si el gripper cierra muy en la orilla de la pieza.
+
+
+## Publicación del respaldo — 5/12/2026
+
+Se incorporaron el paquete Xbox, los lanzadores, la rutina MQTT, cambios de web, ruta, visión, estaciones y puente de ruedas. Los fuentes seleccionados coinciden con el respaldo; excepción: `run.sh` usa variables de entorno para que los números de serie USB no queden publicados. Antes de usarlo, exportar `MOMA_ARM_PORT` y `MOMA_WHEEL_PORT` con las rutas locales correctas. Las configuraciones privadas de red, README_AI y copias temporales permanecen en el respaldo privado; las instrucciones de red específicas del laboratorio requieren esos archivos. La regla udev de permisos amplios es opcional y debe revisarse con el administrador antes de instalarla. Se comprobó sintaxis Python/Bash; no se ejecutó ROS ni hardware. [Firmware](../firmware/README.md) · [Revisión](../09_Documentation/actualizacion-respaldos-2026-12-05.md).
