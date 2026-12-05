@@ -1,9 +1,25 @@
-# MoMa — robot completo (brazo + gripper + ruedas + Nav2 + LiDAR + IMU + cámara + visión)
+# MOMA_FILI · Workspace integrado de MoMA
 
 Base integrada del 30/11/2026, actualizada con el respaldo recibido el 5/12/2026. Une el trabajo del equipo del brazo (filiV5: puente V5, gripper, MoveIt,
 `moma_horizontal`, demo) con el de la plataforma (chasis, puente de ruedas, Nav2, LiDAR, IMU, cámara),
 la navegación sobre el mapa del laboratorio (AMCL) y la detección de la pieza con la cámara (YOLO).
 Un solo comando arranca todo el robot. En la NUC vive en `~/MOMA_FILI`.
+
+
+[Inicio del repositorio](../README.md) · [Paquetes ROS 2](src/README.md) · [Nodos](nodes/README.md) · [Herramientas](tools/README.md) · [Mapa](maps/README.md) · [Firmware](../firmware/README.md)
+
+<p align="center"><img src="../04_ROS2/Mapas/mapa_laboratorio.png" width="620" alt="Mapa del laboratorio"></p>
+
+## Lectura rápida
+
+| Recurso | Función |
+|---|---|
+| [start.sh](start.sh) y [run.sh](run.sh) | Compilación y arranque; run.sh usa puertos locales por variables de entorno. |
+| [ruta.sh](ruta.sh) | Rutina autónoma de recogida, depósito y retorno. |
+| [optix.sh](optix.sh) | Puente MQTT hacia Optix; requiere credenciales externas. |
+| [visión](src/moma_vision/README.md) | YOLO11n ONNX y localización de la pieza. |
+| [Xbox](src/moma_xbox/README.md) | Teleoperación; no usar simultáneamente con Nav2. |
+| [web.sh](web.sh) / [teclado.sh](teclado.sh) | Supervisión y control manual. |
 
 ## Cómo funciona
 
@@ -157,7 +173,7 @@ Nodo `part_detector` (paquete `moma_vision`). Solo trabaja cuando se le pide, pa
   del cilindro y responde `x=... y=... z=...` en metros, marco `amr_base_link` (centro del chasis).
 - Publica `/part/point`, `/part/marker` (esfera en RViz) y `/part/image` (imagen con el recuadro).
 - Modelo YOLO11n en ONNX (`src/moma_vision/models/part_v1.onnx`), corre con onnxruntime en CPU.
-  La distancia sale del ancho del cilindro en la imagen (error medido 2–5 cm).
+  La distancia se estima por el ancho aparente de un cilindro de 0.029 m. El error de 2–5 cm fue reportado previamente, sin series originales recuperadas.
 
 onnxruntime va en un entorno aparte, `vision_env/` (no se sube a git; el OpenCV de ROS no puede correr YOLO11).
 `start.sh` no arranca si falta. Para crearlo en la NUC:
@@ -175,7 +191,7 @@ Secuencia de agarre por pasos (otra terminal, con `start.sh` corriendo): `./visi
 |---|---|
 | `b` | brazo a la pose `busqueda` (cámara mirando a la derecha del robot) |
 | Enter | buscar la pieza (vista previa en RViz, no mueve) |
-| `p` | pre-agarre: abre el gripper y lo pone horizontal 15 cm antes de la pieza |
+| `p` | pre-agarre: abre el gripper y lo pone horizontal 5 cm antes de la pieza |
 | `a` | agarre: avanza en línea recta hasta la pieza, en tramos de 3 cm (no barre de lado ni la tira) |
 | `c` / `o` | cerrar / abrir el gripper |
 | `l` | levantar 5 cm |
@@ -185,8 +201,8 @@ Secuencia de agarre por pasos (otra terminal, con `start.sh` corriendo): `./visi
 Protecciones: cada paso solo después del anterior, y ninguno mueve el brazo si el chasis se movió más de 2 cm o 2°
 desde la búsqueda. Los puntos van a `moma_horizontal` (`/moma/objetivo`), igual que `tools/moma_ir.py`.
 
-Ajustes al inicio de `tools/vision.py`: `PRE_AGARRE = 0.15` (distancia del pre-agarre), `PASO = 0.03` (tramos al
-acercarse) y `FONDO = 0.0` (cuánto entra la punta más allá del centro de la pieza: + más adentro, − se queda antes).
+Configuración actual: `Z_FIJA = 0.565` m, `AJUSTE_X = 0.03` m. Ajustes al inicio de `tools/vision.py`: `PRE_AGARRE = 0.05` (distancia del pre-agarre), `PASO = 0.03` (tramos al
+acercarse) y `FONDO = 0.005` (cuánto entra la punta más allá del centro de la pieza: + más adentro, − se queda antes).
 
 ## Mover el robot a mano: control de Xbox y teclado
 
@@ -270,8 +286,8 @@ En `nodes/moma_horizontal.py` (se leen al arrancar; cambiar el archivo y reinici
 
 | Parámetro | Valor | Qué hace |
 |---|---|---|
-| `ajuste_z` | `0.015` | el brazo llega 1.5 cm más arriba de la Z escrita |
-| `avance_gripper` | `0.0` | la punta (`Tool_0`) llega justo al punto (antes 0.06: se quedaba 6 cm atrás; se quitó 2026-11-30) |
+| `ajuste_z` | `0.0` | Sin corrección vertical adicional |
+| `avance_gripper` | `0.095` | Desplazamiento del centro de los dedos respecto a Tool_0 |
 
 ## IMU
 
@@ -390,7 +406,7 @@ vision_env/            entorno de Python con onnxruntime (se crea en la NUC; no 
 ```
 
 El firmware NO va en este workspace: el del brazo está en `../firmware/Tlaloc_Cobot` (proyecto S32DS); el de ruedas
-es Motores_AMR_IMU (equipo de la plataforma).
+se encuentra en [Motores_AMR_IMU](../firmware/Motores_AMR_IMU/README.md).
 
 ## Nombres nuevos (respecto a filiV5)
 
@@ -412,11 +428,14 @@ es Motores_AMR_IMU (equipo de la plataforma).
 Sin cambio: joints (`Joint_0`..`Joint_3`), frames (`base_link`, `amr_base_link`, ...), tópicos y servicios
 (`/cobot/stop`, `/gripper/abrir`, `/moma/objetivo`, ...).
 
-## Pendiente
+## Verificación antes de ejecutar la rutina
 
-- Grabar las estaciones `recoger` y `dejar` y la pose `dejar` del brazo, y probar `./ruta.sh` completa.
-- Ajustar `FONDO` en `tools/vision.py` si el gripper cierra muy en la orilla de la pieza.
+Las estaciones inicio, recoger y dejar y el punto fijo de depósito ya están en estaciones.yaml. Verificar su correspondencia física con el mapa y la pieza antes de operar. El equipo reporta ejecución integrada; no se recuperaron registros completos de ciclos ni métricas de precisión. Los parámetros de agarre son específicos de la configuración y deben recalibrarse si cambia el montaje.
 
+
+## Coordinación con FactoryTalk Optix
+
+El puente [optix_rutina.py](tools/optix_rutina.py) recibe órdenes en amr1/comando, inicia o detiene ruta.sh y publica estado, rutina y entrega mediante MQTT QoS 1. El archivo de credenciales por defecto es ~/.config/tlaloc/optix.env, fuera del repositorio. Las variables requeridas son OPTIX_MQTT_HOST, OPTIX_MQTT_PORT, OPTIX_MQTT_USER y OPTIX_MQTT_PASS; AMR_ID es opcional. No incluir valores reales en Git. Ver [contrato de interfaces](../06_Communications/contrato-interfaces-moma.md). No ejecutar una rutina manual simultáneamente con la lanzada por el puente.
 
 ## Publicación del respaldo — 5/12/2026
 

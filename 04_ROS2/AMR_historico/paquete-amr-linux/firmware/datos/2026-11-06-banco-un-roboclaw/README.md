@@ -1,5 +1,10 @@
 # Banco 2026-11-06: FRDM-A-S32K344 + un RoboClaw, dos motores sin rueda
 
+[Inicio de MoMA](../../../../../../README.md) · [Área de documentación](../../../README.md) · [Referencia relacionada](../../../../../../08_Experimental_Data/README.md)
+
+> **Contexto de la revisión del 5/12/2026:** Registro histórico de banco con un RoboClaw, distribuido con el paquete Linux. No sumar copias del mismo ensayo como repeticiones independientes.
+
+
 **Montaje:** PC → USB J11 (COM7, 115200) → FRDM → LPUART4 (PTB16 TX → S1, PTB17 RX ← S2, GND J2-13) →
 RoboClaw 2x45A v4.4.9, dirección 0x80, Packet Serial 115200, **Swap Encoders activado** (config `0x20A3`).
 Batería 24.4 V. Motores M1 (rueda 0, FL) y M2 (rueda 1, FR), ejes libres, sin ruedas.

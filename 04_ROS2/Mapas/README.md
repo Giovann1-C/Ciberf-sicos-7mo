@@ -1,10 +1,29 @@
-# Mapas de navegación de MoMA
+# Mapa del laboratorio — MoMA
 
-## Mapa del laboratorio
-- [Vista PNG recuperada](mapa_laboratorio.png) — imagen de referencia del [repositorio complementario](https://github.com/OsmarGonzalez267/Sistemas-Ciber-Fisicos/blob/87675cee9bb48816a8187f00e9e6896e8ef9e8df/docs/mapa_laboratorio.png), copiada sin modificar.
-- [Mapa operativo PGM](../../MOMA_FILI/maps/mapa_laboratorio.pgm) y [metadatos YAML](../../MOMA_FILI/maps/mapa_laboratorio.yaml) — ya presentes e idénticos al origen; se conservan juntos dentro del workspace para no romper AMCL ni la carga del mapa.
-- [README de funcionamiento](../../MOMA_FILI/README.md).
+[Inicio](../../README.md) · [ROS 2](../README.md) · [Manual de navegación](../../MOMA_FILI/README.md)
 
-![Vista del mapa del laboratorio](mapa_laboratorio.png)
+<p align="center"><a href="mapa_laboratorio.png"><img src="mapa_laboratorio.png" alt="Mapa de ocupación del laboratorio" width="720"></a><br><sub>Mapa del laboratorio obtenido mediante SLAM Toolbox; imagen de referencia conservada sin modificar.</sub></p>
 
-La vista PNG no sustituye al par YAML/PGM ni confirma precisión o éxito de navegación. El mapa se documenta como evidencia de software; el equipo debe verificar fecha, escala, condiciones y autorización de publicación. El mapa room.pgm de los paquetes anteriores permanece en su estructura original y se considera histórico.
+## Metadatos operativos
+
+| Parámetro | Valor |
+|---|---|
+| Resolución | 0.050 m/píxel |
+| Origen | (-2.166, -1.341, 0) |
+| Extensión reportada | 11.8 × 7.4 m |
+| Modo | trinary |
+| Umbral de ocupación / libre | 0.65 / 0.196 |
+
+El origen, resolución y umbrales provienen del YAML. La extensión corresponde a la documentación técnica. AMCL utiliza el par [mapa PGM](../../MOMA_FILI/maps/mapa_laboratorio.pgm) y [YAML](../../MOMA_FILI/maps/mapa_laboratorio.yaml), no la vista PNG.
+
+## Estaciones configuradas
+
+| Estación | X (m) | Y (m) | Yaw (°) |
+|---|---:|---:|---:|
+| inicio | 0.000 | 0.000 | 2.4 |
+| recoger | 1.468 | -0.225 | 0.0 |
+| dejar | 7.120 | 4.285 | 180.0 |
+
+Fuente: [estaciones.yaml](../../MOMA_FILI/estaciones.yaml). Las poses no son mediciones de precisión. El mapa anterior room.pgm se conserva como antecedente, no como mapa operativo.
+
+**Procedencia:** vista PNG del [repositorio complementario](https://github.com/OsmarGonzalez267/Sistemas-Ciber-Fisicos/blob/87675cee9bb48816a8187f00e9e6896e8ef9e8df/docs/mapa_laboratorio.png). Confirmar condiciones, escala y autorización de publicación. Ver [integración y configuración ROS](../moma-integracion-moma-fili.md).

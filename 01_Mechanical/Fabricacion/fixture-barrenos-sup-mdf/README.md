@@ -1,5 +1,10 @@
 # Fixture de barrenado del chasis superior (MDF 10 mm)
 
+[Inicio de MoMA](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../README.md)
+
+> **Contexto de la revisión del 5/12/2026:** Útil para la placa superior; las dimensiones y archivos de fabricación deben interpretarse según la revisión descrita en este documento.
+
+
 Fecha: 2026-10-27. CAD: `Documents\CAD_y_Diseno\solid\7° semestre\AMR\Fixture_sup_MDF\`
 (`Fixture_sup_MDF.SLDASM`, `MDF_sup_regleta`, `MDF_sup_puente`). Insertado en `Parte_Superior\Plataforma_Sup_Oct.SLDASM`.
 

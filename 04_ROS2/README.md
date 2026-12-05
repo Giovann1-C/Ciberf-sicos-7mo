@@ -1,25 +1,38 @@
-# 04 — ROS 2, navegación y manipulación
+# 04 · ROS 2, navegación y manipulación
 
-## Alcance del área
+[Inicio del repositorio](../README.md) · [Resumen IEEE](RESUMEN_IEEE.md) · [Índice de fuentes](INDICE_FUENTES.md)
 
-Intel NUC con Ubuntu 24.04 y ROS 2 Jazzy. MoveIt 2 planifica el brazo, Nav2/MPPI navega, SLAM/AMCL y EKF sustentan la localización. El workspace en GitHub contiene los paquetes de descripción, bringup, visión, ruedas y MoveIt. La revisión del 5/12 incorpora Xbox, teclado, arranque simplificado y coordinación MQTT.
+## Propósito
 
-## Guía de archivos
+El workspace MOMA_FILI integra nueve paquetes ROS 2 Jazzy, MoveIt 2, Nav2, EKF, AMCL, SLAM Toolbox, cámara, visión y Xbox. Los paquetes AMR_historico preservan las etapas previas de desarrollo.
 
-| Documento | Acceso |
+<p align="center"><img src="Mapas/mapa_laboratorio.png" width="640" alt="Mapa del laboratorio"><br><sub>Mapa operativo del laboratorio; resolución 5 cm/píxel.</sub></p>
+
+## Configuración y datos relevantes
+
+| Función | Implementación |
 |---|---|
-| Workspace publicado | [Abrir](../MOMA_FILI/) |
-| Control Xbox | [Paquete](../MOMA_FILI/src/moma_xbox/) |
-| FactoryTalk Optix | [Puente MQTT](../MOMA_FILI/tools/optix_rutina.py) |
-| Integración MoMA | [Abrir](moma-integracion-moma-fili.md) |
-| MoveIt | [Abrir](filiberto-moveit-integracion.md) |
-| Mapa del laboratorio | [Abrir](Mapas/README.md) |
-| Revisión de la NUC | [Abrir](../09_Documentation/actualizacion-respaldos-2026-12-05.md) |
-| Fuentes e inventario histórico | [Índice](INDICE_FUENTES.md) |
-| Síntesis para el artículo | [IEEE](RESUMEN_IEEE.md) |
+| Manipulación | MoveIt 2, SRDF/URDF, puente FollowJointTrajectory |
+| Navegación | NavFn + MPPI Omni |
+| Localización | AMCL, EKF, LiDAR filtrado |
+| Mapeo | SLAM Toolbox, mapa PGM/YAML 0.050 m/píxel |
+| Operación | RViz, web, teclado, Xbox, rutina MQTT |
 
-## Criterio de interpretación
+## Contenido y subsecciones
 
-Se incorporaron los fuentes seleccionados; la navegación y la teleoperación no deben publicar órdenes simultáneamente.
+| Recurso | Descripción |
+|---|---|
+| [Workspace actual](../MOMA_FILI/README.md) | Manual operativo completo. |
+| [Mapa del laboratorio](Mapas/README.md) | Vista de ocupación y metadatos. |
+| [Integración MoMA](moma-integracion-moma-fili.md) | Componentes y configuración. |
+| [MoveIt y brazo](filiberto-moveit-integracion.md) | Evolución de la integración. |
+| [Navegación inicial](navegacion-diseno-inicial.md) | Propuesta histórica. |
+| [AMR histórico](AMR_historico) | Workspaces y paquete de distribución previos. |
+| [RESUMEN_IEEE.md](RESUMEN_IEEE.md) | Síntesis técnica para el artículo. |
+| [INDICE_FUENTES.md](INDICE_FUENTES.md) | Inventario y procedencia documental. |
 
-[Inicio del repositorio](../README.md) · [Cierre documental del proyecto](../11_PMI/08-cierre/README.md)
+## Criterios de lectura y validación
+
+Las tolerancias 0.05 m y 0.05 rad son configuración de Nav2; no son precisión medida. No publicar cmd_vel simultáneamente desde navegación y teleoperación.
+
+Corte de integración: 5/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).

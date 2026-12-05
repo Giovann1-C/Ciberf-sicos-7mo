@@ -1,5 +1,10 @@
 # Videos de funcionamiento de MoMA
 
+[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../08_Experimental_Data/README.md)
+
+> **Contexto de la revisión del 5/12/2026:** Evidencias audiovisuales del funcionamiento. Cada video documenta una condición específica de prueba; no constituye por sí solo una medición de precisión, repetibilidad o autonomía.
+
+
 Registro audiovisual del desarrollo colectivo. Se centralizaron los 13 videos existentes en un único directorio, preservando nombre original, contenido y hash Git. La fecha y hora de los nombres proviene de WhatsApp; no garantiza la fecha del ensayo. El contenido audiovisual aún requiere revisión y descripción por el equipo.
 
 | ID de evidencia | Archivo original | Tamaño (MB) | Descripción de ensayo |

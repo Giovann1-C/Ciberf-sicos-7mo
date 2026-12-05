@@ -1,25 +1,36 @@
-# 03 — Control embebido
+# 03 · Control embebido y evolución de firmware
 
-## Alcance del área
+[Inicio del repositorio](../README.md) · [Resumen IEEE](RESUMEN_IEEE.md) · [Índice de fuentes](INDICE_FUENTES.md)
 
-Tláloc V3.1-NC para brazo: CAN, TRJ, interpolación, realimentación, gripper y paro NC. El respaldo del AMR Motores_AMR_IMU contiene control de ruedas a 100 Hz, STATE a 50 Hz, watchdog de 250 ms, IMU a 100 Hz y lazos con prealimentación y PI. Los 19 fuentes de aplicación y la configuración S32DS del respaldo están en [firmware/Motores_AMR_IMU](../firmware/Motores_AMR_IMU/); RTD y compilados no se redistribuyen.
+## Propósito
 
-## Guía de archivos
+El código actual se conserva en firmware/, no en los paquetes de banco de esta carpeta. Tláloc superior ejecuta trayectorias TRJ y gripper; Tláloc inferior calcula cinemática mecanum, referencias con rampas, PI con prealimentación y telemetría.
 
-| Documento | Acceso |
+
+
+## Configuración y datos relevantes
+
+| Placa | Configuración de código |
 |---|---|
-| Firmware de las dos NXP | [Abrir](../firmware/README.md) |
-| Tláloc superior: brazo | [Fuentes](../firmware/Tlaloc_Cobot/src/) |
-| Tláloc inferior: AMR | [Fuentes y Config Tools](../firmware/Motores_AMR_IMU/) |
-| Evolución de trayectorias | [Abrir](moma-evolucion-trayectorias.md) |
-| Firmware y seguridad del brazo | [Abrir](filiberto-firmware-y-seguridad.md) |
-| Control AMR histórico | [Abrir](AMR/) |
-| Revisión de respaldos | [Abrir](../09_Documentation/actualizacion-respaldos-2026-12-05.md) |
-| Fuentes e inventario histórico | [Índice](INDICE_FUENTES.md) |
-| Síntesis para el artículo | [IEEE](RESUMEN_IEEE.md) |
+| Brazo superior | UART texto 115200, 4 CAN IDs, TRJ, Hermite, C1 30 ms mínimo, heartbeat 1200 ms |
+| AMR inferior | UART binario 230400, control 100 Hz, STATE 50 Hz, watchdog 250 ms |
+| Gripper | PWM / ADC 12 bits, periodo 8 ms, confirmación 3 lecturas |
 
-## Criterio de interpretación
+## Contenido y subsecciones
 
-Las protecciones son funciones implementadas en código; no certifican seguridad ni precisión.
+| Recurso | Descripción |
+|---|---|
+| [Firmware superior actual](../firmware/Tlaloc_Cobot) | 3 archivos originales y proyecto S32DS previo. |
+| [Firmware inferior actual](../firmware/Motores_AMR_IMU) | 19 fuentes y configuración S32DS. |
+| [AMR histórico](AMR) | Banco, control, diagnóstico, librerías, seguridad y paquetes anteriores. |
+| [Evolución TRJ](moma-evolucion-trayectorias.md) | De SYNC4 a seguimiento continuo. |
+| [Firmware y seguridad histórico](filiberto-firmware-y-seguridad.md) | Base histórica, no reemplaza TRJ actual. |
+| [PI/PD/PID inicial](control-pi-pd-pid-diseno-inicial.md) | Diseño previo de control. |
+| [RESUMEN_IEEE.md](RESUMEN_IEEE.md) | Síntesis técnica para el artículo. |
+| [INDICE_FUENTES.md](INDICE_FUENTES.md) | Inventario y procedencia documental. |
 
-[Inicio del repositorio](../README.md) · [Cierre documental del proyecto](../11_PMI/08-cierre/README.md)
+## Criterios de lectura y validación
+
+Los 22 archivos de aplicación publicados coinciden con los ZIP originales. Los períodos, tolerancias y watchdog son parámetros configurados, no métricas medidas ni certificación de seguridad.
+
+Corte de integración: 5/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).

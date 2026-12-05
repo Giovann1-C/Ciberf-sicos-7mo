@@ -1,5 +1,10 @@
 # MEC-SOL-AL6061-025X6
 
+[Inicio de MoMA](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../08-cierre/conciliacion-registros.md)
+
+> **Contexto de la revisión del 5/12/2026:** Ficha de material de la línea base. Las dimensiones y cantidades de adquisición no reemplazan los planos del ensamble final.
+
+
 - **Descripcion:** Solera aluminio 6061-T6 1/4 x 6 in (6.35 x 152.4 mm), corte 1.2 m - eslabones Brazo_2, Brazo_3, Brazo4_1, Brazo1_1 (MarChina A249cr)
 - **Parte:** AL6061-025x6
 - **Fabricante:** MarChina

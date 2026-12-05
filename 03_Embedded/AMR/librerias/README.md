@@ -1,5 +1,10 @@
 # Librerías
 
+[Inicio de MoMA](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../firmware/Motores_AMR_IMU/README.md)
+
+> **Contexto de la revisión del 5/12/2026:** Librerías y recursos empleados durante el desarrollo del AMR. El código de aplicación de entrega se documenta por separado.
+
+
 ## Alcance
 Código reutilizable compartido por los demás módulos: cinemática mecanum, filtros, utilidades de matemáticas y tipos comunes.
 

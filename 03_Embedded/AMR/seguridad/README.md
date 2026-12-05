@@ -1,5 +1,10 @@
 # Seguridad
 
+[Inicio de MoMA](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../firmware/Motores_AMR_IMU/README.md)
+
+> **Contexto de la revisión del 5/12/2026:** Antecedentes de seguridad del AMR. Los mecanismos descritos deben contrastarse con el watchdog y las funciones de parada de la revisión actual; no constituyen certificación.
+
+
 ## Alcance
 Cadena de paro de emergencia, supervisión de la zona de trabajo, límites de velocidad y lógica de parada segura ante obstáculo.
 

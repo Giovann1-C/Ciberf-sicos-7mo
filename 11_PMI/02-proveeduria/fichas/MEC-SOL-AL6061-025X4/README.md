@@ -1,5 +1,10 @@
 # MEC-SOL-AL6061-025X4
 
+[Inicio de MoMA](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../08-cierre/conciliacion-registros.md)
+
+> **Contexto de la revisión del 5/12/2026:** Ficha de material de la línea base. No asumir que toda la solera adquirida corresponde a piezas instaladas en la configuración final.
+
+
 > **DESCARTADO 2026-09-30.** Se eligió 6061-T6 de 1/4 × 6 in → **MEC-SOL-AL6061-025X6**.
 > Cortes y programas CNC: `proyecto-reto/04-manufactura/cam-brazo/README.md`.
 

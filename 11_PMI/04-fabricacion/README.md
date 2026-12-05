@@ -1,12 +1,18 @@
 # Fabricación y hojas viajeras
 
-Siete OF registradas: seis terminadas y una liberada. Se conserva el estado del registro; no implica que todas las inspecciones hayan sido firmadas.
+[Inicio del repositorio](../../README.md) · [Índice PMI](../README.md) · [Expediente de cierre](../08-cierre/README.md)
 
-| Recurso | Acceso |
+## Propósito
+
+Siete órdenes de fabricación: seis terminadas y una liberada en el registro. Las hojas viajeras se conservan con sus estados originales; no equivalen a inspección dimensional o aceptación firmada.
+
+## Archivos y subsecciones
+
+| Recurso | Contenido |
 |---|---|
-| Registro OF | [Abrir](ordenes-fabricacion/registro-of.csv) |
-| Hojas viajeras | [Abrir](hojas-viajeras/) |
-| Diseño y manufactura | [Abrir](../../01_Mechanical/README.md) |
-| Conciliación | [Abrir](../08-cierre/conciliacion-registros.md) |
+| [hojas-viajeras](hojas-viajeras) | Subsección con documentos originales. |
+| [ordenes-fabricacion](ordenes-fabricacion) | Subsección con documentos originales. |
 
-[Índice PMI](../README.md)
+## Lectura y trazabilidad
+
+Consultar la [conciliación de registros](../08-cierre/conciliacion-registros.md), el [inventario de configuración](../08-cierre/inventario-configuracion.md) y la [matriz de aceptación](../08-cierre/matriz-aceptacion.md) para el corte del 5 de diciembre de 2026. Los registros originales se preservan sin inventar compras, firmas, costos o entregables.

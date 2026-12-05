@@ -1,5 +1,7 @@
 # Firmware de MoMA — dos FRDM-A-S32K344
 
+[Inicio](../README.md) · [Workspace NUC](../MOMA_FILI/README.md) · [Contrato de comunicaciones](../06_Communications/contrato-interfaces-moma.md)
+
 El robot usa dos microcontroladores independientes. No intercambiar sus puertos, protocolos ni firmware.
 
 | Tarjeta | Proyecto | Enlace NUC | Función |
@@ -25,3 +27,12 @@ Para el brazo, importar Tlaloc_Cobot en S32 Design Studio y revisar la configura
 Para el AMR, importar el proyecto Motores_AMR_IMU y regenerar las dependencias y configuración de NXP con RTD autorizado o utilizar el respaldo privado completo. No es una distribución autónoma compilable sin esas dependencias.
 
 [Contrato de interfaces](../06_Communications/contrato-interfaces-moma.md) · [Revisión de respaldos](../09_Documentation/actualizacion-respaldos-2026-12-05.md) · [Historial](../09_Documentation/filiberto-trazabilidad-versiones.md)
+
+## Archivos y trazabilidad
+
+| Proyecto | Fuentes | Configuración |
+|---|---|---|
+| [Superior: Tlaloc_Cobot](Tlaloc_Cobot/README.md) | [3 fuentes](Tlaloc_Cobot/src/README.md) | Proyecto previo de S32DS; compatibilidad de compilación por verificar |
+| [Inferior: Motores_AMR_IMU](Motores_AMR_IMU/README.md) | [19 fuentes](Motores_AMR_IMU/src/README.md) | .mex, .cproject, .project y configuración de reloj |
+
+[Revisión publicada en PR #19](https://github.com/Giovann1-C/Ciberf-sicos-7mo/pull/19). No se incluyen nuevos binarios ni dependencias propietarias sin autorización.

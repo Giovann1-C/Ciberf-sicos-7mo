@@ -1,22 +1,35 @@
-# 10 — Evidencia audiovisual, CAD y FEA
+# 10 · Evidencia audiovisual y documentación visual
 
-## Alcance del área
+[Inicio del repositorio](../README.md) · [Resumen IEEE](RESUMEN_IEEE.md) · [Índice de fuentes](INDICE_FUENTES.md)
 
-Colección central de videos de funcionamiento, renders y estudios. Se preservan 13 archivos audiovisuales con sus nombres y hashes originales. El README_AI del respaldo señala un enlace de demostración; su contenido no se ha revisado aquí.
+## Propósito
 
-## Guía de archivos
+Los materiales visuales se centralizan para facilitar evaluación y reproducción del expediente. Se conservan las vistas exportadas de SolidWorks, comparaciones FEA históricas y 13 videos existentes con sus nombres originales.
 
-| Documento | Acceso |
+<p align="center"><img src="CAD_y_FEA/moma_isometrica.png" width="600" alt="Vista isométrica del CAD"><br><sub>Modelo del ensamble completo.</sub></p>
+
+## Configuración y datos relevantes
+
+| Colección | Uso |
 |---|---|
-| Videos de funcionamiento | [Abrir](Videos_Funcionamiento/README.md) |
-| CAD y FEA | [Abrir](CAD_y_FEA/) |
-| Registro de evidencia | [Abrir](../08_Experimental_Data/moma-evidencias-validacion.md) |
-| Matriz de aceptación | [Abrir](../11_PMI/08-cierre/matriz-aceptacion.md) |
-| Fuentes e inventario histórico | [Índice](INDICE_FUENTES.md) |
-| Síntesis para el artículo | [IEEE](RESUMEN_IEEE.md) |
+| CAD_y_FEA | Vistas isométrica, trimétrica, frontal, lateral y planta; rueda y simulación |
+| Videos_Funcionamiento | Archivos audiovisuales del desarrollo, conservados por hash |
+| Evidencia experimental | CSV, lecturas y matriz de aceptación en sus áreas técnicas |
 
-## Criterio de interpretación
+## Contenido y subsecciones
 
-Etiquetar videos por ensayo después de revisarlos y confirmar permiso de publicación; los nombres no prueban resultados.
+| Recurso | Descripción |
+|---|---|
+| [Vistas CAD y FEA](CAD_y_FEA) | Galería de diseño y estudios. |
+| [Videos](Videos_Funcionamiento/README.md) | Índice de 13 archivos. |
+| [Evidencias pendientes](filiberto-evidencias-pendientes.md) | Lista histórica de recursos por recopilar. |
+| [Datos experimentales](../08_Experimental_Data/README.md) | Registros cuantitativos. |
+| [Trazabilidad de activos](../09_Documentation/organizacion-activos.md) | Procedencia y organización. |
+| [RESUMEN_IEEE.md](RESUMEN_IEEE.md) | Síntesis técnica para el artículo. |
+| [INDICE_FUENTES.md](INDICE_FUENTES.md) | Inventario y procedencia documental. |
 
-[Inicio del repositorio](../README.md) · [Cierre documental del proyecto](../11_PMI/08-cierre/README.md)
+## Criterios de lectura y validación
+
+Los nombres de los videos no identifican por sí mismos el ensayo ni prueban éxito. Las imágenes CAD/FEA no sustituyen pruebas físicas.
+
+Corte de integración: 5/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).

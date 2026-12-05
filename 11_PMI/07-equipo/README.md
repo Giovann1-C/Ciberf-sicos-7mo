@@ -1,11 +1,17 @@
-# Gestión y colaboración
+# Organización del equipo
 
-Conservar el acuerdo original del equipo y registrar los cambios con commits/PR. No marcar trabajos concluidos por el nombre de un archivo; exigir evidencia y revisión del responsable.
+[Inicio del repositorio](../../README.md) · [Índice PMI](../README.md) · [Expediente de cierre](../08-cierre/README.md)
 
-| Recurso | Acceso |
+## Propósito
+
+Acuerdos de trabajo y coordinación del equipo. Los responsables conservan la revisión de evidencia; no se considera concluido un entregable por su nombre de archivo.
+
+## Archivos y subsecciones
+
+| Recurso | Contenido |
 |---|---|
-| Acuerdo histórico | [Abrir](como-trabaja-el-equipo.md) |
-| Cierre y responsables | [Abrir](../08-cierre/README.md) |
-| Reglas del repositorio | [Abrir](../../README.md) |
+| [como-trabaja-el-equipo.md](como-trabaja-el-equipo.md) | Documento de gestión y trazabilidad. |
 
-[Índice PMI](../README.md)
+## Lectura y trazabilidad
+
+Consultar la [conciliación de registros](../08-cierre/conciliacion-registros.md), el [inventario de configuración](../08-cierre/inventario-configuracion.md) y la [matriz de aceptación](../08-cierre/matriz-aceptacion.md) para el corte del 5 de diciembre de 2026. Los registros originales se preservan sin inventar compras, firmas, costos o entregables.

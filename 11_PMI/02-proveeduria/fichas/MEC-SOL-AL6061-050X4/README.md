@@ -1,5 +1,10 @@
 # MEC-SOL-AL6061-050X4
 
+[Inicio de MoMA](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../08-cierre/conciliacion-registros.md)
+
+> **Contexto de la revisión del 5/12/2026:** Ficha de material de la línea base. Mantener trazabilidad de la compra sin inferir su instalación a partir del registro administrativo.
+
+
 - **Descripcion:** Solera aluminio 6061-T6 1/2 x 4 in (12.7 x 101.6 mm), corte 0.15 m - pieza Brazo1_2
 - **Parte:** AL6061-050x4
 - **Fabricante:** Generico

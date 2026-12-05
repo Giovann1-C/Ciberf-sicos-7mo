@@ -1,5 +1,10 @@
 # Fixture de barrenado del chasis inferior (MDF 10 mm)
 
+[Inicio de MoMA](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../README.md)
+
+> **Contexto de la revisión del 5/12/2026:** Documentación del útil de fabricación de barrenos; conservar las geometrías y archivos de corte como antecedentes del proceso.
+
+
 Actualizado: 2026-10-23. **Versión vigente: medio fixture mínimo, `chasis_soldado_min/`.**
 Solo se barrenan los 2 agujeros más alejados del centro de cada tubería (z = 773.26 y 798.26 al frente; 1288.26 y 1313.26 atrás).
 Es un solo medio fixture para el eje delantero; girado 180° sirve para el trasero. Cabe en una hoja de MDF de **65 × 44 cm**.

@@ -1,5 +1,10 @@
 # Consolidación de aportaciones del equipo — MoMA
 
+[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../actualizacion-respaldos-2026-12-05.md)
+
+> **Contexto de la revisión del 5/12/2026:** Índice de integración técnica; utilizar las versiones de entrega y el resumen de actualización como referencia para distinguir los archivos finales de sus antecedentes.
+
+
 Origen: [Sistemas-Ciber-Fisicos](https://github.com/OsmarGonzalez267/Sistemas-Ciber-Fisicos) (solo lectura), commit [87675ce](https://github.com/OsmarGonzalez267/Sistemas-Ciber-Fisicos/commit/87675cee9bb48816a8187f00e9e6896e8ef9e8df). Destino comparado: 3edc28e71e745a9e2a5e55167ad3532c2d468ea3. Se mantiene la procedencia del equipo, no se atribuye autoría nueva a los archivos recuperados.
 
 ## Inventario

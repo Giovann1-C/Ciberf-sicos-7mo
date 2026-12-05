@@ -1,5 +1,10 @@
 # Datos técnicos del MoMA (plataforma AMR + brazo) para el artículo
 
+[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../actualizacion-respaldos-2026-12-05.md)
+
+> **Contexto de la revisión del 5/12/2026:** Síntesis técnica del artículo; contrastar parámetros y estados históricos con los respaldos incorporados el 5/12/2026. Los datos originales y la configuración ejecutada prevalecen sobre la síntesis.
+
+
 > **Corrección de fabricación (30/11/2026, confirmación del equipo):** rodillos PETG, ejes de rodillo de aluminio y flechas motor–rueda de varilla hexagonal de aluminio. Las simulaciones y propuestas anteriores con TPU y acero se conservan como antecedentes; no representan una validación de los materiales finales.
 
 Recopilado el 2026-11-30 del CAD `AMR_COMPLETO.SLDASM` (SolidWorks, medido por API) y de los documentos del repo.

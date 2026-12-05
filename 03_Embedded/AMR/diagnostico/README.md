@@ -1,5 +1,10 @@
 # Diagnóstico
 
+[Inicio de MoMA](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../firmware/Motores_AMR_IMU/README.md)
+
+> **Contexto de la revisión del 5/12/2026:** Utilidades de diagnóstico de las etapas de banco del AMR, conservadas por trazabilidad. Verificar protocolo, versión y puertos antes de utilizarlas.
+
+
 ## Alcance
 Registro de eventos, telemetría, detección de fallas, autoprueba al arranque y tablero de estado de la celda.
 

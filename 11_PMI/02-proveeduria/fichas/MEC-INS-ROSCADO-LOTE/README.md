@@ -1,5 +1,10 @@
 # MEC-INS-ROSCADO-LOTE
 
+[Inicio de MoMA](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../08-cierre/conciliacion-registros.md)
+
+> **Contexto de la revisión del 5/12/2026:** Ficha de proveeduría de insertos roscados. Conservar las condiciones de adquisición originales y distinguirlas de las cantidades realmente instaladas.
+
+
 - **Descripcion:** Insertos roscados (lote) - compra Amazon
 - **Parte:** INSERTOS-LOTE
 - **Fabricante:** Generico

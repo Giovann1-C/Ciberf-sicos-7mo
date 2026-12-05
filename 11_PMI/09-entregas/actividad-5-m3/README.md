@@ -1,5 +1,10 @@
 # Actividad 5 — Módulo 3, Administración de Proyectos
 
+[Inicio de MoMA](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../08-cierre/README.md)
+
+> **Contexto de la revisión del 5/12/2026:** Entrega académica histórica del módulo 3. Se conserva según su alcance original; para el estado de diciembre consultar el expediente final.
+
+
 **Proyecto:** Sistema de automatización para talleres de CNC
 
 **Curso:** MR3005C.601 — Sistemas Ciber-Físicos · Ago–Dic 2026

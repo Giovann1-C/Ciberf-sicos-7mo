@@ -1,5 +1,10 @@
 # Modelo URDF con datos del CAD (2026-11-14)
 
+[Inicio de MoMA](../../../../../../../README.md) · [Área de documentación](../../../../README.md) · [Referencia relacionada](../../../../../../../MOMA_FILI/src/moma_chassis_description/README.md)
+
+> **Contexto de la revisión del 5/12/2026:** Modelos y geometría de una etapa anterior de navegación; consultar la descripción actual integrada para el robot de diciembre.
+
+
 `urdf/amr_cad.urdf.xacro` + `meshes/` salen de `Chasis_ruedas.SLDASM` (rueda v7). El modelo anterior
 `amr.urdf.xacro` **no se tocó**: tiene el mismo árbol de TF (`base_footprint → base_link → wheel_*_link, laser,
 camera_link`), así que se puede cambiar de uno a otro. Ver: `ros2 launch amr_description display_cad.launch.py`.
