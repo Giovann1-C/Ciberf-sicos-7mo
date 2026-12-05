@@ -1,12 +1,22 @@
-Fotografías y videos del desarrollo
+# 10 — Evidencia audiovisual, CAD y FEA
 
-## Documentación del artículo IEEE
+## Alcance del área
 
-- [Índice de fuentes existentes](INDICE_FUENTES.md)
-- [Resumen técnico y pendientes](RESUMEN_IEEE.md)
+Colección central de videos de funcionamiento, renders y estudios. Se preservan 13 archivos audiovisuales con sus nombres y hashes originales. El README_AI del respaldo señala un enlace de demostración; su contenido no se ha revisado aquí.
 
-Agregar documentación nueva de esta área con su procedencia, versión y estado de validación. No mover código funcional ni duplicar archivos pesados. Consultar el [plan de organización](../09_Documentation/PLAN_ORGANIZACION.md).
+## Guía de archivos
 
-## Evidencia audiovisual
+| Documento | Acceso |
+|---|---|
+| Videos de funcionamiento | [Abrir](Videos_Funcionamiento/README.md) |
+| CAD y FEA | [Abrir](CAD_y_FEA/) |
+| Registro de evidencia | [Abrir](../08_Experimental_Data/moma-evidencias-validacion.md) |
+| Matriz de aceptación | [Abrir](../11_PMI/08-cierre/matriz-aceptacion.md) |
+| Fuentes e inventario histórico | [Índice](INDICE_FUENTES.md) |
+| Síntesis para el artículo | [IEEE](RESUMEN_IEEE.md) |
 
-- [Videos de funcionamiento: inventario y archivos](Videos_Funcionamiento/README.md)
+## Criterio de interpretación
+
+Etiquetar videos por ensayo después de revisarlos y confirmar permiso de publicación; los nombres no prueban resultados.
+
+[Inicio del repositorio](../README.md) · [Cierre documental del proyecto](../11_PMI/08-cierre/README.md)

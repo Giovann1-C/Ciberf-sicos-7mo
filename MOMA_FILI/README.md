@@ -404,3 +404,8 @@ Sin cambio: joints (`Joint_0`..`Joint_3`), frames (`base_link`, `amr_base_link`,
 
 - Grabar las estaciones `recoger` y `dejar` y la pose `dejar` del brazo, y probar `./ruta.sh` completa.
 - Ajustar `FONDO` en `tools/vision.py` si el gripper cierra muy en la orilla de la pieza.
+
+
+## Revisión del respaldo NUC (5/12/2026)
+
+La versión publicada conserva sus instrucciones anteriores. El respaldo del equipo contiene además moma_xbox, teclado.sh, run.sh, optix.sh, tools/optix_rutina.py y cambios en ruta, visión, bringup y web. Estos archivos nuevos todavía no están incorporados al workspace publicado; no ejecutar instrucciones de una versión contra otra. [Revisión técnica](../09_Documentation/actualizacion-respaldos-2026-12-05.md) · [Contrato de interfaces](../06_Communications/contrato-interfaces-moma.md).

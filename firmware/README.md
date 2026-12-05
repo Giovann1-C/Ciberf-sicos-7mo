@@ -38,5 +38,9 @@ PTA17 y PTB20 no aparecen en el `.mex`: se configuran por registro (`EStop_Init`
   seguidas) y avisa `PIEZA_PERDIDA`. Sus errores salen como `GRIP_ERR` para no abortar una trayectoria.
 - El paro físico congela el gripper y bloquea sus órdenes; el STOP por software no.
 
-Historial del firmware: V2.2 (`versiones/V3_…`), V2.3 (`versiones/V4_…`), V3.0/V3.1 (`versiones/V5_…`),
+Historial del firmware (rutas originales, consultar la [trazabilidad](../09_Documentation/filiberto-trazabilidad-versiones.md)): V2.2 (`versiones/V3_…`), V2.3 (`versiones/V4_…`), V3.0/V3.1 (`versiones/V5_…`),
 V3.1-NC (`versiones/V7_…`, igual a esta carpeta).
+
+## Revisión de los respaldos (5/12/2026)
+
+El COBOT.zip contiene tres fuentes nuevos (main.c, gripper.c, gripper.h); deben incorporarse juntos. El ELF publicado es de la versión anterior y no se ha comprobado que corresponda al respaldo. LLANTAS.zip contiene Motores_AMR_IMU (RTD 7.0.0), con 19 fuentes/cabeceras de aplicación; el código de banco publicado permanece en [03_Embedded/AMR](../03_Embedded/AMR/). El firmware de ruedas usa 230400 nominal con la NUC según configuración generada y puente ROS. Conservar el respaldo completo en almacenamiento autorizado y no redistribuir RTD, claves o artefactos sin autorización. [Detalle](../09_Documentation/actualizacion-respaldos-2026-12-05.md).

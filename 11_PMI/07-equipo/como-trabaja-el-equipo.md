@@ -136,3 +136,8 @@ python herramientas/erp.py of --parte "AMR Mecanum" --cantidad 1 --entrega 2026-
 - **No comprar sin PO registrada.**
 - **No subir archivos pesados a GitHub.** Se vuelve lento para todos.
 - **No dejar una tarea bloqueada sin avisar.**
+
+
+## Actualización documental del 5/12/2026
+
+El texto anterior es un acuerdo histórico. La promoción automática de tareas por coincidencia de palabras en nombres se encuentra suspendida. A partir de este corte se usa evidencia específica y revisión del responsable, con trazabilidad en commits y PR. [Cierre documental](../08-cierre/README.md).

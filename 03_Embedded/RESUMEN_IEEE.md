@@ -12,3 +12,11 @@ El directorio control/firmware-frdm-s32k344 contiene núcleo modular, HAL, confi
 - [03_Embedded/AMR/control/firmware-frdm-s32k344/docs/etapas-control-motores.md](../03_Embedded/AMR/control/firmware-frdm-s32k344/docs/etapas-control-motores.md)
 - [03_Embedded/AMR/control/esp32-control-remoto/LEEME.md](../03_Embedded/AMR/control/esp32-control-remoto/LEEME.md)
 - [Índice de fuentes](INDICE_FUENTES.md)
+
+## Corte documental del 5/12/2026
+
+Tláloc V3.1-NC para brazo: CAN, TRJ, interpolación, realimentación, gripper y paro NC. El respaldo del AMR Motores_AMR_IMU contiene control de ruedas a 100 Hz, STATE a 50 Hz, watchdog de 250 ms, IMU a 100 Hz y lazos con prealimentación y PI. El respaldo aún no está trasladado íntegramente al árbol ejecutable.
+
+Las protecciones son funciones implementadas en código; no certifican seguridad ni precisión.
+
+Fuente adicional: [revisión de los respaldos](../09_Documentation/actualizacion-respaldos-2026-12-05.md).
