@@ -1,5 +1,10 @@
 # Control remoto del MoMa (WireGuard)
 
+[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../09_Documentation/actualizacion-respaldos-2026-12-05.md)
+
+> **Contexto de la revisión del 5/12/2026:** Documentación de acceso remoto de la NUC. Antes de aplicar cualquier configuración, revisar el entorno de red, credenciales locales y permisos; no divulgar contraseñas ni claves privadas. La ejecución del robot requiere supervisión presencial.
+
+
 Sirve para entrar a la NUC desde fuera del laboratorio sin dejar ROS expuesto en el WiFi.
 
 **Primera vez con el robot:** seguir [`GUIA-PRIMERA-PRUEBA.md`](GUIA-PRIMERA-PRUEBA.md).
