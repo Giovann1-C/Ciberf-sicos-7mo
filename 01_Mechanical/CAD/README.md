@@ -1,5 +1,10 @@
 # CAD de MoMA y modelos de referencia
 
+[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../10_Evidence/CAD_y_FEA/README.md)
+
+> **Contexto de la revisión del 5/12/2026:** Modelos CAD y archivos de referencia del ensamble de MoMA.
+
+
 | Archivo | Tipo y origen |
 |---|---|
 | [Diseno_Chasis_AGV.zip](Diseno_Chasis_AGV.zip) | Archivo comprimido de diseño de chasis, trasladado desde la raíz; contenido idéntico al [repositorio complementario](https://github.com/OsmarGonzalez267/Sistemas-Ciber-Fisicos/blob/87675cee9bb48816a8187f00e9e6896e8ef9e8df/cad/Dise%C3%B1o%20Chasis%20AGV.zip). |
