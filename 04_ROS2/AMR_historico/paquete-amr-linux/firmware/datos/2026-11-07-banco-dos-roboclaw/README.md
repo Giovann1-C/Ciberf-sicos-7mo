@@ -1,5 +1,10 @@
 # Banco con dos RoboClaw (2026-11-07)
 
+[Inicio de MoMA](../../../../../../README.md) · [Área de documentación](../../../README.md) · [Referencia relacionada](../../../../../../08_Experimental_Data/README.md)
+
+> **Contexto de la revisión del 5/12/2026:** Registro histórico de banco con dos RoboClaw, distribuido con el paquete Linux. No sumar copias del mismo ensayo como repeticiones independientes.
+
+
 Ruedas 2 (RL, 0x81 M1) y 3 (RR, 0x81 M2), sin rueda ni carga, 24 V. Unidad 0 en LPUART4, unidad 1 en LPUART11.
 Unidades en rad/s con AMR_TICKS_PER_REV = 4096 (provisional).
 
