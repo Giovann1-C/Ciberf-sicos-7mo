@@ -2,13 +2,15 @@
 
 ## Alcance del área
 
-Tláloc V3.1-NC para brazo: CAN, TRJ, interpolación, realimentación, gripper y paro NC. El respaldo del AMR Motores_AMR_IMU contiene control de ruedas a 100 Hz, STATE a 50 Hz, watchdog de 250 ms, IMU a 100 Hz y lazos con prealimentación y PI. El respaldo aún no está trasladado íntegramente al árbol ejecutable.
+Tláloc V3.1-NC para brazo: CAN, TRJ, interpolación, realimentación, gripper y paro NC. El respaldo del AMR Motores_AMR_IMU contiene control de ruedas a 100 Hz, STATE a 50 Hz, watchdog de 250 ms, IMU a 100 Hz y lazos con prealimentación y PI. Los 19 fuentes de aplicación y la configuración S32DS del respaldo están en [firmware/Motores_AMR_IMU](../firmware/Motores_AMR_IMU/); RTD y compilados no se redistribuyen.
 
 ## Guía de archivos
 
 | Documento | Acceso |
 |---|---|
-| Firmware disponible | [Abrir](../firmware/README.md) |
+| Firmware de las dos NXP | [Abrir](../firmware/README.md) |
+| Tláloc superior: brazo | [Fuentes](../firmware/Tlaloc_Cobot/src/) |
+| Tláloc inferior: AMR | [Fuentes y Config Tools](../firmware/Motores_AMR_IMU/) |
 | Evolución de trayectorias | [Abrir](moma-evolucion-trayectorias.md) |
 | Firmware y seguridad del brazo | [Abrir](filiberto-firmware-y-seguridad.md) |
 | Control AMR histórico | [Abrir](AMR/) |

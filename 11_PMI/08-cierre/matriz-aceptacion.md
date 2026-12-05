@@ -9,7 +9,7 @@ Estados: **Documentado** = fuente existente; **Reportado** = declaración del eq
 | Manipulación | Trayectoria de cuatro articulaciones y agarre | [Validación](../../08_Experimental_Data/filiberto-validacion-preliminar.md), [registros](../../08_Experimental_Data/moma-evidencias-validacion.md) | Reportado; evidencia preliminar |
 | Navegación | Mapa, localización y desplazamiento entre estaciones | [Mapas](../../04_ROS2/Mapas/README.md), [workspace](../../MOMA_FILI/) | Configuración documentada; operación reportada |
 | Visión | Localización y entrega de objetivo | [Percepción](../../07_Perception/README.md) | Código documentado; métricas no acreditadas |
-| MQTT | Orden, estado y confirmación de entrega | [Contrato](../../06_Communications/contrato-interfaces-moma.md) | Implementación en respaldo; logs de ejecución no acreditados |
+| MQTT | Orden, estado y confirmación de entrega | [Contrato](../../06_Communications/contrato-interfaces-moma.md) | Implementación publicada; logs de ejecución no acreditados |
 | Ciclo integrado | Recoger, transportar, depositar y regresar | README_AI del respaldo; [videos](../../10_Evidence/Videos_Funcionamiento/README.md) | Reportado; sin serie de repeticiones |
 | Celda industrial | Inspección y clasificación enlazadas al ciclo | [Alcance](../../05_Industrial_Control/README.md) | Reportado; programas externos no acreditados |
 | Seguridad | Ensayos de paro, fallos y recuperación en condiciones definidas | [Firmware](../../firmware/README.md) | Lógica documentada; certificación no acreditada |

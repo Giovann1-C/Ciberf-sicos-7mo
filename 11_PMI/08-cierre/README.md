@@ -4,14 +4,14 @@
 
 ## Resumen ejecutivo
 
-El proyecto evolucionó de una propuesta de alimentación CNC a un manipulador móvil de cuatro GDL y base mecanum coordinado con una celda de inspección y clasificación. La NUC ejecuta ROS 2 Jazzy, navegación, manipulación, visión y gestión de misión; dos NXP S32K344 controlan los actuadores. El respaldo final aporta integración MQTT/Optix y teleoperación. El equipo reporta la demostración del ciclo; se conservan las fuentes y registros disponibles, diferenciando lo reportado de lo medido.
+El proyecto evolucionó de una propuesta de alimentación CNC a un manipulador móvil de cuatro GDL y base mecanum coordinado con una celda de inspección y clasificación. La NUC ejecuta ROS 2 Jazzy, navegación, manipulación, visión y gestión de misión; dos NXP S32K344 controlan los actuadores. La revisión final publicada incorpora integración MQTT/Optix y teleoperación. El equipo reporta la demostración del ciclo; se conservan las fuentes y registros disponibles, diferenciando lo reportado de lo medido.
 
 | Dimensión | Estado del expediente |
 |---|---|
 | Alcance | Cambios trazados; CNC directo fuera de alcance |
 | Compras | 10 OC registradas: 5 recibidas, 5 canceladas |
 | Fabricación | 7 OF registradas: 6 terminadas, 1 liberada |
-| Software | Workspace y firmware publicados; diferencias del respaldo documentadas |
+| Software | Workspace NUC, firmware de ambas NXP y configuración de proyecto AMR publicados; exclusiones y verificación documentadas |
 | Calidad | Ensayos históricos y demostración reportada; aceptación formal no documentada |
 | Entrega IEEE | Fuentes organizadas; manuscrito final y entrega no acreditados aquí |
 

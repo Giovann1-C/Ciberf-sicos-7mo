@@ -15,7 +15,7 @@ Conservar proyecto-reto y 11_PMI/herramientas como fuentes de administración, E
 
 ## Corte documental del 5/12/2026
 
-Punto de entrada al manuscrito: formato IEEE Journal, máximo 15 páginas, un único main.tex; códigos y anexos fuera del artículo. La revisión de los tres respaldos consolida parámetros y diferencias respecto al código publicado. Los documentos por subsistema distinguen fuentes, hipótesis y evidencia.
+Punto de entrada al manuscrito: formato IEEE Journal, máximo 15 páginas, un único main.tex; códigos y anexos fuera del artículo. La revisión de los tres respaldos consolida parámetros y cambios incorporados al código publicado. Los documentos por subsistema distinguen fuentes, hipótesis y evidencia.
 
 No identificar el manuscrito como entregado sin el archivo final ni su registro de entrega.
 

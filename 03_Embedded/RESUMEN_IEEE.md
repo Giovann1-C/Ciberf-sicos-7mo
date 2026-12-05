@@ -15,7 +15,7 @@ El directorio control/firmware-frdm-s32k344 contiene núcleo modular, HAL, confi
 
 ## Corte documental del 5/12/2026
 
-Tláloc V3.1-NC para brazo: CAN, TRJ, interpolación, realimentación, gripper y paro NC. El respaldo del AMR Motores_AMR_IMU contiene control de ruedas a 100 Hz, STATE a 50 Hz, watchdog de 250 ms, IMU a 100 Hz y lazos con prealimentación y PI. El respaldo aún no está trasladado íntegramente al árbol ejecutable.
+Tláloc V3.1-NC para brazo: CAN, TRJ, interpolación, realimentación, gripper y paro NC. El respaldo del AMR Motores_AMR_IMU contiene control de ruedas a 100 Hz, STATE a 50 Hz, watchdog de 250 ms, IMU a 100 Hz y lazos con prealimentación y PI. Los 19 fuentes de aplicación y la configuración S32DS del respaldo están en [firmware/Motores_AMR_IMU](../firmware/Motores_AMR_IMU/); RTD y compilados no se redistribuyen.
 
 Las protecciones son funciones implementadas en código; no certifican seguridad ni precisión.
 

@@ -2,12 +2,13 @@
 
 ## Alcance del área
 
-El alcance final es transporte y entrega de piezas por MoMA para inspección UR3/Cognex y clasificación mediante Kinova sobre riel. El respaldo NUC contiene un puente MQTT hacia FactoryTalk Optix que recibe inicio/detención, ejecuta la rutina y publica estado y entrega. El programa de PLC y los controladores externos no están en los tres ZIP.
+El alcance final es transporte y entrega de piezas por MoMA para inspección UR3/Cognex y clasificación mediante Kinova sobre riel. El workspace NUC contiene un puente MQTT hacia FactoryTalk Optix que recibe inicio/detención, ejecuta la rutina y publica estado y entrega. El programa de PLC y los controladores externos no están en los tres ZIP.
 
 ## Guía de archivos
 
 | Documento | Acceso |
 |---|---|
+| Puente Optix en NUC | [Código](../MOMA_FILI/tools/optix_rutina.py) |
 | Contrato MQTT | [Abrir](../06_Communications/contrato-interfaces-moma.md) |
 | Alcance y cambios | [Abrir](../09_Documentation/cambios-alcance-pmi.md) |
 | Diseño CNC histórico | [Abrir](coordinacion-cnc-diseno-inicial.md) |
