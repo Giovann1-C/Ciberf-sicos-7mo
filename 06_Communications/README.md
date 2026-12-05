@@ -1,22 +1,38 @@
-# 06 — Interfaces y comunicaciones
+# 06 · Comunicaciones e interfaces
 
-## Alcance del área
+[Inicio del repositorio](../README.md) · [Resumen IEEE](RESUMEN_IEEE.md) · [Índice de fuentes](INDICE_FUENTES.md)
 
-UART NUC–brazo a 115200; NUC–ruedas a 230400 nominal en el puente ROS y configuración generada del respaldo. RoboClaw por Packet Serial independiente; CAN para GIM8108; I²C para IMU. MQTT QoS 1 vincula MoMA y Optix. No compartir credenciales, claves ni configuraciones privadas.
+## Propósito
 
-## Guía de archivos
+El sistema distingue protocolos seriales, buses de actuadores y la coordinación de alto nivel. Las dos NXP son independientes y la inferior utiliza el doble de baud rate que la superior.
 
-| Documento | Acceso |
+
+
+## Configuración y datos relevantes
+
+| Enlace | Formato |
 |---|---|
-| Contrato de interfaces | [Abrir](contrato-interfaces-moma.md) |
-| UART y CAN del brazo | [Abrir](filiberto-uart-can.md) |
-| Diseño histórico | [Abrir](Diseno_historico/) |
-| Revisión de fuentes | [Abrir](../09_Documentation/actualizacion-respaldos-2026-12-05.md) |
-| Fuentes e inventario histórico | [Índice](INDICE_FUENTES.md) |
-| Síntesis para el artículo | [IEEE](RESUMEN_IEEE.md) |
+| NUC ↔ brazo superior | UART 115200, strings TRJ/STATUS/GRIP |
+| NUC ↔ AMR inferior | UART 230400, tramas binarias AA 55 |
+| NXP superior ↔ GIM8108 | CAN, IDs 0x01–0x04 |
+| NXP inferior ↔ RoboClaw | Packet Serial, LPUART4 y 11, 115200 nominal |
+| NXP inferior ↔ IMU | I²C |
+| NUC ↔ Optix | MQTT QoS 1, JSON |
 
-## Criterio de interpretación
+## Contenido y subsecciones
 
-Distinguir valores nominales, valores generados y latencia medida; no existen aquí series de latencia extremo a extremo.
+| Recurso | Descripción |
+|---|---|
+| [Contrato actual](contrato-interfaces-moma.md) | Formatos, tópicos, velocidades y control de versiones. |
+| [UART/CAN histórico](filiberto-uart-can.md) | Evolución del brazo. |
+| [Diseño histórico](Diseno_historico) | Propuestas iniciales. |
+| [Protocolo AMR](../firmware/Motores_AMR_IMU/src/amr_proto.h) | Tipos de tramas. |
+| [Puente ruedas](../MOMA_FILI/src/moma_wheels/moma_wheels/wheel_bridge.py) | Codificación y telemetría ROS. |
+| [RESUMEN_IEEE.md](RESUMEN_IEEE.md) | Síntesis técnica para el artículo. |
+| [INDICE_FUENTES.md](INDICE_FUENTES.md) | Inventario y procedencia documental. |
 
-[Inicio del repositorio](../README.md) · [Cierre documental del proyecto](../11_PMI/08-cierre/README.md)
+## Criterios de lectura y validación
+
+Los formatos y frecuencias son verificables en código; latencia y pérdidas extremo a extremo no se han caracterizado. Credenciales y rutas seriales privadas permanecen locales.
+
+Corte de integración: 5/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).

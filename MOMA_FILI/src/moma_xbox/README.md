@@ -1,4 +1,6 @@
-# moma_xbox — control de Xbox del MoMa
+# moma_xbox · Teleoperación del AMR y brazo
+
+[Workspace](../../README.md) · [Paquetes](../README.md) · [Contrato de comunicaciones](../../../06_Communications/contrato-interfaces-moma.md)
 
 Paquete de ROS 2 (Jazzy). Con un control de Xbox:
 - modo **AMR**: mueve las ruedas **omnidireccionales** (`/cmd_vel`): adelante/atrás, de lado, en diagonal y girando;
@@ -9,12 +11,10 @@ Paquete de ROS 2 (Jazzy). Con un control de Xbox:
 
 ```bash
 sudo apt install ros-jazzy-joy
-cp -r moma_xbox ~/MOMA_FILI/src/          # carpeta de este paquete
 cd ~/MOMA_FILI && ./start.sh build         # o: colcon build --symlink-install
 ```
 
-Si se usa con `./start.sh`, aplicar también los cambios de `INTEGRAR.md` (los trae la entrega)
-a `moma.launch.py`, `console.py` y `package.xml` de `moma_bringup`.
+El paquete ya está integrado en el launch y dependencias de MOMA_FILI. No es necesario copiarlo ni aplicar parches históricos. Revisar que la NUC tenga la misma revisión del workspace.
 
 ## 2. Conectar el control a la NUC
 
@@ -59,7 +59,7 @@ Revisar, en este orden, empezando con el stick apenas movido:
 | **LB** + clic en el stick izq. | lo mismo, más rápido (turbo) |
 | Soltar **LB** con el stick movido | frena |
 | **B** | frena |
-| Apagar el control moviéndose | frena en menos de 0.5 s |
+| Apagar el control moviéndose | comprobar parada por timeout configurado (no es tiempo de frenado medido) |
 
 Si alguna dirección sale al revés, no es el control: revisar con `ros2 topic echo /cmd_vel`
 (adelante = `linear.x` +, izquierda = `linear.y` +, giro a la izquierda = `angular.z` +, convención de ROS).

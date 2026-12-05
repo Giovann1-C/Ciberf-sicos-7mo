@@ -1,23 +1,35 @@
-# 05 — Automatización y coordinación industrial
+# 05 · Automatización industrial y coordinación de celda
 
-## Alcance del área
+[Inicio del repositorio](../README.md) · [Resumen IEEE](RESUMEN_IEEE.md) · [Índice de fuentes](INDICE_FUENTES.md)
 
-El alcance final es transporte y entrega de piezas por MoMA para inspección UR3/Cognex y clasificación mediante Kinova sobre riel. El workspace NUC contiene un puente MQTT hacia FactoryTalk Optix que recibe inicio/detención, ejecuta la rutina y publica estado y entrega. El programa de PLC y los controladores externos no están en los tres ZIP.
+## Propósito
 
-## Guía de archivos
+MoMA entrega piezas a una estación para inspección dimensional UR3/Cognex y clasificación Kinova sobre riel. La NUC implementa MQTT con FactoryTalk Optix; el PLC Allen-Bradley y los equipos externos pertenecen a la coordinación industrial reportada. La alimentación CNC Haas se excluyó del alcance experimental actual.
 
-| Documento | Acceso |
+
+
+## Configuración y datos relevantes
+
+| Interfaz | Función |
 |---|---|
-| Puente Optix en NUC | [Código](../MOMA_FILI/tools/optix_rutina.py) |
-| Contrato MQTT | [Abrir](../06_Communications/contrato-interfaces-moma.md) |
-| Alcance y cambios | [Abrir](../09_Documentation/cambios-alcance-pmi.md) |
-| Diseño CNC histórico | [Abrir](coordinacion-cnc-diseno-inicial.md) |
-| Validación | [Abrir](../08_Experimental_Data/moma-evidencias-validacion.md) |
-| Fuentes e inventario histórico | [Índice](INDICE_FUENTES.md) |
-| Síntesis para el artículo | [IEEE](RESUMEN_IEEE.md) |
+| Optix → MoMA | Inicio/detención de rutina |
+| MoMA → Optix | Conexión, paso, ciclos, respuesta y PiezaEntregada |
+| PLC / UR3 / Cognex / Kinova | Inspección y clasificación externas; programas no aportados |
 
-## Criterio de interpretación
+## Contenido y subsecciones
 
-La alimentación directa CNC Haas fue excluida (CC-001); la integración industrial reportada no sustituye los registros de cada controlador ni la aceptación de la celda.
+| Recurso | Descripción |
+|---|---|
+| [Puente MQTT](../MOMA_FILI/tools/optix_rutina.py) | Implementación publicada del extremo NUC. |
+| [Contrato de comunicaciones](../06_Communications/contrato-interfaces-moma.md) | Tópicos, QoS y protocolo. |
+| [Rutina local](../MOMA_FILI/tools/ruta.py) | Recogida, transporte, depósito y retorno. |
+| [Coordinación CNC inicial](coordinacion-cnc-diseno-inicial.md) | Antecedente fuera de alcance actual. |
+| [Cambios de alcance](../09_Documentation/cambios-alcance-pmi.md) | CC-001 y otras decisiones. |
+| [RESUMEN_IEEE.md](RESUMEN_IEEE.md) | Síntesis técnica para el artículo. |
+| [INDICE_FUENTES.md](INDICE_FUENTES.md) | Inventario y procedencia documental. |
 
-[Inicio del repositorio](../README.md) · [Cierre documental del proyecto](../11_PMI/08-cierre/README.md)
+## Criterios de lectura y validación
+
+Los archivos prueban la implementación del extremo MoMA; no sustituyen programas PLC, exportaciones Optix o registros de la estación externa. No atribuir tiempos ni exactitud de inspección.
+
+Corte de integración: 5/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).

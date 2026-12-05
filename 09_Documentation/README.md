@@ -1,25 +1,39 @@
-# 09 — Documentación técnica e IEEE
+# 09 · Documentación técnica, IEEE y trazabilidad
 
-## Alcance del área
+[Inicio del repositorio](../README.md) · [Resumen IEEE](RESUMEN_IEEE.md) · [Índice de fuentes](INDICE_FUENTES.md)
 
-Punto de entrada al manuscrito: formato IEEE Journal, máximo 15 páginas, un único main.tex; códigos y anexos fuera del artículo. La revisión de los tres respaldos consolida parámetros y cambios incorporados al código publicado. Los documentos por subsistema distinguen fuentes, hipótesis y evidencia.
+## Propósito
 
-## Guía de archivos
+Este directorio reúne la síntesis para el artículo IEEE Journal (máximo 15 páginas), inventarios, decisiones, evolución del robot y procedencia de los respaldos. Los documentos de cada área resumen información y enlazan fuentes; los códigos y datos originales prevalecen sobre las síntesis.
 
-| Documento | Acceso |
+
+
+## Configuración y datos relevantes
+
+| Corte documental | Uso |
 |---|---|
-| Resumen del artículo | [Abrir](RESUMEN_IEEE.md) |
-| Revisión de respaldos 5/12 | [Abrir](actualizacion-respaldos-2026-12-05.md) |
-| Complemento IEEE | [Abrir](moma-complemento-ieee.md) |
-| Síntesis del 30/11 | [Abrir](datos-moma-articulo/README.md) |
-| Cambios de alcance | [Abrir](cambios-alcance-pmi.md) |
-| Trazabilidad de versiones | [Abrir](filiberto-trazabilidad-versiones.md) |
-| Plan de organización | [Abrir](PLAN_ORGANIZACION.md) |
-| Fuentes e inventario histórico | [Índice](INDICE_FUENTES.md) |
-| Síntesis para el artículo | [IEEE](RESUMEN_IEEE.md) |
+| 30/11 | Datos técnicos del CAD y del sistema integrado |
+| 03/12 | Integración, reorganización y alcance |
+| 05/12 | Fuentes reales de ambas NXP, NUC, Xbox, MQTT y configuración |
 
-## Criterio de interpretación
+## Contenido y subsecciones
 
-No identificar el manuscrito como entregado sin el archivo final ni su registro de entrega.
+| Recurso | Descripción |
+|---|---|
+| [Resumen IEEE](RESUMEN_IEEE.md) | Punto de entrada al manuscrito. |
+| [Datos técnicos](datos-moma-articulo/README.md) | Hardware, geometría, control y ensayos. |
+| [Revisión de respaldos](actualizacion-respaldos-2026-12-05.md) | Firmware y software incorporados. |
+| [Complemento IEEE](moma-complemento-ieee.md) | Evolución e integración. |
+| [Integración y procedencia](integracion-tecnica/README.md) | Versiones históricas e inventario. |
+| [Cambios de alcance](cambios-alcance-pmi.md) | Control de cambios. |
+| [Versiones](filiberto-trazabilidad-versiones.md) | Trazabilidad del brazo. |
+| [Organización](organizacion-activos.md) | Activos, hashes y rutas. |
+| [Plan de organización](PLAN_ORGANIZACION.md) | Criterios de clasificación. |
+| [RESUMEN_IEEE.md](RESUMEN_IEEE.md) | Síntesis técnica para el artículo. |
+| [INDICE_FUENTES.md](INDICE_FUENTES.md) | Inventario y procedencia documental. |
 
-[Inicio del repositorio](../README.md) · [Cierre documental del proyecto](../11_PMI/08-cierre/README.md)
+## Criterios de lectura y validación
+
+El artículo debe conservar referencias a commits, distinguir evidencia y configuración y evitar afirmaciones no respaldadas. No se publica el manuscrito ni material interno sin autorización.
+
+Corte de integración: 5/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).

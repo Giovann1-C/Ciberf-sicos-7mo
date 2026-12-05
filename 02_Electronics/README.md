@@ -1,22 +1,37 @@
-# 02 — Electrónica, potencia e instrumentación
+# 02 · Electrónica, potencia e instrumentación
 
-## Alcance del área
+[Inicio del repositorio](../README.md) · [Resumen IEEE](RESUMEN_IEEE.md) · [Índice de fuentes](INDICE_FUENTES.md)
 
-Dos FRDM-A-S32K344, cuatro motores GIM8108-48 para el brazo, cuatro CHP 42GP-775 y dos RoboClaw para la base. Batería LiFePO4 nominal 24 V/20 Ah; Intel NUC, RPLIDAR A1, C270 y sensor de fuerza MF01. El firmware del respaldo identifica MPU-6500 (WHO_AM_I 0x70); confirmar el marcado físico. La lectura de batería se integra en el protocolo de ruedas.
+## Propósito
 
-## Guía de archivos
+La arquitectura usa dos FRDM-A-S32K344 independientes y una Intel NUC. El brazo usa cuatro GIM8108 con electrónica y encoder integrados; la base usa cuatro CHP 42GP-775 y dos RoboClaw. El sistema registra la batería mediante el estado de ruedas. La guía histórica de IMU no identifica necesariamente el sensor actual: el firmware recibido detecta MPU-6500.
 
-| Documento | Acceso |
+
+
+## Configuración y datos relevantes
+
+| Elemento | Configuración |
 |---|---|
-| Instrumentación del brazo | [Abrir](filiberto-instrumentacion.md) |
-| BOM y proveeduría | [Abrir](bom-y-proveeduria.md) |
-| Inventario técnico actualizado | [Abrir](../11_PMI/08-cierre/inventario-configuracion.md) |
-| Firmware | [Abrir](../firmware/README.md) |
-| Fuentes e inventario histórico | [Índice](INDICE_FUENTES.md) |
-| Síntesis para el artículo | [IEEE](RESUMEN_IEEE.md) |
+| Alimentación | LiFePO4 24 V / 20 Ah nominal |
+| NUC | Ubuntu 24.04, ROS 2 Jazzy |
+| Brazo | CAN, PWM PTB13, ADC PTD1 |
+| Base | UART binario 230400; RoboClaw 115200 |
+| Sensores | RPLIDAR A1, C270, MF01, IMU y encoders |
 
-## Criterio de interpretación
+## Contenido y subsecciones
 
-La alimentación y calibraciones físicas se documentan cuando exista evidencia; no confundir stock administrativo con hardware instalado.
+| Recurso | Descripción |
+|---|---|
+| [Instrumentación del brazo](filiberto-instrumentacion.md) | Actuadores, sensores y señales. |
+| [BOM y proveeduría](bom-y-proveeduria.md) | Componentes y registros. |
+| [Arquitectura inicial](arquitectura-computo-diseno-inicial.md) | Propuesta histórica de cómputo. |
+| [Inventario de configuración](../11_PMI/08-cierre/inventario-configuracion.md) | Configuración al cierre. |
+| [Firmware y conexiones](../firmware/README.md) | Pines, puertos y precauciones. |
+| [RESUMEN_IEEE.md](RESUMEN_IEEE.md) | Síntesis técnica para el artículo. |
+| [INDICE_FUENTES.md](INDICE_FUENTES.md) | Inventario y procedencia documental. |
 
-[Inicio del repositorio](../README.md) · [Cierre documental del proyecto](../11_PMI/08-cierre/README.md)
+## Criterios de lectura y validación
+
+La tensión nominal y la capacidad del catálogo no acreditan autonomía; el sensor resistivo no es una medición calibrada de fuerza. Confirmar distribución eléctrica, alimentación del servo/NUC y marcado físico de IMU.
+
+Corte de integración: 5/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).

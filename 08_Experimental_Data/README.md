@@ -1,24 +1,39 @@
-# 08 — Ensayos y validación
+# 08 · Ensayos, mediciones y validación
 
-## Alcance del área
+[Inicio del repositorio](../README.md) · [Resumen IEEE](RESUMEN_IEEE.md) · [Índice de fuentes](INDICE_FUENTES.md)
 
-Se conservan datos originales de banco, registros de control de calidad y evidencia reportada del desarrollo. Separar ensayos de motores, simulación FEA/CAM, pruebas del brazo y demostración integrada. El README_AI del respaldo reporta un ciclo físico integrado; los ZIP no contienen la serie de logs necesaria para inferir tasa de éxito o tiempo de ciclo.
+## Propósito
 
-## Guía de archivos
+La evidencia se organiza por fecha y tipo de prueba. Los CSV originales y resultados cualitativos no se mezclan con estimaciones CAD, simulación FEA ni parámetros de código.
 
-| Documento | Acceso |
+
+
+## Configuración y datos relevantes
+
+| Fecha / ensayo | Evidencia |
 |---|---|
-| Ensayos AMR | [Abrir](Ensayos_AMR/) |
-| Índice de ensayos | [Abrir](ensayos-amr-indice.md) |
-| Validación del brazo | [Abrir](filiberto-validacion-preliminar.md) |
-| Evidencias integradas | [Abrir](moma-evidencias-validacion.md) |
-| Controles de calidad | [Abrir](registro-controles-calidad.md) |
-| Matriz de aceptación | [Abrir](../11_PMI/08-cierre/matriz-aceptacion.md) |
-| Fuentes e inventario histórico | [Índice](INDICE_FUENTES.md) |
-| Síntesis para el artículo | [IEEE](RESUMEN_IEEE.md) |
+| 03/10 | Cinco CSV de banco NXP/RoboClaw; hasta 5050 cuentas/s reportadas a 23.6 V |
+| 06–07/11 | Banco con uno/dos RoboClaw, escalones y PI |
+| 07/11 | M2: errores absolutos 0.06° y 0.15° (dos lecturas) |
+| 21/11 | Movimiento físico del brazo, interrupción y recuperación reportados |
+| 28–30/11 | Calibración odométrica, mapeo y navegación reportados |
+| 04/12 | Ciclo MoMA integrado y MQTT reportados; faltan registros completos |
 
-## Criterio de interpretación
+## Contenido y subsecciones
 
-No presentar una configuración de control como frecuencia medida ni una simulación como ensayo físico.
+| Recurso | Descripción |
+|---|---|
+| [Ensayos originales AMR](Ensayos_AMR) | CSV de laboratorio. |
+| [Índice de ensayos](ensayos-amr-indice.md) | Banco histórico y rutas a datos. |
+| [Validación del brazo](filiberto-validacion-preliminar.md) | Dos lecturas y pruebas cualitativas. |
+| [Evidencia integrada](moma-evidencias-validacion.md) | Versiones y límites. |
+| [Calidad](registro-controles-calidad.md) | Registros históricos. |
+| [Matriz de aceptación](../11_PMI/08-cierre/matriz-aceptacion.md) | Criterios de evaluación y evidencia. |
+| [RESUMEN_IEEE.md](RESUMEN_IEEE.md) | Síntesis técnica para el artículo. |
+| [INDICE_FUENTES.md](INDICE_FUENTES.md) | Inventario y procedencia documental. |
 
-[Inicio del repositorio](../README.md) · [Cierre documental del proyecto](../11_PMI/08-cierre/README.md)
+## Criterios de lectura y validación
+
+No inferir tasa de éxito, precisión cartesiana, carga ni latencia sin repeticiones y registros. Los videos se conservan por separado.
+
+Corte de integración: 5/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).
