@@ -2,7 +2,7 @@
 
 ## Alcance del área
 
-Punto de entrada al manuscrito: formato IEEE Journal, máximo 15 páginas, un único main.tex; códigos y anexos fuera del artículo. La revisión de los tres respaldos consolida parámetros y diferencias respecto al código publicado. Los documentos por subsistema distinguen fuentes, hipótesis y evidencia.
+Punto de entrada al manuscrito: formato IEEE Journal, máximo 15 páginas, un único main.tex; códigos y anexos fuera del artículo. La revisión de los tres respaldos consolida parámetros y cambios incorporados al código publicado. Los documentos por subsistema distinguen fuentes, hipótesis y evidencia.
 
 ## Guía de archivos
 

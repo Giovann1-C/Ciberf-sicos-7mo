@@ -1,6 +1,6 @@
 # MoMa — robot completo (brazo + gripper + ruedas + Nav2 + LiDAR + IMU + cámara + visión)
 
-Versión final (2026-11-30). Une el trabajo del equipo del brazo (filiV5: puente V5, gripper, MoveIt,
+Base integrada del 30/11/2026, actualizada con el respaldo recibido el 5/12/2026. Une el trabajo del equipo del brazo (filiV5: puente V5, gripper, MoveIt,
 `moma_horizontal`, demo) con el de la plataforma (chasis, puente de ruedas, Nav2, LiDAR, IMU, cámara),
 la navegación sobre el mapa del laboratorio (AMCL) y la detección de la pieza con la cámara (YOLO).
 Un solo comando arranca todo el robot. En la NUC vive en `~/MOMA_FILI`.
@@ -19,8 +19,8 @@ Cámara C270 ─────── /camara/image_raw, /camara/camera_info (calib
 
 | Placa | Firmware | Velocidad del puerto |
 |---|---|---|
-| Tlaloc del brazo (NXP) | Tlaloc V3.1 (proyecto S32DS Tlaloc_Cobot) | 115200 |
-| Tlaloc de ruedas | Motores_AMR_IMU | 230400 |
+| Tlaloc superior del brazo (NXP) | Tlaloc V3.1 (proyecto S32DS Tlaloc_Cobot) | 115200, strings |
+| Tlaloc inferior de ruedas | Motores_AMR_IMU | 230400, tramas binarias |
 
 ## Antes de cada sesión
 
@@ -89,34 +89,6 @@ python3 tools/moma_ir.py X Y Z          # calcula y EJECUTA
 python3 tools/moma_ir.py X Y Z --ver    # solo vista previa
 ```
 O por tópico: `/moma/objetivo` (`geometry_msgs/Point`) ejecuta, `/moma/ver` solo muestra.
-
-## Interfaz web (`./web.sh`)
-
-Control del robot desde el navegador, sin terminal (estilo MiR). Con `./start.sh ... map_name:=mapa_laboratorio`
-corriendo, en otra terminal:
-```bash
-./web.sh
-```
-Se abre en `http://127.0.0.1:8090` (en la NUC) y en `http://10.8.0.2:8090` (desde fuera, por WireGuard: ver
-[`remoto/README.md`](remoto/README.md)). Funciona en laptop y en celular.
-
-| En la página | Equivale a |
-|---|---|
-| Mapa con el robot; clic y arrastrar = ir a ese punto mirando hacia donde se arrastró | Nav2 (2D Goal Pose) |
-| Estaciones: **Ir** / **Guardar posición actual** | `./ruta.sh ir NOMBRE` / `./ruta.sh grabar NOMBRE` |
-| Misiones: **Rutina completa**, **Recoger pieza aquí**, **Dejar pieza aquí** | `./ruta.sh`, `./ruta.sh recoger`, `./ruta.sh dejar` |
-| Brazo: una pose de `demo_poses.yaml` | `./demo.sh ir POSE` |
-| Gripper: **Abrir** / **Cerrar** | `./cobot.sh abrir` / `cerrar` |
-| **STOP** (o tecla Esc) / **Desbloquear brazo** | `./cobot.sh stop` + cancelar Nav2 / `./cobot.sh recover` |
-
-Además muestra el estado del brazo (listo, bloqueado y por qué, paro físico), batería, cámara, la bitácora de lo
-que va haciendo y qué partes del robot están respondiendo.
-
-Protecciones:
-- Para mover algo hay que marcar **"Hay alguien junto al robot con el paro"** y confirmar cada orden.
-- Una sola tarea a la vez. STOP siempre funciona y corta la tarea a medio camino.
-- Si se cierra la página o se cae la conexión más de 5 s con el robot moviéndose, manda STOP solo.
-- Arrancar el robot (`./start.sh`) sigue siendo en la NUC: la revisión antes de encender es presencial.
 
 ## RViz (una sola ventana)
 
@@ -216,6 +188,50 @@ desde la búsqueda. Los puntos van a `moma_horizontal` (`/moma/objetivo`), igual
 Ajustes al inicio de `tools/vision.py`: `PRE_AGARRE = 0.15` (distancia del pre-agarre), `PASO = 0.03` (tramos al
 acercarse) y `FONDO = 0.0` (cuánto entra la punta más allá del centro de la pieza: + más adentro, − se queda antes).
 
+## Mover el robot a mano: control de Xbox y teclado
+
+Los dos funcionan al mismo tiempo, con `./start.sh` corriendo. Ninguno estorba al otro: el control solo manda
+velocidad mientras se mantiene **LB**, y el teclado solo cuando se aprieta una tecla. Al soltar, el robot frena solo.
+No usarlos mientras Nav2 va a una meta (todos mandan `/cmd_vel`).
+
+**Control de Xbox** (paquete `src/moma_xbox`, lo arranca `start.sh`; `xbox:=false` para no usarlo):
+
+| Control | Qué hace |
+|---|---|
+| **RB** | INICIALIZAR el brazo: de GUARDADO a x=0.40 y=0 z=0.40 m (gripper horizontal) y pasa a modo COBOT. Hacerlo antes de mover el brazo |
+| **START** | GUARDAR el brazo: lo lleva a GUARDADO (MoveIt revisa choques). Abrir el gripper antes si trae algo |
+| **Y** | cambiar de modo: **AMR** (ruedas, al arrancar) ↔ **COBOT** (brazo) |
+| **B** | STOP: frena brazo y ruedas (en los dos modos) |
+| **X** | gripper: abre si está cerrado, cierra si está abierto (en los dos modos) |
+| clic en los **dos sticks** | recover de la NXP (después de un STOP) |
+| *Modo AMR* | |
+| **LB** (mantener) + stick izq. | adelante/atrás y de lado, combinados |
+| **LB** + stick der. ←→ | girar |
+| **LB** + clic en el stick izq. | turbo (0.3 m/s) hasta soltar LB |
+| *Modo COBOT* | el brazo no se mueve hasta apretar A; las ruedas quedan quietas |
+| stick der. | mueve el FANTASMA del gripper en X/Y (↑ = adelante, ← = izquierda) |
+| **RT** / **LT** | sube / baja el fantasma (Z) |
+| **A** | ejecutar: el brazo va al fantasma (verde = alcanzable, rojo = no) |
+| **BACK** | fantasma = posición actual del brazo |
+
+Inalámbrico (Bluetooth), una sola vez en la NUC:
+1. `sudo apt install ros-jazzy-joy`
+2. Regla para que Linux lo vea como control y no como teclado:
+   ```bash
+   sudo cp ~/MOMA_FILI/src/moma_xbox/udev/70-xbox-bluetooth.rules /etc/udev/rules.d/
+   sudo udevadm control --reload-rules && sudo udevadm trigger
+   ```
+3. Control prendido, mantener el botón de emparejar (junto al USB-C) hasta que el logo parpadee rápido. En la NUC:
+   Configuración → Bluetooth → "Xbox Wireless Controller". Un control Xbox recuerda un solo equipo por Bluetooth.
+4. Revisar: `ros2 run joy joy_enumerate_devices` debe mostrar el control con `Mapped: true`.
+
+Por cable USB funciona sin los pasos 2 y 3. Prueba solo de ruedas (sin brazo ni Nav2):
+`ros2 launch moma_xbox xbox.launch.py wheel_port:=/dev/serial/by-id/...`. Guía completa: `src/moma_xbox/README.md`.
+
+**Teclado:** `./teclado.sh` en otra terminal de la NUC (por VNC desde la laptop también funciona) y dejar esa terminal
+seleccionada. `i` adelante, `,` atrás, `j`/`l` girar, `k` parar, **Shift** + `J`/`L` de lado, `q`/`z` más/menos
+rápido. Otra velocidad: `./teclado.sh 0.10 0.3`.
+
 ## Rutina completa (`./ruta.sh`)
 
 Une todo: el chasis va a la mesa con Nav2 sobre el mapa, el brazo busca la pieza con la cámara, la agarra,
@@ -301,9 +317,6 @@ Abierto = 556 us y cerrado = 1400 us, fijos en el firmware (src/gripper.c).
   - Paro FÍSICO: el gripper se queda donde está (no suelta la pieza) y no acepta órdenes hasta soltar el botón y hacer recover.
   - STOP por software o falla del brazo: el gripper SÍ sigue funcionando.
 - Ruedas: si se pierde la conexión con la placa, ésta frena sola (watchdog de 250 ms).
-- Red: todos los `.sh` cargan `red.sh`, que deja ROS **solo dentro de la NUC** (dominio 17, `LOCALHOST`), para que
-  nadie en el WiFi vea los topics ni publique en `/cmd_vel`. Para `ros2` a mano: `source ~/MOMA_FILI/red.sh`.
-- Control desde fuera del laboratorio: WireGuard + SSH + foxglove_bridge, ver [`remoto/README.md`](remoto/README.md).
 
 ## Límites
 
@@ -367,12 +380,11 @@ src/
   moma_camera/                cámara + calibración
   moma_bringup/               launch único (moma.launch.py), Nav2, EKF, filtro del LiDAR, slam_toolbox, AMCL y RViz
   moma_vision/                detector de la pieza (YOLO en ONNX) y servicio /part/locate
+  moma_xbox/                  control de Xbox: ruedas, fantasma del brazo, gripper y STOP
 maps/                  mapas guardados (mapa_laboratorio.yaml + .pgm)
 vision.sh              secuencia de agarre por pasos (tools/vision.py)
+teclado.sh             mover las ruedas con el teclado (teleop_twist_keyboard)
 ruta.sh                rutina completa: navegar + buscar + agarrar + dejar (tools/ruta.py)
-web.sh                 interfaz web estilo MiR en el puerto 8090 (tools/web.py + tools/web.html)
-red.sh                 deja ROS solo dentro de la NUC (lo cargan todos los .sh)
-remoto/                acceso desde fuera: WireGuard, foxglove_bridge, firewall y panel del VPS
 estaciones.yaml        estaciones del chasis en el mapa para ruta.sh
 vision_env/            entorno de Python con onnxruntime (se crea en la NUC; no va en git)
 ```
@@ -406,6 +418,6 @@ Sin cambio: joints (`Joint_0`..`Joint_3`), frames (`base_link`, `amr_base_link`,
 - Ajustar `FONDO` en `tools/vision.py` si el gripper cierra muy en la orilla de la pieza.
 
 
-## Revisión del respaldo NUC (5/12/2026)
+## Publicación del respaldo — 5/12/2026
 
-La versión publicada conserva sus instrucciones anteriores. El respaldo del equipo contiene además moma_xbox, teclado.sh, run.sh, optix.sh, tools/optix_rutina.py y cambios en ruta, visión, bringup y web. Estos archivos nuevos todavía no están incorporados al workspace publicado; no ejecutar instrucciones de una versión contra otra. [Revisión técnica](../09_Documentation/actualizacion-respaldos-2026-12-05.md) · [Contrato de interfaces](../06_Communications/contrato-interfaces-moma.md).
+Se incorporaron el paquete Xbox, los lanzadores, la rutina MQTT, cambios de web, ruta, visión, estaciones y puente de ruedas. Los fuentes seleccionados coinciden con el respaldo; excepción: `run.sh` usa variables de entorno para que los números de serie USB no queden publicados. Antes de usarlo, exportar `MOMA_ARM_PORT` y `MOMA_WHEEL_PORT` con las rutas locales correctas. Las configuraciones privadas de red, README_AI y copias temporales permanecen en el respaldo privado; las instrucciones de red específicas del laboratorio requieren esos archivos. La regla udev de permisos amplios es opcional y debe revisarse con el administrador antes de instalarla. Se comprobó sintaxis Python/Bash; no se ejecutó ROS ni hardware. [Firmware](../firmware/README.md) · [Revisión](../09_Documentation/actualizacion-respaldos-2026-12-05.md).

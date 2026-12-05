@@ -11,4 +11,4 @@ Usar [evolución del control](../03_Embedded/moma-evolucion-trayectorias.md), [R
 
 ## Revisión posterior (5/12/2026)
 
-Consultar [revisión de los tres respaldos finales](actualizacion-respaldos-2026-12-05.md): incluye cambios de teleoperación, MQTT/Optix, parámetros de agarre y firmware AMR/IMU y Tláloc. La documentación de la nueva versión no constituye validación experimental ni sustituye la incorporación conjunta de los fuentes.
+Consultar [revisión de los tres respaldos finales](actualizacion-respaldos-2026-12-05.md): incluye cambios de teleoperación, MQTT/Optix, parámetros de agarre y firmware AMR/IMU y Tláloc. Los fuentes de las dos NXP y el software seleccionado de la NUC se incorporaron posteriormente. El enlace superior de brazo usa 115200 baudios y cadenas de texto; el inferior de AMR usa 230400 y tramas binarias. La incorporación no constituye validación experimental ni certifica el ELF histórico.

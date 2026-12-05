@@ -83,6 +83,36 @@
   .fila .nombre { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .fila .coord { color: var(--suave); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
   .grabar { display: flex; gap: 8px; margin-top: 12px; }
+  .segmentado { display: inline-flex; border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; }
+  .segmentado button { border: 0; background: var(--tarjeta); color: var(--suave); padding: 6px 12px; font-weight: 600;
+                       font-size: 13px; }
+  .segmentado button.activo { background: var(--acento); color: #fff; }
+  .modo-robot button { padding: 8px 14px; font-size: 13.5px; }
+  .modo-robot button.manual.activo { background: var(--ambar); }
+  .aviso-manual { display: none; background: var(--ambar-fondo); color: var(--ambar); border: 1px solid var(--ambar);
+                  border-radius: 12px; padding: 10px 14px; font-weight: 600; margin: 16px 16px 0; }
+  .aviso-manual.visible { display: block; }
+  .tabla-control { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; margin-top: 10px; }
+  .tabla-control b { white-space: nowrap; }
+  .tabla-control span { color: var(--suave); }
+  .barra-mapa { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .pad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 56px); gap: 6px;
+         user-select: none; touch-action: none; }
+  .pad button, .giro button { border: 1px solid var(--borde); background: var(--fondo); color: var(--texto);
+         border-radius: 12px; font-size: 22px; font-weight: 700; touch-action: none; user-select: none; }
+  .pad button.apretado, .giro button.apretado { background: var(--acento); color: #fff; border-color: var(--acento); }
+  .pad .centro { font-size: 12px; color: var(--suave); background: transparent; border-style: dashed; }
+  .manejo { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .giro { display: flex; flex-direction: column; gap: 6px; }
+  .giro button { width: 64px; height: 56px; }
+  .xyz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+  .xyz label { font-size: 12px; color: var(--suave); display: flex; flex-direction: column; gap: 3px; }
+  .xyz input, .vueltas { border: 1px solid var(--borde); background: var(--fondo); color: var(--texto);
+         border-radius: 10px; padding: 7px 9px; font: inherit; width: 100%; min-width: 0; }
+  .motores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .motor { background: var(--fondo); border-radius: 8px; padding: 6px 8px; font-size: 12px; color: var(--suave); }
+  .motor b { display: block; color: var(--texto); font-variant-numeric: tabular-nums; font-size: 13.5px; }
+  h3 { font-size: 13px; margin: 16px 0 8px; color: var(--suave); text-transform: uppercase; letter-spacing: .05em; }
   .grabar input { flex: 1; min-width: 0; border: 1px solid var(--borde); background: var(--fondo); color: var(--texto);
                   border-radius: 10px; padding: 8px 10px; font: inherit; }
 
@@ -101,6 +131,10 @@
 
   .camara { width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; background: var(--gris-fondo); object-fit: cover;
             display: block; }
+  .camara-caja { position: relative; }
+  .camara-apagada { display: none; position: absolute; inset: 0; border-radius: 10px; background: var(--gris-fondo);
+                    color: var(--suave); text-align: center; place-items: center; padding: 16px; font-size: 13.5px; }
+  .camara-apagada.visible { display: grid; }
   .bitacora { font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height: 260px; overflow-y: auto;
               background: var(--fondo); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap;
               word-break: break-word; }
@@ -131,22 +165,53 @@
   <div class="estado" id="estado-robot"><span>Conectando…</span></div>
   <div class="dato" id="bateria"></div>
   <div class="espacio"></div>
+  <div class="segmentado modo-robot" id="modo-robot" title="Quién mueve el robot">
+    <button class="activo" data-manual="false">Automático</button>
+    <button class="manual" data-manual="true">Manual (control)</button>
+  </div>
   <label class="supervisor" id="supervisor-caja">
     <input type="checkbox" id="supervisor"> Hay alguien junto al robot con el paro
   </label>
   <button class="stop" id="stop" title="Detiene chasis y brazo">STOP</button>
 </header>
+<div class="aviso-manual" id="aviso-manual">Modo manual: el robot se maneja con el control de Xbox (LB + sticks). La página no
+  lo mueve, salvo STOP. Para usar misiones, Nav2 o el brazo desde aquí, cambia a Automático.</div>
 
 <main>
   <div class="columna">
     <section class="tarjeta">
       <h2>Mapa <small id="pose">sin ubicación</small></h2>
+      <div class="barra-mapa">
+        <div class="segmentado" id="modo-mapa">
+          <button class="activo" data-modo="ir">Ir a un punto</button>
+          <button data-modo="ubicar">Ubicar robot</button>
+        </div>
+        <button class="boton" id="reubicar" title="Como /request_nomotion_update">Reacomodar (robot quieto)</button>
+      </div>
       <div class="mapa-caja">
         <canvas id="mapa" width="800" height="500"></canvas>
         <div class="mapa-vacio" id="mapa-vacio">Esperando el mapa…<br>(./start.sh con map_name:=mapa_laboratorio)</div>
       </div>
-      <div class="ayuda">Para mandar el robot a un punto: activa “Hay alguien junto al robot”, da clic en el mapa y
+      <div class="ayuda" id="ayuda-mapa">Ir a un punto: activa “Hay alguien junto al robot”, da clic en el mapa y
         arrastra hacia donde debe mirar el frente.</div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Manejar <small id="manejo-estado">mantén presionado</small></h2>
+      <div class="manejo">
+        <div class="pad" id="pad">
+          <button data-dir="1,1,0">↖</button><button data-dir="1,0,0">↑</button><button data-dir="1,-1,0">↗</button>
+          <button data-dir="0,1,0">←</button><button class="centro" id="turbo">Normal</button><button data-dir="0,-1,0">→</button>
+          <button data-dir="-1,1,0">↙</button><button data-dir="-1,0,0">↓</button><button data-dir="-1,-1,0">↘</button>
+        </div>
+        <div class="giro">
+          <button data-dir="0,0,1" title="Girar a la izquierda">⟲</button>
+          <button data-dir="0,0,-1" title="Girar a la derecha">⟳</button>
+        </div>
+      </div>
+      <div class="ayuda">Igual que <code>./teclado.sh</code> o LB del control. Al soltar, frena. Teclado: W A S D (lados),
+        Q / E (girar), Shift = turbo. Botón del centro: Normal (0.15 m/s) ↔ Turbo (0.3 m/s).
+        No usar mientras va a una meta de Nav2.</div>
     </section>
 
     <section class="tarjeta">
@@ -166,6 +231,24 @@
         <button class="boton mueve" data-orden='{"accion":"dejar"}'
                 data-texto="El brazo va a dejar la pieza aquí y volver a guardado.">Iniciar</button>
       </div>
+      <div class="mision">
+        <div><b>Buscar pieza</b><small>Solo detectar con la cámara y ver si se alcanza; no mueve nada</small></div>
+        <button class="boton" id="buscar">Buscar</button>
+      </div>
+      <div class="mision">
+        <div><b>Rutina de demo</b><small>Posiciones de demo_poses.yaml (./demo.sh)</small></div>
+        <div class="botones" style="flex-wrap:nowrap">
+          <select class="vueltas" id="rutina-demo" style="width:auto"></select>
+          <input class="vueltas" id="vueltas" type="number" min="1" max="20" value="1" style="width:64px" title="vueltas">
+          <button class="boton mueve" id="iniciar-demo" data-orden='{"accion":"rutina_demo"}'
+                  data-texto="El brazo va a recorrer la rutina de demo.">Iniciar</button>
+        </div>
+      </div>
+      <div class="mision">
+        <div><b>Preparar para apagar</b><small>Abrir el gripper y llevar el brazo a guardado</small></div>
+        <button class="boton mueve" data-orden='{"accion":"apagar"}'
+                data-texto="Se abre el gripper (suelta lo que tenga) y el brazo va a guardado.">Iniciar</button>
+      </div>
     </section>
 
     <section class="tarjeta">
@@ -175,6 +258,20 @@
   </div>
 
   <div class="columna">
+    <section class="tarjeta">
+      <h2>Control de Xbox <span class="pastilla" id="control-estado">—</span></h2>
+      <div class="ayuda" id="control-texto" style="margin:0">Cambia a <b>Manual (control)</b> arriba para manejar con el control.
+        En Automático el control solo responde a B (STOP) y a los dos sticks (recover).</div>
+      <div class="tabla-control">
+        <b>LB + stick izq.</b><span>adelante, atrás y de lado</span>
+        <b>LB + stick der.</b><span>girar · clic stick izq. = turbo</span>
+        <b>Y</b><span>cambiar AMR (ruedas) ↔ COBOT (brazo)</span>
+        <b>RB / START</b><span>inicializar / guardar el brazo</span>
+        <b>X</b><span>gripper abrir / cerrar</span>
+        <b>B</b><span>STOP · los dos sticks = recover</span>
+      </div>
+    </section>
+
     <section class="tarjeta">
       <h2>Estaciones</h2>
       <div class="lista" id="estaciones"></div>
@@ -191,18 +288,49 @@
         <button class="boton" id="recover">Desbloquear brazo</button>
       </div>
       <div class="ayuda" id="brazo-causa" style="margin:0 0 10px"></div>
-      <div class="botones" id="poses"></div>
-      <h2 style="margin-top:16px">Gripper</h2>
+      <div class="motores" id="motores"></div>
       <div class="botones">
+        <button class="boton principal mueve" data-orden='{"accion":"inicializar"}'
+                data-texto="El brazo sale de guardado al punto seguro x 0.40, y 0, z 0.40 m (como RB del control).">Inicializar brazo</button>
+      </div>
+      <h3>Ir a una pose guardada</h3>
+      <div class="botones" id="poses"></div>
+      <div class="grabar">
+        <input id="nombre-pose" placeholder="nombre de pose (ej. sobre_mesa)" maxlength="30" autocomplete="off">
+        <button class="boton" id="grabar-pose">Grabar pose actual</button>
+      </div>
+      <h3>Gripper horizontal a un punto (m)</h3>
+      <div class="xyz">
+        <label>X adelante<input id="px" type="number" step="0.01" value="0.40"></label>
+        <label>Y izquierda<input id="py" type="number" step="0.01" value="0.00"></label>
+        <label>Z arriba<input id="pz" type="number" step="0.01" value="0.35"></label>
+      </div>
+      <div class="botones">
+        <button class="boton" id="punto-ver">Vista previa</button>
+        <button class="boton mueve" id="punto-mover" data-orden='{"accion":"punto"}'
+                data-texto="El gripper va horizontal al punto indicado.">Mover</button>
+      </div>
+      <h3>Gripper</h3>
+      <div class="botones">
+        <button class="boton" id="pinza">Estado</button>
         <button class="boton mueve" data-orden='{"accion":"gripper","modo":"abrir"}' data-texto="Abrir el gripper.">Abrir</button>
         <button class="boton mueve" data-orden='{"accion":"gripper","modo":"cerrar"}'
                 data-texto="Cerrar el gripper hasta sentir la pieza.">Cerrar</button>
       </div>
     </section>
 
-    <section class="tarjeta">
-      <h2>Cámara</h2>
-      <img class="camara" id="camara" alt="Cámara del brazo">
+    <section class="tarjeta" id="tarjeta-camara">
+      <h2>Cámara <span class="pastilla" id="camara-estado">—</span></h2>
+      <div class="camara-caja">
+        <img class="camara" id="camara" alt="Cámara del brazo">
+        <div class="camara-apagada" id="camara-apagada">Cámara apagada para ahorrar energía.<br>
+          Se enciende sola al buscar la pieza.</div>
+      </div>
+      <div class="botones" style="margin-top:10px">
+        <button class="boton" id="camara-boton">Apagar cámara</button>
+      </div>
+      <div class="ayuda">Apagada, la cámara deja de capturar y no gasta USB ni procesador. La imagen solo se transmite
+        mientras esta tarjeta está a la vista.</div>
     </section>
 
     <section class="tarjeta">
@@ -228,6 +356,14 @@ const NOMBRES_SISTEMA = { nav2: 'Navegación', moveit: 'MoveIt', brazo: 'Puente 
                           vision: 'Visión', mapa: 'Mapa', camara: 'Cámara' };
 let estado = null, mapa = null, mapaImg = null, ultimaLinea = 0, fallos = 0;
 let arrastre = null;
+let modoMapa = 'ir';
+document.querySelectorAll('#modo-mapa button').forEach((b) => b.onclick = () => {
+  modoMapa = b.dataset.modo;
+  document.querySelectorAll('#modo-mapa button').forEach((x) => x.classList.toggle('activo', x === b));
+  $('ayuda-mapa').textContent = modoMapa === 'ir'
+    ? 'Ir a un punto: activa “Hay alguien junto al robot”, da clic en el mapa y arrastra hacia donde debe mirar el frente.'
+    : 'Ubicar robot (como 2D Pose Estimate): clic donde está el robot y arrastra hacia donde mira. Queda bien cuando el LiDAR cae sobre las paredes.';
+});
 
 function escapar(t) {
   return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -275,10 +411,97 @@ async function mover(orden, texto) {
 }
 
 $('stop').onclick = () => mandar({ accion: 'stop' });
+document.querySelectorAll('#modo-robot button').forEach((b) => b.onclick = async () => {
+  const manual = b.dataset.manual === 'true';
+  if (manual === !!estado?.modo_manual) return;
+  if (manual) {
+    if (!supervisor()) { aviso('Primero marca “Hay alguien junto al robot con el paro”'); return; }
+    pararManejo();
+    if (!await confirmar('¿Pasar a modo manual?', 'El robot se va a manejar con el control de Xbox (modo AMR: LB + sticks).')) return;
+  }
+  mandar({ accion: 'modo', manual });
+});
 document.addEventListener('keydown', (e) => {          // Esc = STOP (si no hay un dialogo abierto)
   if (e.key === 'Escape' && !$('confirmar').open) mandar({ accion: 'stop' });
 });
 $('recover').onclick = () => mandar({ accion: 'recover' });
+$('reubicar').onclick = () => mandar({ accion: 'reubicar_quieto' });
+$('buscar').onclick = () => mandar({ accion: 'buscar' });
+$('pinza').onclick = () => mandar({ accion: 'pinza' });
+const puntoXYZ = () => ({ x: Number($('px').value), y: Number($('py').value), z: Number($('pz').value) });
+$('punto-ver').onclick = () => mandar({ accion: 'punto', ...puntoXYZ() });
+$('grabar-pose').onclick = () => {
+  const nombre = $('nombre-pose').value.trim().toLowerCase();
+  if (!/^[a-z0-9_]{1,30}$/.test(nombre)) { aviso('Nombre: minúsculas, números y _'); return; }
+  mandar({ accion: 'grabar_pose', nombre }).then((ok) => { if (ok) $('nombre-pose').value = ''; });
+};
+
+/* ---------------- manejar las ruedas ---------------- */
+const VEL = { normal: [0.15, 0.15, 0.5], turbo: [0.3, 0.3, 1.0] };
+let turbo = false, manejoDir = null, manejoReloj = null, manejoBoton = null;
+const teclas = new Set();
+function enviarManejo(dir) {
+  const v = (turbo || teclas.has('shift')) ? VEL.turbo : VEL.normal;
+  return fetch('/api/orden', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MoMa': '1' },
+    body: JSON.stringify({ accion: 'manejar', vx: dir[0] * v[0], vy: dir[1] * v[1], wz: dir[2] * v[2],
+                           supervisor: supervisor() }),
+  }).then((r) => r.json()).then((d) => { if (!d.ok) { aviso(d.mensaje); pararManejo(); } }).catch(() => {});
+}
+function iniciarManejo(dir) {
+  if (!supervisor()) { aviso('Primero marca “Hay alguien junto al robot con el paro”'); return false; }
+  if (estado?.ocupado) { aviso('Hay una tarea en curso'); return false; }
+  if (estado?.modo_manual) { aviso('Modo manual: maneja con el control de Xbox'); return false; }
+  manejoDir = dir;
+  enviarManejo(dir);
+  clearInterval(manejoReloj);
+  manejoReloj = setInterval(() => manejoDir && enviarManejo(manejoDir), 100);
+  $('manejo-estado').textContent = 'moviendo…';
+  return true;
+}
+function pararManejo() {
+  if (!manejoDir && !manejoReloj) return;
+  manejoDir = null;
+  clearInterval(manejoReloj); manejoReloj = null;
+  enviarManejo([0, 0, 0]);
+  if (manejoBoton) { manejoBoton.classList.remove('apretado'); manejoBoton = null; }
+  $('manejo-estado').textContent = 'mantén presionado';
+}
+document.querySelectorAll('[data-dir]').forEach((b) => {
+  b.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (iniciarManejo(b.dataset.dir.split(',').map(Number))) {
+      manejoBoton = b; b.classList.add('apretado'); b.setPointerCapture(e.pointerId);
+    }
+  });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, pararManejo);
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+});
+$('turbo').onclick = () => { turbo = !turbo; $('turbo').textContent = turbo ? 'Turbo' : 'Normal'; };
+const TECLAS = { w: [1, 0, 0], s: [-1, 0, 0], a: [0, 1, 0], d: [0, -1, 0], q: [0, 0, 1], e: [0, 0, -1] };
+function dirTeclas() {
+  const d = [0, 0, 0];
+  for (const k of teclas) if (TECLAS[k]) TECLAS[k].forEach((v, i) => { d[i] += v; });
+  return d.map((v) => Math.max(-1, Math.min(1, v)));
+}
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('input, select, textarea') || e.repeat) return;
+  const k = e.key.toLowerCase();
+  if (k === 'shift') { teclas.add('shift'); return; }
+  if (!TECLAS[k]) return;
+  teclas.add(k);
+  const d = dirTeclas();
+  if (manejoDir) manejoDir = d; else iniciarManejo(d);
+});
+document.addEventListener('keyup', (e) => {
+  const k = e.key.toLowerCase();
+  teclas.delete(k);
+  if (!manejoDir || manejoBoton) return;
+  const d = dirTeclas();
+  if (d.every((v) => v === 0)) pararManejo(); else manejoDir = d;
+});
+window.addEventListener('blur', () => { teclas.clear(); pararManejo(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { teclas.clear(); pararManejo(); } });
 $('grabar').onclick = () => {
   const nombre = $('nombre-estacion').value.trim().toLowerCase();
   if (!/^[a-z0-9_]{1,30}$/.test(nombre)) { aviso('Nombre: minúsculas, números y _'); return; }
@@ -286,7 +509,18 @@ $('grabar').onclick = () => {
 };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button.mueve');
-  if (b && !b.disabled) mover(JSON.parse(b.dataset.orden), b.dataset.texto);
+  if (!b || b.disabled) return;
+  const orden = JSON.parse(b.dataset.orden);
+  let texto = b.dataset.texto;
+  if (orden.accion === 'punto') {
+    Object.assign(orden, puntoXYZ(), { ejecutar: true });
+    texto = `El gripper va horizontal a x=${orden.x} m, y=${orden.y} m, z=${orden.z} m.`;
+  }
+  if (orden.accion === 'rutina_demo') {
+    Object.assign(orden, { nombre: $('rutina-demo').value, vueltas: Number($('vueltas').value) });
+    texto = `El brazo va a recorrer la rutina "${orden.nombre}" ${orden.vueltas} vez/veces.`;
+  }
+  mover(orden, texto);
 });
 $('supervisor').onchange = () => { $('supervisor-caja').classList.toggle('activo', supervisor()); pintarBotones(); };
 
@@ -378,8 +612,9 @@ window.addEventListener('resize', dibujar);
 
 $('mapa').addEventListener('pointerdown', (e) => {
   if (!mapa) return;
-  if (!supervisor()) { aviso('Primero marca “Hay alguien junto al robot con el paro”'); return; }
-  if (estado?.ocupado) { aviso('Hay una tarea en curso'); return; }
+  if (modoMapa === 'ir' && !supervisor()) { aviso('Primero marca “Hay alguien junto al robot con el paro”'); return; }
+  if (modoMapa === 'ir' && estado?.ocupado) { aviso('Hay una tarea en curso'); return; }
+  if (modoMapa === 'ir' && estado?.modo_manual) { aviso('Modo manual: cambia a Automático para mandar metas'); return; }
   const r = e.target.getBoundingClientRect();
   arrastre = { px: e.clientX - r.left, py: e.clientY - r.top, qx: e.clientX - r.left, qy: e.clientY - r.top };
   e.target.setPointerCapture(e.pointerId);
@@ -399,6 +634,7 @@ $('mapa').addEventListener('pointerup', async () => {
   const largo = Math.hypot(a.qx - a.px, a.qy - a.py) / v.escala * mapa.resolucion;
   const yaw = largo > 0.15 ? Math.atan2(-(a.qy - a.py), a.qx - a.px) * 180 / Math.PI : (estado?.pose?.yaw ?? 0);
   dibujar();
+  if (modoMapa === 'ubicar') { mandar({ accion: 'ubicar', x, y, yaw }); return; }
   if (await confirmar('¿Mandar el robot a este punto?',
                       `Ir a x=${x.toFixed(2)} m, y=${y.toFixed(2)} m, mirando a ${yaw.toFixed(0)}°.`)) {
     mandar({ accion: 'ir_punto', x, y, yaw });
@@ -408,9 +644,13 @@ $('mapa').addEventListener('pointerup', async () => {
 /* ---------------- estado ---------------- */
 function pintarBotones() {
   const ocupado = estado?.ocupado;
-  document.querySelectorAll('button.mueve').forEach((b) => { b.disabled = !supervisor() || ocupado || !estado; });
+  const manual = !!estado?.modo_manual;
+  document.querySelectorAll('button.mueve').forEach((b) => { b.disabled = !supervisor() || ocupado || !estado || manual; });
   $('grabar').disabled = ocupado || !estado?.pose;
   $('recover').disabled = ocupado || !estado;
+  for (const id of ['buscar', 'punto-ver', 'grabar-pose']) $(id).disabled = ocupado || !estado;
+  $('iniciar-demo').disabled ||= !estado?.rutinas_demo?.length;
+  document.querySelectorAll('[data-dir]').forEach((b) => { b.disabled = !supervisor() || ocupado || !estado || manual; });
   if (estado && !estado.rutina_lista.ok) {
     document.querySelector('[data-orden=\'{"accion":"rutina"}\']').disabled = true;
   }
@@ -422,6 +662,7 @@ function pintar(d) {
   const t = d.tarea;
   let clase = 'ok', texto = 'Listo';
   if (d.ocupado) { clase = 'trabajando'; texto = t.nombre + (t.mensaje ? ' · ' + t.mensaje : '…'); }
+  else if (d.modo_manual && (d.sistema.nav2 || d.sistema.brazo)) { clase = 'aviso'; texto = 'Manual: control de Xbox'; }
   else if (d.brazo?.estado === 'paro') { clase = 'mal'; texto = 'Paro físico activo'; }
   else if (d.brazo?.estado === 'bloqueado') { clase = 'aviso'; texto = 'Brazo bloqueado'; }
   else if (!d.sistema.nav2 && !d.sistema.brazo) { clase = 'mal'; texto = 'Robot apagado (¿corre ./start.sh?)'; }
@@ -432,6 +673,30 @@ function pintar(d) {
   $('pose').textContent = d.pose ? `x ${d.pose.x.toFixed(2)} · y ${d.pose.y.toFixed(2)} · ${d.pose.yaw.toFixed(0)}°`
                                  : 'sin ubicación';
   $('tarea').textContent = t ? `${t.nombre}: ${t.estado === 'corriendo' ? 'en curso' : t.estado}` : '';
+
+  // camara
+  const camOn = !!d.camara_on;
+  $('camara-estado').className = 'pastilla ' + (camOn ? 'ok' : '');
+  $('camara-estado').textContent = camOn ? 'encendida' : 'apagada';
+  $('camara-boton').textContent = camOn ? 'Apagar cámara' : 'Encender cámara';
+  $('camara-boton').disabled = !d.sistema.nav2 && !d.sistema.brazo && !d.sistema.camara;
+  $('camara-apagada').classList.toggle('visible', !camOn);
+  if (!camOn) $('camara').removeAttribute('src');
+
+  // modo y control
+  const manual = !!d.modo_manual;
+  document.querySelectorAll('#modo-robot button').forEach((b) =>
+    b.classList.toggle('activo', (b.dataset.manual === 'true') === manual));
+  $('aviso-manual').classList.toggle('visible', manual);
+  const c = d.control || {};
+  const pc = $('control-estado');
+  pc.className = 'pastilla ' + (!c.conectado ? 'mal' : c.estado === 'DESACTIVADO' ? '' : 'ok');
+  pc.textContent = !c.conectado ? 'no conectado'
+                 : c.estado === 'DESACTIVADO' ? 'conectado · desactivado'
+                 : `conectado · ${c.estado || '?'}`;
+  if (manual && !c.conectado) $('control-texto').textContent = 'Modo manual, pero el control no está conectado: préndelo con el botón Xbox (o arranca start.sh sin xbox:=false).';
+  else if (manual) $('control-texto').textContent = 'Modo manual activo: maneja con el control. Y cambia a COBOT para mover el brazo.';
+  else $('control-texto').innerHTML = 'Cambia a <b>Manual (control)</b> arriba para manejar con el control. En Automático el control solo responde a B (STOP) y a los dos sticks (recover).';
 
   // misiones
   $('rutina-detalle').textContent = d.rutina_lista.ok
@@ -454,6 +719,15 @@ function pintar(d) {
   pb.textContent = !b ? 'sin datos' : b.estado === 'listo' ? (b.guardado ? 'Listo · en guardado' : 'Listo')
                  : b.estado === 'paro' ? 'Paro físico' : 'Bloqueado';
   $('brazo-causa').textContent = b && b.estado !== 'listo' ? b.causa : '';
+  const q = d.brazo_q || (b && b.motores);
+  $('motores').innerHTML = ['Base J0', 'Hombro J1', 'Codo J2', 'Muñeca J3'].map((n, i) =>
+    `<div class="motor">${n}<b>${q ? q[i].toFixed(1) + '°' : '—'}</b></div>`).join('');
+  const opciones = d.rutinas_demo.map((r) => `<option>${escapar(r)}</option>`).join('');
+  if ($('rutina-demo').dataset.html !== opciones) {
+    const antes = $('rutina-demo').value;
+    $('rutina-demo').innerHTML = opciones; $('rutina-demo').dataset.html = opciones;
+    if (d.rutinas_demo.includes(antes)) $('rutina-demo').value = antes;
+  }
   const posesHtml = d.poses.map((p) => `<button class="boton mueve" data-orden='${escapar(JSON.stringify({ accion: 'brazo', pose: p }))}'
       data-texto="El brazo va a la pose ${escapar(p)}.">${escapar(p)}</button>`).join('');
   if ($('poses').dataset.html !== posesHtml) { $('poses').innerHTML = posesHtml; $('poses').dataset.html = posesHtml; }
@@ -499,10 +773,16 @@ async function actualizar() {
 actualizar();
 setInterval(actualizar, 1000);
 
-setInterval(() => {                       // camara (solo con la pestana visible)
-  if (document.hidden || !estado?.sistema.camara) return;
+/* camara: solo se piden imagenes si esta encendida, la pestana se ve y la tarjeta esta en pantalla */
+let camaraVisible = false, pidiendoImagen = false;
+new IntersectionObserver(([e]) => { camaraVisible = e.isIntersecting; }).observe($('tarjeta-camara'));
+$('camara').onload = $('camara').onerror = () => { pidiendoImagen = false; };
+setInterval(() => {
+  if (document.hidden || !camaraVisible || !estado?.camara_on || pidiendoImagen) return;
+  pidiendoImagen = true;               // una imagen a la vez: si la red es lenta, no se acumulan
   $('camara').src = '/api/camara.jpg?t=' + Date.now();
-}, 700);
+}, 500);
+$('camara-boton').onclick = () => mandar({ accion: 'camara', encender: !estado?.camara_on });
 </script>
 </body>
 </html>

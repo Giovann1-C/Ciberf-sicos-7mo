@@ -1,0 +1,20 @@
+# Parametros del control de Xbox (moma_xbox). Se cargan en xbox.launch.py y en moma.launch.py.
+joy:
+  ros__parameters:
+    device_id: 0            # primer control conectado (ver: ros2 run joy joy_enumerate_devices)
+    deadzone: 0.05
+    autorepeat_rate: 20.0   # publica /joy 20 veces por segundo aunque no se mueva nada
+
+moma_xbox:
+  ros__parameters:
+    # Ruedas (m/s y rad/s). Normal = igual que Nav2; turbo (clic en el stick izq.) = maximo del puente de ruedas.
+    vel_x: 0.15
+    vel_y: 0.15
+    vel_giro: 0.5
+    vel_x_turbo: 0.3
+    vel_y_turbo: 0.3
+    vel_giro_turbo: 1.0
+    zona_muerta: 0.15       # el Elite 2 marca ~0.04 de drift en reposo
+    # Brazo (modo COBOT): cuanto avanza el fantasma por segundo con el stick o gatillo al tope
+    cartesiano_m_s: 0.08
+    inicio_xyz: [0.40, 0.0, 0.40]   # RB: punto seguro para sacar el brazo de GUARDADO (m desde el centro del chasis)

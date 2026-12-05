@@ -277,10 +277,10 @@ class MomaHorizontal(Node):
         p('origen_xyz', [0.0, 0.0, 0.0])
         # Desfase vertical del punto que llega (m): el centro real del gripper no coincide con
         # Tool_0. +0.015 = el brazo llega 1.5 cm MAS ARRIBA de la Z que se escribe.
-        p('ajuste_z', 0.015)
+        p('ajuste_z', 0.0)          # 2026-12-01: 0.015 -> 0.0 (el desfase ahora lo da avance_gripper)
         # Tool_0 se queda esta distancia (m) ATRAS del punto, sobre la direccion del gripper,
         # porque al cerrar el gripper avanza. 0 = Tool_0 justo en el punto.
-        p('avance_gripper', 0.0)
+        p('avance_gripper', 0.095)  # 2026-12-01: centro de los dedos ~9.5 cm delante de Tool_0 (muneca->Tool_0 25.5 cm, pieza a ~35 cm)
         g = lambda n: self.get_parameter(n).value  # noqa: E731
         self.frame = g('frame')
         self.tip = g('tip_link')

@@ -11,6 +11,7 @@ Argumentos:
   vel:=18.0                deg/s maximo por articulacion del brazo (tope 20)
   err_max:=1.2             deg, error de seguimiento maximo PREDICHO del brazo (la NXP para en 2.5)
   collision:=true          revisar la curva real del brazo contra la escena de MoveIt
+  xbox:=true               control de Xbox (paquete moma_xbox: joy + xbox_teleop); false = sin control
   slam:=false              true = ademas slam_toolbox (mapeo); guardar con ./save_map.sh nombre
   map_name:=               nombre de un mapa de maps/ (o ruta a su .yaml): AMCL ubica al robot en el y Nav2
                            trabaja sobre el mapa. No se combina con slam:=true
@@ -153,6 +154,17 @@ def configurar(context):
     detector = Node(package='moma_vision', executable='part_detector', name='part_detector',
                     output='screen', prefix=python_vision)
 
+    # Control de Xbox (paquete moma_xbox): joy -> /joy -> xbox_teleop (ruedas, brazo, gripper).
+    # Solo manda /cmd_vel mientras se mantiene LB, asi que no estorba al teclado ni a Nav2.
+    # Si se cierra no apaga nada: sin /joy las ruedas reciben cero.
+    xbox = []
+    if booleano(context, 'xbox') == 'true':
+        xbox_params = os.path.join(get_package_share_directory('moma_xbox'), 'config', 'xbox.yaml')
+        xbox = [Node(package='joy', executable='game_controller_node', name='joy', output='screen',
+                     parameters=[xbox_params]),
+                Node(package='moma_xbox', executable='xbox_teleop', name='moma_xbox', output='screen',
+                     parameters=[xbox_params, {'nodes_dir': NODES}])]
+
     rviz = Node(package='rviz2', executable='rviz2', output='log',
                 arguments=['-d', os.path.join(BRINGUP, 'rviz', 'moma.rviz')],
                 parameters=[moveit.robot_description, moveit.robot_description_semantic,
@@ -165,7 +177,7 @@ def configurar(context):
             generate_rsp_launch(moveit),
             ruedas, apagar_si_termina(ruedas, 'puente de ruedas'), ekf,
             lidar, filtro, camara, *localizacion, *nav2, *mapeo]),
-        TimerAction(period=5.0, actions=[generate_move_group_launch(moveit), horizontal, detector]),
+        TimerAction(period=5.0, actions=[generate_move_group_launch(moveit), horizontal, detector, *xbox]),
         TimerAction(period=9.0, actions=[rviz]),
     ]
 
@@ -181,6 +193,7 @@ def generate_launch_description():
         DeclareLaunchArgument('vel', default_value='18.0'),
         DeclareLaunchArgument('err_max', default_value='1.2'),
         DeclareLaunchArgument('collision', default_value='true'),
+        DeclareLaunchArgument('xbox', default_value='true', description='control de Xbox'),
         DeclareLaunchArgument('slam', default_value='false', description='true = mapeo con slam_toolbox'),
         DeclareLaunchArgument('map_name', default_value='', description='mapa de maps/ para localizarse (AMCL)'),
         OpaqueFunction(function=configurar),

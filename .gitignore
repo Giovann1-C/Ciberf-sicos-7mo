@@ -72,3 +72,12 @@ Release/
 # WireGuard: llaves privadas generadas por MOMA_FILI/remoto/generar_wg.sh
 MOMA_FILI/remoto/claves/
 *.key
+
+# Configuración local y archivos temporales del respaldo NUC
+MOMA_FILI/remoto/celda.conf
+MOMA_FILI/ultimo_agarre.yaml
+*.antes_*
+optix.env
+# No agregar nuevos binarios de firmware ni objetos de compilación sin revisión
+*.o
+*.elf

@@ -2,7 +2,7 @@
 
 Borrador basado en documentación del repositorio; revisar por responsable antes de citar. No constituye una medición nueva.
 
-El README actualizado identifica Packet Serial NXP ruedas–RoboClaw 115200 baud; NUC–FRDM de ruedas 230400 baud; NUC–FRDM del brazo 115200 baud y CAN para GIM8108. El código amr_proto y protocol.py aporta ejemplos de tramas; comparar contra firmware instalado. El respaldo posterior aporta el contrato MQTT de MoMA, no la configuración del broker ni el programa Optix.
+El README actualizado identifica Packet Serial NXP ruedas–RoboClaw 115200 baud; NUC–FRDM de ruedas 230400 baud; NUC–FRDM del brazo 115200 baud y CAN para GIM8108. El código amr_proto y protocol.py aporta ejemplos de tramas; comparar contra firmware instalado. La revisión del 5/12 incorpora el puente y aporta el contrato MQTT de MoMA, no la configuración del broker ni el programa Optix.
 
 **Pendiente:** tabla de enlaces reales, formatos, QoS, timeouts, ACK, latencia, recuperación y seguridad. No subir credenciales, claves o identificadores internos innecesarios.
 

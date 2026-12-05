@@ -2,7 +2,7 @@
 
 Concentración en Sistemas Ciberfísicos · MR3005C.601 · Tec de Monterrey Guadalajara · Ago–Dic 2026
 
-Proyecto académico de manipulación móvil autónoma: base mecanum, brazo de 4 GDL, herramienta intercambiable, Intel NUC con ROS 2 Jazzy, Nav2 y MoveIt 2, y control embebido mediante dos FRDM-A-S32K344. El ciclo objetivo comprende recolección, transporte, inspección dimensional mediante UR3/Cognex y clasificación mediante Kinova sobre riel, con coordinación mediante MQTT/FactoryTalk Optix implementada en el respaldo de la NUC, e interfaces con PLC Allen-Bradley y los robots externos reportadas por el equipo. La alimentación directa de CNC Haas corresponde al alcance original y a una posible ampliación; no se presenta como implementada. El ciclo completo requiere validación.
+Proyecto académico de manipulación móvil autónoma: base mecanum, brazo de 4 GDL, herramienta intercambiable, Intel NUC con ROS 2 Jazzy, Nav2 y MoveIt 2, y control embebido mediante dos FRDM-A-S32K344. El ciclo objetivo comprende recolección, transporte, inspección dimensional mediante UR3/Cognex y clasificación mediante Kinova sobre riel, con coordinación mediante MQTT/FactoryTalk Optix implementada en el workspace de la NUC, e interfaces con PLC Allen-Bradley y los robots externos reportadas por el equipo. La alimentación directa de CNC Haas corresponde al alcance original y a una posible ampliación; no se presenta como implementada. El ciclo completo requiere validación.
 
 ## Software del robot
 
@@ -10,8 +10,10 @@ Proyecto académico de manipulación móvil autónoma: base mecanum, brazo de 4 
 |---|---|
 | [MOMA_FILI](MOMA_FILI/) | **Versión publicada del software**: workspace de ROS 2 Jazzy que corre en la NUC (brazo con MoveIt 2, ruedas mecanum + Nav2, mapa y AMCL, visión YOLO y rutina completa). Arranque y uso en su [README](MOMA_FILI/README.md) |
 | [MOMA_FILI/web.sh](MOMA_FILI/README.md#interfaz-web-websh) | Interfaz web para controlar el robot desde el navegador (mapa, estaciones, misiones, brazo, gripper y STOP) |
+| [Xbox](MOMA_FILI/src/moma_xbox/README.md) | Teleoperación de la base y el brazo |
+| [MQTT/Optix](MOMA_FILI/tools/optix_rutina.py) | Inicio, detención, estado y entrega de pieza |
 | [MOMA_FILI/remoto](MOMA_FILI/remoto/) | Acceso desde fuera del laboratorio por WireGuard, panel de estado y [guía de la primera prueba](MOMA_FILI/remoto/GUIA-PRIMERA-PRUEBA.md) |
-| [firmware](firmware/) | Firmware publicado del brazo y gripper (Tlaloc V3.1-NC, NXP FRDM-A-S32K344); proyecto S32 Design Studio y ELF de esa versión |
+| [firmware](firmware/) | Firmware de ambas NXP: [Tláloc superior (brazo)](firmware/Tlaloc_Cobot/) y [Tláloc inferior (AMR)](firmware/Motores_AMR_IMU/); fuentes de aplicación y configuración |
 
 ## Acceso directo a archivos del equipo
 
@@ -55,4 +57,11 @@ Usar ramas y pull requests, con nombres técnicos y evidencia verificable. Conse
 - [Revisión técnica de los tres respaldos](09_Documentation/actualizacion-respaldos-2026-12-05.md): cambios respecto al software publicado.
 - [Contrato de interfaces](06_Communications/contrato-interfaces-moma.md): UART, CAN, IMU y MQTT.
 
-El equipo reporta una demostración integrada; el repositorio distingue el código disponible, el respaldo recibido y la validación documentada. Los ZIP completos no se duplican en el repositorio público; la incorporación de los fuentes nuevos sigue pendiente. No se declara una aceptación formal sin registro.
+El equipo reporta una demostración integrada; el repositorio distingue el código disponible, el respaldo recibido y la validación documentada. Los ZIP completos no se duplican en el repositorio público; se incorporaron los 22 fuentes originales de las dos NXP, la configuración de proyecto AMR y el software seleccionado de la NUC. Los binarios históricos no corresponden necesariamente a la revisión actual. No se declara una aceptación formal sin registro.
+
+## Enlaces seriales independientes
+
+| Tarjeta | Ubicación | UART con NUC | Protocolo |
+|---|---|---:|---|
+| Tláloc del brazo | Superior | 115200 | Cadenas de texto (TRJ, STATUS, gripper) |
+| Tláloc de ruedas | Inferior | 230400 | Tramas binarias AA 55 (CMD, STATE, IMU) |
