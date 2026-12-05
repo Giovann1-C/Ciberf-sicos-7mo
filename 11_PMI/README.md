@@ -1,24 +1,22 @@
-# 11_PMI — Gestión del proyecto
+# 11_PMI — Dirección, seguimiento y cierre de MoMA
 
-Documentación histórica de Project Management del equipo (PMI/PMBOK). El plan quedó parcialmente desarrollado; se conserva por trazabilidad, sin afirmar cierre de las actividades.
+Gestión del proyecto académico MR3005C.601. El expediente se organiza en línea base, ejecución y cierre documental al 5 de diciembre de 2026. Los registros históricos mantienen sus fechas, importes y estados; el cierre no sustituye comprobantes ni aprobaciones.
 
-| Área | Documentación |
-|---|---|
-| Acta, alcance, EDT/WBS, cronograma, costos, RACI y riesgos | [01-planeacion](01-planeacion/) |
-| Catálogo ERP y fichas de adquisición | [02-proveeduria](02-proveeduria/) |
-| Órdenes y registro de compras | [03-compras](03-compras/) |
-| Órdenes de fabricación y hojas viajeras | [04-fabricacion](04-fabricacion/) |
-| Bitácora administrativa de evidencias | [05-calidad](05-calidad/) |
-| Tablero, diagramas y presentaciones iniciales | [06-documentacion](06-documentacion/) |
-| Acuerdos y procedimientos de equipo | [07-equipo](07-equipo/) |
-| Entregas académicas anteriores | [09-entregas](09-entregas/) |
-| Scripts ERP, tablero y presentaciones | [herramientas](herramientas/) |
+| Etapa | Área | Acceso |
+|---|---|---|
+| Línea base | 01 Planeación | [Acta, WBS, riesgos y cronograma](01-planeacion/README.md) |
+| Ejecución | 02 Proveeduría | [Catálogo y fichas](02-proveeduria/README.md) |
+| Ejecución | 03 Compras | [Órdenes y recepción](03-compras/README.md) |
+| Ejecución | 04 Fabricación | [OF y hojas viajeras](04-fabricacion/README.md) |
+| Control | 05 Calidad | [Bitácora y aceptación](05-calidad/README.md) |
+| Control | 06 Documentación | [Tablero y presentaciones históricas](06-documentacion/README.md) |
+| Control | 07 Equipo | [Acuerdos y colaboración](07-equipo/README.md) |
+| Cierre | 08 Cierre | [Informe, conciliación, configuración, riesgos y aceptación](08-cierre/README.md) |
+| Entrega | 09 Entregas | [Actividades académicas](09-entregas/README.md) |
+| Soporte | Herramientas | [ERP y tablero](herramientas/README.md) |
 
-[Portada histórica](README-historico.md) · [Registro de migración](../09_Documentation/migracion-pmi-rutas.json).
+## Lectura recomendada
 
-El plan original mezcla diseño, presupuesto y gestión; se mantiene íntegro como fuente y sus seis subsecciones técnicas se recuperan en las áreas 01, 02, 03, 04, 05 y 07. El BOM administrativo se conserva aquí para el ERP; la información técnica se enlaza desde electrónica. No se recalculan presupuestos ni se cierran tareas a partir de nombres de archivos.
+Para el estado del prototipo y del expediente, empezar por 08-cierre. Para analizar las decisiones del proyecto, consultar la línea base y el [registro de cambios](../09_Documentation/cambios-alcance-pmi.md). Los materiales técnicos están organizados en las áreas 01–10 de la raíz, no duplicados aquí.
 
-**Herramientas antiguas:** no ejecutar la actualización automática del tablero hasta revisar patrones y estados: el nombre de un archivo no demuestra un resultado. Las rutas de ERP se adaptan a la estructura actual; la gestión cotidiana continúa por Issues/PR. Consultar [manual histórico](README-historico.md).
-
-
-La opción `--aplicar` del actualizador de tablero se ha suspendido deliberadamente para evitar cierres automáticos incorrectos. Se puede consultar el tablero existente sin modificarlo. Los cambios de ruta del ERP y del script de avance no han sido probados en ejecución.
+[Portada histórica](README-historico.md) · [Manifiesto de migración](../09_Documentation/migracion-pmi-rutas.json). La escritura automática del tablero sigue suspendida y los scripts no se han probado en esta revisión.

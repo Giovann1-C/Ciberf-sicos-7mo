@@ -1,0 +1,27 @@
+# Contrato de interfaces de MoMA
+
+Corte: 5 de diciembre de 2026. Valores de código y configuración, no mediciones de latencia.
+
+| Enlace | Interfaz | Configuración / formato |
+|---|---|---|
+| NUC ↔ Tláloc brazo | UART6 | 115200 nominal, texto, TRJ/STATUS/STOP/RECOVER y gripper |
+| Tláloc brazo ↔ GIM8108 | CAN | Identificadores 1–4; realimentación y órdenes de velocidad |
+| NUC ↔ Tláloc ruedas | UART6 | 230400 nominal, binario AA 55, CMD 14 B, STATE 40 B, IMU 34 B |
+| Tláloc ruedas ↔ RoboClaw | LPUART4 y 11 | Packet Serial, 115200 nominal, direcciones 0x80 y 0x81 |
+| Tláloc ruedas ↔ MPU-6500 | LPI2C1 | Muestreo configurado 100 Hz |
+| ROS 2 ↔ Optix | MQTT | QoS 1, esquema JSON Timestamp/Records/TagName/Value |
+
+## MQTT (respaldo NUC, tools/optix_rutina.py)
+
+| Tópico por defecto | Dirección | Datos |
+|---|---|---|
+| amr1/comando | Optix → MoMA | EmpezarRutina, DetenerRutina o Comando INICIAR/DETENER |
+| amr1/rutina | MoMA → Optix | Rutina, Paso, Ciclos, Respuesta, PiezaEntregada |
+| amr1/pieza_entregada | MoMA → Optix | PiezaEntregada=true tras el evento de entrega |
+| amr1/estado | MoMA → Optix | Conectado; last will de desconexión |
+
+El puente ignora órdenes de inicio retenidas y evita lanzar dos rutinas simultáneas. Estado aproximadamente cada 0.5 s. QoS 1 no implica ejecución exactamente una vez. Credenciales fuera del repositorio; no ejecutar el puente anterior y el nuevo simultáneamente. La configuración real del broker y el código externo no están en los ZIP.
+
+## Control de versión
+
+El comentario histórico de 115200 en amr_config.h no corresponde al valor actual de LPUART6: la configuración generada indica 232558 y el puente indica 230400 nominal. No alterar el código basándose en el comentario. Fuentes: [revisión de respaldos](../09_Documentation/actualizacion-respaldos-2026-12-05.md), [UART/CAN](filiberto-uart-can.md), [workspace](../MOMA_FILI/).

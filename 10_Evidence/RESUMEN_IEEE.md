@@ -10,3 +10,11 @@ Hay cinco vistas CAD del ensamblaje, imágenes de FEA y del fixture, además de 
 - [09_Documentation/datos-moma-articulo/README.md](../09_Documentation/datos-moma-articulo/README.md)
 - [11_PMI/05-calidad/bitacora-evidencias.md](../11_PMI/05-calidad/bitacora-evidencias.md)
 - [Índice de fuentes](INDICE_FUENTES.md)
+
+## Corte documental del 5/12/2026
+
+Colección central de videos de funcionamiento, renders y estudios. Se preservan 13 archivos audiovisuales con sus nombres y hashes originales. El README_AI del respaldo señala un enlace de demostración; su contenido no se ha revisado aquí.
+
+Etiquetar videos por ensayo después de revisarlos y confirmar permiso de publicación; los nombres no prueban resultados.
+
+Fuente adicional: [revisión de los respaldos](../09_Documentation/actualizacion-respaldos-2026-12-05.md).

@@ -8,7 +8,7 @@ Se inspeccionaron los tres ZIP proporcionados por el equipo: `Team_MOMA_Final_Pr
 
 Se mantienen las mallas del brazo y chasis, el mapa PGM/YAML, el ONNX part_v1 y arm_bridge.py: sus identificadores de blob coinciden con los de MOMA_FILI. El respaldo agrega el paquete ROS 2 `moma_xbox` (joy, teleoperación, launch, YAML y reglas udev), `teclado.sh`, `run.sh`, `optix.sh` y `tools/optix_rutina.py`. Cambian también bringup, wheel_bridge, interfaz web, ruta, visión, objetivo horizontal, estaciones y poses de demo. No tratar las copias .antes_* como versiones ejecutables.
 
-- Xbox: modo AMR/COBOT; LB mantenido habilita el movimiento de ruedas; A ejecuta el objetivo de brazo previsualizado; B solicita STOP; RB inicializa el brazo y START solicita GUARDADO. Valores configurados: 0.15 m/s y 0.5 rad/s normales, 0.3 m/s y 1 rad/s turbo, zona muerta 0.15; publicación joy a 20 Hz. No enviar /cmd_vel desde Nav2 y teleoperación simultáneamente. La presencia de estas funciones no demuestra su seguridad certificada.
+- Xbox: modo AMR/COBOT; LB mantenido habilita el movimiento de ruedas; A ejecuta el objetivo de brazo previsualizado; B solicita STOP; RB inicializa el brazo y START solicita GUARDADO. Valores configurados: 0.15 m/s y 0.5 rad/s normales, 0.3 m/s y 1 rad/s turbo, zona muerta del nodo teleop 0.15 (joy: 0.05); publicación joy a 20 Hz. No enviar /cmd_vel desde Nav2 y teleoperación simultáneamente. La presencia de estas funciones no demuestra su seguridad certificada.
 - Visión: `tools/vision.py` fija Z=0.565 m, AJUSTE_X=0.03 m, PRE_AGARRE=0.05 m y FONDO=0.005 m. `nodes/moma_horizontal.py` usa ajuste_z=0 y avance_gripper=0.095 m. Son parámetros del código, no mediciones de error o repetibilidad. README_AI conserva valores anteriores; prevalece el código inspeccionado para describir esta versión.
 - La lectura STATE contiene voltaje de batería; el puente ROS registra batería cada 5 s por defecto. Esto no es una serie experimental de voltaje.
 - El nuevo puente MQTT con FactoryTalk Optix recibe comandos en `amr1/comando`, ejecuta `ruta.sh --si` y publica `amr1/estado`, `amr1/rutina`, `amr1/pieza_entregada` (prefijo configurable). Formato JSON Timestamp/Records/TagName/Value y QoS 1. Las credenciales se cargan de un archivo local externo. El flujo recoge, deposita y regresa a inicio; el evento de entrega se traduce en PiezaEntregada. No confundir implementación con número de ciclos físicos exitosos. README_AI informa ejecución integrada del equipo, pero no aporta registros completos; los programas de UR3/Cognex/Kinova/PLC no forman parte de los ZIP.
@@ -24,7 +24,7 @@ El proyecto de S32 Design Studio contiene 19 fuentes/cabeceras propias en src/, 
 
 | Parámetro | Valor configurado |
 |---|---|
-| NUC | LPUART6, 115200 según configuración/comentario |
+| NUC | LPUART6, 230400 nominal en wheel_bridge.py y 232558 U en configuración generada; AMR_NUC_BAUD=0 conserva Config Tools |
 | RoboClaw | unidades 0x80 y 0x81, LPUART4 y LPUART11 independientes |
 | Control de ruedas | período 10 ms (100 Hz) |
 | Estado a NUC | período 20 ms (50 Hz) |
@@ -43,3 +43,7 @@ El firmware incluye cinemática mecanum, rampas, realimentación de velocidad, w
 Conservar código histórico y actualizar en conjunto los archivos propios de NUC y COBOT; incorporar fuentes propias AMR en firmware/Motores_AMR_IMU/src junto con la configuración de proyecto que pueda publicarse. No añadir Debug_FLASH, objetos, dependencias generadas, ELF ni RTD/archivos NXP con avisos de confidencialidad sin confirmar licencia. Los cambios de fuentes aún deben transferirse desde el respaldo local; esta revisión no sustituye el código fuente. No se realizaron compilaciones S32DS, ROS ni ensayos físicos en esta revisión. Mantener el artículo IEEE Journal de máximo 15 páginas y diferenciar parámetros, observaciones reportadas y resultados medidos.
 
 Video señalado en README_AI: https://youtu.be/Q15CuhS-AMk (enlace aportado por el equipo; contenido no verificado en esta revisión).
+
+## Nota de reconciliación
+
+La revisión de los tres ZIP confirma que el comentario de amr_config.h sobre 115200 baudios corresponde a una prueba anterior. El valor generado actual LPUART6 es 232558U y el puente ROS 2 declara BAUD=230400. LPUART4/11 tienen 115942U generado (115200 nominal). Confirmar el binario realmente instalado antes de operar. No se modificó el firmware para resolver esta discrepancia documental.

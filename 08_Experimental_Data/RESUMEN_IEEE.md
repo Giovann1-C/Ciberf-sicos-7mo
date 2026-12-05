@@ -13,3 +13,11 @@ Los ensayos de 3/10 y los CSV de banco de 6–7/11 tienen montajes y controlador
 - [01_Mechanical/Fabricacion/simulacion/rueda-mecanum-simulacion-fea.md](../01_Mechanical/Fabricacion/simulacion/rueda-mecanum-simulacion-fea.md)
 - [04_ROS2/AMR_historico/navegacion/seguimiento-fases.md](../04_ROS2/AMR_historico/navegacion/seguimiento-fases.md)
 - [Índice de fuentes](INDICE_FUENTES.md)
+
+## Corte documental del 5/12/2026
+
+Se conservan datos originales de banco, registros de control de calidad y evidencia reportada del desarrollo. Separar ensayos de motores, simulación FEA/CAM, pruebas del brazo y demostración integrada. El README_AI del respaldo reporta un ciclo físico integrado; los ZIP no contienen la serie de logs necesaria para inferir tasa de éxito o tiempo de ciclo.
+
+No presentar una configuración de control como frecuencia medida ni una simulación como ensayo físico.
+
+Fuente adicional: [revisión de los respaldos](../09_Documentation/actualizacion-respaldos-2026-12-05.md).

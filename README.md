@@ -2,16 +2,16 @@
 
 Concentración en Sistemas Ciberfísicos · MR3005C.601 · Tec de Monterrey Guadalajara · Ago–Dic 2026
 
-Proyecto académico de manipulación móvil autónoma: base mecanum, brazo de 4 GDL, herramienta intercambiable, Intel NUC con ROS 2 Jazzy, Nav2 y MoveIt 2, y control embebido mediante dos FRDM-A-S32K344. El ciclo objetivo comprende recolección, transporte, inspección dimensional mediante UR3/Cognex y clasificación mediante Kinova sobre riel, con coordinación prevista mediante MQTT, PLC Allen-Bradley y Optix. La alimentación directa de CNC Haas corresponde al alcance original y a una posible ampliación; no se presenta como implementada. El ciclo completo requiere validación.
+Proyecto académico de manipulación móvil autónoma: base mecanum, brazo de 4 GDL, herramienta intercambiable, Intel NUC con ROS 2 Jazzy, Nav2 y MoveIt 2, y control embebido mediante dos FRDM-A-S32K344. El ciclo objetivo comprende recolección, transporte, inspección dimensional mediante UR3/Cognex y clasificación mediante Kinova sobre riel, con coordinación mediante MQTT/FactoryTalk Optix implementada en el respaldo de la NUC, e interfaces con PLC Allen-Bradley y los robots externos reportadas por el equipo. La alimentación directa de CNC Haas corresponde al alcance original y a una posible ampliación; no se presenta como implementada. El ciclo completo requiere validación.
 
 ## Software del robot
 
 | Carpeta | Qué es |
 |---|---|
-| [MOMA_FILI](MOMA_FILI/) | **Versión final del software**: workspace de ROS 2 Jazzy que corre en la NUC (brazo con MoveIt 2, ruedas mecanum + Nav2, mapa y AMCL, visión YOLO y rutina completa). Arranque y uso en su [README](MOMA_FILI/README.md) |
+| [MOMA_FILI](MOMA_FILI/) | **Versión publicada del software**: workspace de ROS 2 Jazzy que corre en la NUC (brazo con MoveIt 2, ruedas mecanum + Nav2, mapa y AMCL, visión YOLO y rutina completa). Arranque y uso en su [README](MOMA_FILI/README.md) |
 | [MOMA_FILI/web.sh](MOMA_FILI/README.md#interfaz-web-websh) | Interfaz web para controlar el robot desde el navegador (mapa, estaciones, misiones, brazo, gripper y STOP) |
 | [MOMA_FILI/remoto](MOMA_FILI/remoto/) | Acceso desde fuera del laboratorio por WireGuard, panel de estado y [guía de la primera prueba](MOMA_FILI/remoto/GUIA-PRIMERA-PRUEBA.md) |
-| [firmware](firmware/) | Firmware final del brazo y gripper (Tlaloc V3.1-NC, NXP FRDM-A-S32K344): proyecto de S32 Design Studio y `.elf` listo para grabar |
+| [firmware](firmware/) | Firmware publicado del brazo y gripper (Tlaloc V3.1-NC, NXP FRDM-A-S32K344); proyecto S32 Design Studio y ELF de esa versión |
 
 ## Acceso directo a archivos del equipo
 
@@ -43,8 +43,16 @@ IEEE Journal, máximo 15 páginas. Los documentos siguientes indexan archivos ex
 
 ## Gestión de proyecto (PMI)
 
-La planificación académica original, compras, presupuesto, riesgos, órdenes de fabricación, hojas viajeras y tablero se conservan en [11_PMI](11_PMI/README.md). El plan quedó parcialmente desarrollado; sus objetivos y estados no equivalen a la implementación final. El material técnico se distribuyó por subsistema. [Mapa de migración](09_Documentation/migracion-pmi-rutas.json).
+La planificación académica original, compras, presupuesto, riesgos, órdenes de fabricación, hojas viajeras y tablero se conservan en [11_PMI](11_PMI/README.md). El plan original se conserva como línea base; el cierre documental reconcilia el alcance real, los registros de costos, las órdenes y la aceptación técnica sin alterar los originales. El material técnico se distribuyó por subsistema. [Mapa de migración](09_Documentation/migracion-pmi-rutas.json).
 
 ## Colaboración
 
 Usar ramas y pull requests, con nombres técnicos y evidencia verificable. Conservar código operativo y paquetes completos. No publicar credenciales, datos personales ni material sin permiso; respetar `.gitignore` y la política acordada de archivos pesados. Los Issues de GitHub registran entregables pendientes.
+
+## Entrega y trazabilidad — 5 de diciembre de 2026
+
+- [Cierre documental PMI](11_PMI/08-cierre/README.md): alcance, entregables, registros, riesgos y aceptación.
+- [Revisión técnica de los tres respaldos](09_Documentation/actualizacion-respaldos-2026-12-05.md): cambios respecto al software publicado.
+- [Contrato de interfaces](06_Communications/contrato-interfaces-moma.md): UART, CAN, IMU y MQTT.
+
+El equipo reporta una demostración integrada; el repositorio distingue el código disponible, el respaldo recibido y la validación documentada. Los ZIP completos no se duplican en el repositorio público; la incorporación de los fuentes nuevos sigue pendiente. No se declara una aceptación formal sin registro.
