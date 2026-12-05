@@ -8,7 +8,7 @@
 #   ./start.sh ... map            ademas MAPEO con slam_toolbox (guardar: ./save_map.sh nombre)
 #   ./start.sh ... map_name:=nombre   usar un mapa guardado de maps/ (AMCL ubica al robot; Nav2 sobre el mapa)
 #   ./start.sh build              solo recompilar (despues de cambiar algo en src/)
-#   Extras:  lidar_port:=/dev/...  vel:=12  err_max:=1.0  collision:=false
+#   Extras:  lidar_port:=/dev/...  vel:=12  err_max:=1.0  collision:=false  xbox:=false (sin control de Xbox)
 #   LiDAR por defecto: su ruta fija /dev/serial/by-id/usb-Silicon_Labs_CP2102_..._0001-if00-port0 (no cambia si el
 #   USB se reconecta; /dev/ttyUSB0 si puede cambiar a ttyUSB1)
 #
@@ -94,6 +94,10 @@ ok "Brazo en $(valor arm_port)"
 ok "Ruedas en $(valor wheel_port)"
 ok "LiDAR en $LIDAR"
 ok "Camara en $(valor camera_device)"
+if [ "$(valor xbox)" != "false" ]; then
+    [ -d /opt/ros/jazzy/share/joy ] || falla "Falta el paquete del control: sudo apt install ros-jazzy-joy  (o xbox:=false)"
+    ok "Control de Xbox: LB + sticks = ruedas (USB o Bluetooth; sin control conectado no pasa nada)"
+fi
 [ "$SLAM" = "true" ] && ok "Mapeo: slam_toolbox (al terminar: ./save_map.sh nombre, ANTES de cerrar)"
 MAPA="$(valor map_name)"
 if [ -n "$MAPA" ]; then

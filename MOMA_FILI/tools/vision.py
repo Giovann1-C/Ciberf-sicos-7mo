@@ -35,11 +35,14 @@ from rclpy.time import Time
 from std_srvs.srv import Trigger
 from tf2_ros import Buffer, TransformListener
 
-PRE_AGARRE = 0.15          # m antes de la pieza (2026-11-30: antes 0.08, quedaba casi pegado)
+PRE_AGARRE = 0.05          # m: aproximacion, este tanto ANTES del punto que ve la camara (2026-12-01; antes 0.15)
 PASO = 0.03                # m por tramo al acercarse: tramos cortos = casi linea recta
-FONDO = 0.0                # m que la punta (Tool_0) entra MAS ALLA del centro de la pieza (+ = mas adentro,
+FONDO = 0.005              # 2026-12-01: -0.10 = desde la aproximacion (12 cm) solo AVANZA 2 cm y cierra
+                           # m que la punta (Tool_0) entra MAS ALLA del centro de la pieza (+ = mas adentro,
                            # - = se queda antes). Ajustar si el gripper cierra muy en la orilla o empuja la pieza.
 LEVANTAR = 0.05            # m
+Z_FIJA = 0.565             # m: altura de la pieza SIEMPRE esta (la camara solo da x, y). None = usar la z de la camara
+AJUSTE_X = 0.03            # m: se suma a la x de la camara (eje X del AMR, + = hacia el frente). 2026-12-01: quedaba 3 cm corto
 MAX_DESPLAZAMIENTO = 0.02  # m de chasis desde la busqueda
 MAX_GIRO = math.radians(2.0)
 EJE_BRAZO = 'Link_1'       # su origen esta sobre el eje de Joint_0 (la base del brazo gira alrededor de el)
@@ -204,6 +207,12 @@ def main():
                 odom_busqueda = n.odom
                 print(f'  Pieza: x={punto[0]:.3f} y={punto[1]:.3f} z={punto[2]:.3f} m '
                       f'(variacion {v["std_mm"]} mm)')
+                if Z_FIJA is not None:
+                    punto[2] = Z_FIJA
+                    print(f'  z fija: {Z_FIJA:.3f} m (Z_FIJA en tools/vision.py)')
+                if AJUSTE_X:
+                    punto[0] += AJUSTE_X
+                    print(f'  x corregida: {punto[0]:.3f} m ({AJUSTE_X * 100:+.1f} cm, AJUSTE_X en tools/vision.py)')
                 alcanzable, m = n.evaluar(punto)
                 if alcanzable:
                     fase = 'buscado'
@@ -260,6 +269,11 @@ def main():
                         break
                 (ok if exito else mal)('En el agarre. Siguiente: c (cerrar) y l (levantar)' if exito else m)
                 fase = 'agarre' if exito else 'pre'
+                if exito:                     # para ./ruta.sh dejar (mismo archivo que escribe ./ruta.sh recoger)
+                    with open(os.path.join(WS, 'ultimo_agarre.yaml'), 'w', encoding='utf-8') as fa:
+                        fa.write('# Punto donde se agarro la pieza (marco del brazo, respecto al robot). '
+                                 'Lo escriben ./ruta.sh recoger y ./vision.sh (a)' + chr(10))
+                        fa.write(f'x: {meta[0]:.4f}' + chr(10) + f'y: {meta[1]:.4f}' + chr(10) + f'z: {meta[2]:.4f}' + chr(10))
             elif orden == 'l':
                 if fase != 'agarre':
                     mal('Primero el agarre (a) y cerrar el gripper (c)')

@@ -17,12 +17,15 @@
 pausa_s: 1.0          # espera entre posiciones
 
 posiciones:
-  guardado: [0.00, -107.10, 151.90, -126.26]
+  guardado: [-0.28, -106.88, 152.10, -126.43]
+  transporte: [-0.28, -106.88, 152.10, -126.43]
   vertical: [0.00, 0.00, 0.00, 0.00]
   gira_izq: [60.00, 0.00, 0.00, 0.00]
   gira_der: [-60.00, 0.00, 0.00, 0.00]
   dobla: [0.00, 0.00, 45.00, 45.00]
-  busqueda: [-90.00, 79.00, -139.00, -24.00]   # camara mirando a la derecha del robot (vision.sh)
+  busqueda: [-90.00, 80.00, -140.00, -30.00]   # camara mirando a la derecha del robot (vision.sh)
+  transporte: [0.46, -106.57, 152.09, -126.47]
+  inicio: [0.46, -106.57, 152.09, -126.47]
 
 rutinas:
   demo: [vertical, gira_izq, gira_der, dobla, vertical, guardado]

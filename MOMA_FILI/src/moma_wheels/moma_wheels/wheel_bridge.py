@@ -116,6 +116,13 @@ class AmrBridge(Node):
         self.max_vx = p('max_vx', 0.3).value
         self.max_vy = p('max_vy', 0.3).value
         self.max_wz = p('max_wz', 1.0).value
+        # Rampa de velocidad (2026-11-30): los arranques de golpe jalan picos de corriente que bajan el voltaje
+        # de la bateria y los RoboClaw marcan error. Con la rampa, 0 -> 0.15 m/s tarda 0.6 s.
+        self.acc_lin = p('acc_lin', 0.25).value     # m/s^2 al acelerar
+        self.dec_lin = p('dec_lin', 0.5).value      # m/s^2 al frenar
+        self.acc_ang = p('acc_ang', 0.8).value      # rad/s^2 al acelerar
+        self.dec_ang = p('dec_ang', 1.6).value      # rad/s^2 al frenar
+        self.sal = [0.0, 0.0, 0.0]                  # ultima velocidad mandada a la placa
         # Geometria del FIRMWARE (amr_config.h). Cambiar junto con el firmware.
         # Calibrada en el piso el 2026-11-28 (calibracion_gui): adelante 1 m -> real 1.30 m (radio x1.284);
         # giro 360 -> real 540 grados (lx+ly = 0.459, igual al CAD 0.457). lx del CAD, ly = 0.459 - lx.
@@ -128,7 +135,7 @@ class AmrBridge(Node):
         self.base_frame = p('base_frame', 'base_footprint').value
         self.joints = list(p('wheel_joints', ['wheel_fl_joint', 'wheel_fr_joint',
                                               'wheel_rl_joint', 'wheel_rr_joint']).value)
-        self.bat_period = p('battery_log_period', 30.0).value
+        self.bat_period = p('battery_log_period', 5.0).value   # 2026-11-30: antes 30 s, para ver la caida
         self.imu_frame = p('imu_frame', 'imu_link').value
 
         if not self.port:
@@ -199,7 +206,15 @@ class AmrBridge(Node):
             vx = vy = wz = 0.0
         else:
             vx, vy, wz = self.cmd
-        self.escribir(vx, vy, wz)
+        dt = 1.0 / self.cmd_rate
+        limites = ((self.acc_lin, self.dec_lin), (self.acc_lin, self.dec_lin), (self.acc_ang, self.dec_ang))
+        for i, (meta, (acc, dec)) in enumerate(zip((vx, vy, wz), limites)):
+            actual = self.sal[i]
+            # acelerar = alejarse de cero en el mismo sentido; todo lo demas es frenar
+            acelera = abs(meta) > abs(actual) and meta * actual >= 0.0
+            paso = (acc if acelera else dec) * dt
+            self.sal[i] = actual + max(-paso, min(paso, meta - actual))
+        self.escribir(*self.sal)
 
     # ---------- estado ----------
     def leer(self):

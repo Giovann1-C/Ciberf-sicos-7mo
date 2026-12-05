@@ -1,0 +1,6 @@
+# Control de Xbox por Bluetooth: Linux lo registra como TECLADO (sin ID_INPUT_JOYSTICK), asi que
+# SDL / joy no lo ve y el usuario no tiene permiso de leerlo. Esta regla lo marca como joystick y le
+# da acceso al usuario de la sesion (uaccess). Instalar:
+#   sudo cp 70-xbox-bluetooth.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+SUBSYSTEM=="input", ATTRS{name}=="Xbox Wireless Controller", ENV{ID_INPUT_JOYSTICK}="1", ENV{ID_INPUT_KEYBOARD}="", TAG+="uaccess"

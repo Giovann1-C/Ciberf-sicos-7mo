@@ -106,7 +106,7 @@ def moveit_o_rviz(proc, lvl, msg):
         mostrar(c(ROJO, '✖'), f'{proc}: {msg}', ROJO)
 
 
-NOMBRE = {'wheel_bridge': 'Ruedas', 'moma_horizontal': 'Horizontal', 'part_detector': 'Vision'}
+NOMBRE = {'wheel_bridge': 'Ruedas', 'moma_horizontal': 'Horizontal', 'part_detector': 'Vision', 'xbox_teleop': 'Xbox'}
 
 
 def nodo_propio(proc, lvl, msg):
@@ -139,6 +139,8 @@ def otros(proc, lvl, msg, logger=''):
         mostrar(c(ROJO, '✖'), 'Nav2: ' + ('no llego a la meta' if 'failed' in msg else 'meta cancelada'), ROJO)
     elif proc.startswith('rplidar') and 'health status' in msg:
         mostrar(c(VERDE, '✔'), f'LiDAR: {msg}')
+    elif proc.startswith('game_controller_node') and 'Opened game controller' in msg:
+        mostrar(c(VERDE, '✔'), f'Control: {msg}')
     elif proc.startswith('usb_cam') and msg.startswith('Starting'):
         mostrar(c(VERDE, '✔'), f'Camara: {msg}')
     elif proc.startswith('ekf_node') and lvl == 'WARN':
@@ -156,7 +158,7 @@ def otros(proc, lvl, msg, logger=''):
 def linea_cruda(proc, msg):
     if proc.startswith('move_group') and 'You can start planning now' in msg:
         mostrar(c(VERDE, '✔'), 'MoveIt listo')
-    elif proc.startswith(('arm_bridge', 'wheel_bridge', 'moma_horizontal', 'part_detector')) and msg.strip():
+    elif proc.startswith(('arm_bridge', 'wheel_bridge', 'moma_horizontal', 'part_detector', 'xbox_teleop')) and msg.strip():
         mostrar('', msg.strip(), GRIS)   # print/traceback de los puentes y moma_horizontal: siempre visible
 
 
@@ -191,7 +193,7 @@ def main():
                     puente(lvl, msg)
             elif proc.startswith(('move_group', 'rviz')):
                 moveit_o_rviz(proc, lvl, msg)
-            elif proc.startswith(('wheel_bridge', 'moma_horizontal', 'part_detector')):
+            elif proc.startswith(('wheel_bridge', 'moma_horizontal', 'part_detector', 'xbox_teleop')):
                 if lvl != 'DEBUG':
                     nodo_propio(proc, lvl, msg)
             elif otros(proc, lvl, msg, m.group('logger')):
