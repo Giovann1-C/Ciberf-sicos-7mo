@@ -1,6 +1,6 @@
-# Control remoto del MoMa (WireGuard)
+# Control remoto del FiLi (WireGuard)
 
-[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../09_Documentation/actualizacion-respaldos-2026-12-05.md)
+[Inicio de FiLi](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../09_Documentation/actualizacion-respaldos-2026-12-05.md)
 
 > **Contexto de la revisión del 5/12/2026:** Documentación de acceso remoto de la NUC. Antes de aplicar cualquier configuración, revisar el entorno de red, credenciales locales y permisos; no divulgar contraseñas ni claves privadas. La ejecución del robot requiere supervisión presencial.
 
@@ -10,7 +10,7 @@ Sirve para entrar a la NUC desde fuera del laboratorio sin dejar ROS expuesto en
 **Primera vez con el robot:** seguir [`GUIA-PRIMERA-PRUEBA.md`](GUIA-PRIMERA-PRUEBA.md).
 
 ```
-Laptop (casa) ──WG──►  VPS con IP pública (10.8.0.1)  ◄──WG── NUC del MoMa (10.8.0.2)
+Laptop (casa) ──WG──►  VPS con IP pública (10.8.0.1)  ◄──WG── NUC del FiLi (10.8.0.2)
    10.8.0.3                                          (la NUC se conecta sola, keepalive 25 s)
 ```
 

@@ -1,4 +1,4 @@
-# Primera prueba del control remoto del MoMa
+# Primera prueba del control remoto del FiLi
 
 Guía para conectar la NUC a la red privada y controlar el robot desde fuera. Lo del VPS ya está hecho:
 WireGuard corre en `10.8.0.1` y el panel en `http://10.8.0.1:8080`.
