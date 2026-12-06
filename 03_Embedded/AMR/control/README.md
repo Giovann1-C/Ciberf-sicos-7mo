@@ -1,6 +1,6 @@
 # Control
 
-[Inicio de MoMA](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../firmware/Motores_AMR_IMU/README.md)
+[Inicio de FiLi](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../firmware/Motores_AMR_IMU/README.md)
 
 > **Contexto de la revisión del 5/12/2026:** Desarrollo previo del control de ruedas. El firmware de entrega del AMR se encuentra en Motores_AMR_IMU; no sustituirlo con los ensayos históricos.
 

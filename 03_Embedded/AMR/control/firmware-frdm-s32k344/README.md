@@ -1,6 +1,6 @@
 # Firmware de la FRDM-A-S32K344 (control de bajo nivel del AMR)
 
-[Inicio de MoMA](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../../firmware/Motores_AMR_IMU/README.md)
+[Inicio de FiLi](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../../firmware/Motores_AMR_IMU/README.md)
 
 > **Contexto de la revisión del 5/12/2026:** Versión histórica de banco, conservada para reproducir la identificación y sintonización. La NXP inferior de entrega utiliza tramas binarias a 230400 baud.
 
