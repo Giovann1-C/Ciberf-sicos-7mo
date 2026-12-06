@@ -26,7 +26,7 @@ Este directorio reúne la síntesis para el artículo IEEE Journal (máximo 15 p
 | [Complemento IEEE](moma-complemento-ieee.md) | Evolución e integración. |
 | [Integración y procedencia](integracion-tecnica/README.md) | Versiones históricas e inventario. |
 | [Cambios de alcance](cambios-alcance-pmi.md) | Control de cambios. |
-| [Versiones](brazo-moma-trazabilidad-versiones.md) | Trazabilidad del brazo. |
+| [Versiones](fili-trazabilidad-versiones.md) | Trazabilidad del brazo. |
 | [Organización](organizacion-activos.md) | Activos, hashes y rutas. |
 | [Plan de organización](PLAN_ORGANIZACION.md) | Criterios de clasificación. |
 | [RESUMEN_IEEE.md](RESUMEN_IEEE.md) | Síntesis técnica para el artículo. |

@@ -25,7 +25,7 @@ La evidencia se organiza por fecha y tipo de prueba. Los CSV originales y result
 |---|---|
 | [Ensayos originales AMR](Ensayos_AMR) | CSV de laboratorio. |
 | [Índice de ensayos](ensayos-amr-indice.md) | Banco histórico y rutas a datos. |
-| [Validación del brazo](brazo-moma-validacion-preliminar.md) | Dos lecturas y pruebas cualitativas. |
+| [Validación del brazo](fili-validacion-preliminar.md) | Dos lecturas y pruebas cualitativas. |
 | [Evidencia integrada](moma-evidencias-validacion.md) | Versiones y límites. |
 | [Calidad](registro-controles-calidad.md) | Registros históricos. |
 | [Matriz de aceptación](../11_PMI/08-cierre/matriz-aceptacion.md) | Criterios de evaluación y evidencia. |
