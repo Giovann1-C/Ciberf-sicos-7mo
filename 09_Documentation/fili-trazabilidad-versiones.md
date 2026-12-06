@@ -1,4 +1,4 @@
-# FiLi — trazabilidad y recuperación de archivos
+# Brazo robótico de FiLi — trazabilidad y recuperación de archivos
 
 | Fuente | Fecha | Estado |
 |---|---|---|
@@ -7,7 +7,7 @@
 | moma_moveit_bridge.py en filiVS | 21/11 | Base funcional descrita; bytes exactos no recuperados |
 | LEEME_Tlaloc_V2.txt | 21/11 | Inspeccionado; prototipo sin validación física |
 | moma_trayectorias_V3.launch.py | 21/11 | Inspeccionado; lanzamiento experimental |
-| Datos técnicos MoMA, README | 30/11 | Reporta V3.1-NC y dos FRDM independientes |
+| Datos técnicos FiLi, README | 30/11 | Reporta V3.1-NC y dos FRDM independientes |
 
 ## Archivos por exportar
 Proyecto S32DS real del brazo, main.c y configuración generada, SDK/RTD; ~/moma_final_ws/filiVS/moma_moveit_bridge.py y lanzador funcional; paquetes fuente, URDF/SRDF, mallas y YAML de MoveIt; CAD autorizado; registros UART/CAN, ROS, encoders y evidencia física. No sustituir originales por reconstrucciones, no subir build/install/log como código fuente. Registrar versión, hash SHA-256 y fecha; revisar licencias, credenciales y permisos antes de publicar. No confundir V3 experimental con V3.1-NC.

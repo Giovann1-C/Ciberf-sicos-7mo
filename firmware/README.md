@@ -1,4 +1,4 @@
-# Firmware de MoMA — dos FRDM-A-S32K344
+# Firmware de FiLi — dos FRDM-A-S32K344
 
 [Inicio](../README.md) · [Workspace NUC](../MOMA_FILI/README.md) · [Contrato de comunicaciones](../06_Communications/contrato-interfaces-moma.md)
 

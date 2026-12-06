@@ -1,4 +1,4 @@
-# MOMA_FILI · Workspace integrado de MoMA
+# MOMA_FILI · Workspace integrado de FiLi
 
 Base integrada del 30/11/2026, actualizada con el respaldo recibido el 5/12/2026. Une el trabajo del equipo del brazo (filiV5: puente V5, gripper, MoveIt,
 `moma_horizontal`, demo) con el de la plataforma (chasis, puente de ruedas, Nav2, LiDAR, IMU, cámara),

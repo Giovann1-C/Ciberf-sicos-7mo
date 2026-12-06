@@ -1,6 +1,6 @@
-# Videos de funcionamiento de MoMA
+# Videos de funcionamiento de FiLi
 
-[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../08_Experimental_Data/README.md)
+[Inicio de FiLi](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../08_Experimental_Data/README.md)
 
 > **Contexto de la revisión del 5/12/2026:** Evidencias audiovisuales del funcionamiento. Cada video documenta una condición específica de prueba; no constituye por sí solo una medición de precisión, repetibilidad o autonomía.
 

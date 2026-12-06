@@ -1,4 +1,4 @@
-# FiLi — instrumentación
+# Brazo robótico de FiLi — instrumentación
 
 | Elemento | Reportado | Pendiente |
 |---|---|---|

@@ -1,6 +1,6 @@
 # INT-MIC-FRDM-S32K344
 
-[Inicio de MoMA](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../08-cierre/inventario-configuracion.md)
+[Inicio de FiLi](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../08-cierre/inventario-configuracion.md)
 
 > **Contexto de la revisión del 5/12/2026:** Ficha administrativa de la plataforma de desarrollo NXP. La configuración final incorpora dos tarjetas con responsabilidades y protocolos independientes.
 

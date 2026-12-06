@@ -24,7 +24,7 @@ El workspace MOMA_FILI integra nueve paquetes ROS 2 Jazzy, MoveIt 2, Nav2, EKF, 
 |---|---|
 | [Workspace actual](../MOMA_FILI/README.md) | Manual operativo completo. |
 | [Mapa del laboratorio](Mapas/README.md) | Vista de ocupación y metadatos. |
-| [Integración MoMA](moma-integracion-moma-fili.md) | Componentes y configuración. |
+| [Integración FiLi](moma-integracion-moma-fili.md) | Componentes y configuración. |
 | [MoveIt y brazo](fili-moveit-integracion.md) | Evolución de la integración. |
 | [Navegación inicial](navegacion-diseno-inicial.md) | Propuesta histórica. |
 | [AMR histórico](AMR_historico) | Workspaces y paquete de distribución previos. |

@@ -1,6 +1,6 @@
 # Visión
 
-[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../MOMA_FILI/src/moma_vision/README.md)
+[Inicio de FiLi](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../MOMA_FILI/src/moma_vision/README.md)
 
 > **Contexto de la revisión del 5/12/2026:** Antecedentes de percepción. El código vigente de localización usa YOLO11n ONNX, C270, geometría de pieza conocida y transformaciones ROS 2.
 

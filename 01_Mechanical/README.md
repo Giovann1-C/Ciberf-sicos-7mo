@@ -6,7 +6,7 @@
 
 La base mecanum emplea un bastidor soldado de tubular de acero cal. 18. El brazo de 4 GDL incorpora actuadores GIM8108 y eslabones de aluminio 6061-T6 documentados. Las cubiertas y rodillos de las ruedas son PETG, con ejes y flechas de aluminio. Las propuestas con TPU para rodillos y perfil de aluminio para chasis corresponden a versiones históricas.
 
-<p align="center"><img src="../10_Evidence/CAD_y_FEA/moma_isometrica.png" width="570" alt="Ensamble CAD de MoMA"></p>
+<p align="center"><img src="../10_Evidence/CAD_y_FEA/moma_isometrica.png" width="570" alt="Ensamble CAD de FiLi"></p>
 
 ## Configuración y datos relevantes
 

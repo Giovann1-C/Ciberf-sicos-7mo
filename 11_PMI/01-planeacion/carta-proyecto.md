@@ -2,7 +2,7 @@
 
 ## Encargados del proyecto
 
-- Equipo MoMA (cinco integrantes; autoría consignada en el artículo IEEE).
+- Equipo FiLi (cinco integrantes; autoría consignada en el artículo IEEE).
 
 ## Nombre del proyecto
 
@@ -18,7 +18,7 @@ En los talleres de manufactura, la carga y descarga de piezas en máquinas CNC n
 
 ## Objetivo general
 
-Diseñar, integrar y validar una celda ciberfísica de manufactura que automatice el traslado, manipulación e inspección de material previamente cortado desde el área de preparación hasta una máquina CNC, mediante un MoMa con un manipulador de 4 GDL, un cobot industrial sobre riel lineal, sistemas de visión e integración digital.
+Diseñar, integrar y validar una celda ciberfísica de manufactura que automatice el traslado, manipulación e inspección de material previamente cortado desde el área de preparación hasta una máquina CNC, mediante un FiLi con un manipulador de 4 GDL, un cobot industrial sobre riel lineal, sistemas de visión e integración digital.
 
 ## Objetivos específicos
 
@@ -30,13 +30,13 @@ Diseñar, integrar y validar una celda ciberfísica de manufactura que automatic
 
 ## Alcance
 
-Diseño e integración de un MoMa, entendido como una plataforma móvil con navegación inteligente con un manipulador robótico.
+Diseño e integración de un FiLi, entendido como una plataforma móvil con navegación inteligente con un manipulador robótico.
 
-Diseño, implementación de un manipulador robótico de 4 GDL integrado en la plataforma móvil constituyendo un MoMa
+Diseño, implementación de un manipulador robótico de 4 GDL integrado en la plataforma móvil constituyendo un FiLi
 
 Transportar el material desde el área de preparación hasta la zona de CNC.
 
-Integrar un cobot industrial sobre el riel lineal para transferir piezas entre el MoMa y la CNC.
+Integrar un cobot industrial sobre el riel lineal para transferir piezas entre el FiLi y la CNC.
 
 Integrar un sistema de visión e instrumentación para inspección, localización o verificación de piezas según la función que finalmente se defina.
 
@@ -95,7 +95,7 @@ El equipo tendrá acceso a software y herramientas necesarias para desarrollo, s
 
 **Semanas 8 a 11. Fabricación e integración mecánica.** Fabricación del chasis, montaje del sistema de tracción, ensamble del manipulador de 4 GDL, construcción de la estación de entrega y programación de los lazos de control PI, PD y PID sobre el microcontrolador.
 
-**Semanas 12 y 13. Navegación autónoma.** Implementación del mapeo y la localización con LiDAR, planeación de trayectorias e integración del manipulador con la plataforma móvil para completar el MoMa.
+**Semanas 12 y 13. Navegación autónoma.** Implementación del mapeo y la localización con LiDAR, planeación de trayectorias e integración del manipulador con la plataforma móvil para completar el FiLi.
 
 **Semanas 14 y 15. Integración de la celda.** Montaje del cobot industrial sobre el riel lineal, implementación del sistema de visión y de la comunicación digital entre el supervisor y las máquinas.
 

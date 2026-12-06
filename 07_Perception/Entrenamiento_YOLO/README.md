@@ -1,6 +1,6 @@
 # Entrenamiento y validación del detector de la pieza (YOLO11n)
 
-[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../MOMA_FILI/src/moma_vision/README.md)
+[Inicio de FiLi](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../MOMA_FILI/src/moma_vision/README.md)
 
 Detector de la pieza cilíndrica que usa la cámara del brazo (Logitech C270). En el robot corre como el nodo
 `part_detector` del paquete `moma_vision` (`MOMA_FILI/src/moma_vision`), con el modelo exportado a ONNX

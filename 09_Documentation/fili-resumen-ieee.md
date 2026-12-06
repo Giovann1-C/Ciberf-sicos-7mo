@@ -1,4 +1,4 @@
-# FiLi — síntesis para el artículo IEEE
+# Brazo robótico de FiLi — síntesis para el artículo IEEE
 
 El manipulador de cuatro grados de libertad se integra mediante una arquitectura que separa la planificación de movimiento en MoveIt 2, sobre ROS 2 Jazzy en Intel NUC, de la ejecución y supervisión en una FRDM-A-S32K344 independiente del controlador móvil. Cuatro motores GIM8108-48-D se comunican por CAN; el enlace NUC–Tláloc utiliza USB/UART a 115200 baudios.
 

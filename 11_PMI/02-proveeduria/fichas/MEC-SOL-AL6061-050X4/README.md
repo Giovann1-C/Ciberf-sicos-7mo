@@ -1,6 +1,6 @@
 # MEC-SOL-AL6061-050X4
 
-[Inicio de MoMA](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../08-cierre/conciliacion-registros.md)
+[Inicio de FiLi](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../08-cierre/conciliacion-registros.md)
 
 > **Contexto de la revisión del 5/12/2026:** Ficha de material de la línea base. Mantener trazabilidad de la compra sin inferir su instalación a partir del registro administrativo.
 

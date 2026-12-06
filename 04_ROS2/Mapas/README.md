@@ -1,4 +1,4 @@
-# Mapa del laboratorio — MoMA
+# Mapa del laboratorio — FiLi
 
 [Inicio](../../README.md) · [ROS 2](../README.md) · [Manual de navegación](../../MOMA_FILI/README.md)
 

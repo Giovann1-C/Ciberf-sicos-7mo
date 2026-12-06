@@ -1,13 +1,13 @@
 <div align="center">
 
-# MoMA | Mobile Manipulator
+# FiLi | MoMa — Mobile Manipulator
 
 **Diseño e integración de un manipulador móvil autónomo para una celda de manufactura inteligente**
 
 Concentración en Sistemas Ciberfísicos · MR3005C.601  
 Tecnológico de Monterrey — Campus Guadalajara · Agosto–diciembre de 2026
 
-<img src="10_Evidence/CAD_y_FEA/moma_isometrica.png" alt="Vista isométrica del ensamble CAD de MoMA" width="720">
+<img src="10_Evidence/CAD_y_FEA/moma_isometrica.png" alt="Vista isométrica del ensamble CAD de FiLi" width="720">
 
 *Modelo CAD del manipulador móvil desarrollado por el equipo.*
 
@@ -21,11 +21,11 @@ Tecnológico de Monterrey — Campus Guadalajara · Agosto–diciembre de 2026
 
 ## 1. Resumen del proyecto
 
-MoMA (*Mobile Manipulator*) es un prototipo académico de manipulación móvil que integra una plataforma omnidireccional con cuatro ruedas mecanum, un brazo robótico de cuatro grados de libertad (FiLi), un gripper con detección de contacto y un sistema de percepción y navegación autónoma. Su propósito es suministrar una pieza cilíndrica entre estaciones de una celda de manufactura inteligente.
+FiLi es un manipulador móvil (MoMa, *Mobile Manipulator*) desarrollado por el Equipo FiLi como prototipo académico que integra una plataforma omnidireccional con cuatro ruedas mecanum, un brazo robótico de cuatro grados de libertad, un gripper con detección de contacto y un sistema de percepción y navegación autónoma. Su propósito es suministrar una pieza cilíndrica entre estaciones de una celda de manufactura inteligente.
 
 El procesamiento de alto nivel corre en una Intel NUC con Ubuntu 24.04 y ROS 2 Jazzy; dos tarjetas FRDM-A-S32K344 (Tláloc) independientes ejecutan el control embebido. El robot detecta la pieza, calcula un objetivo de agarre, planifica y ejecuta el movimiento del brazo, navega a la estación de depósito y comunica la entrega mediante MQTT a FactoryTalk Optix. El proceso industrial contempla además un PLC Allen-Bradley, un UR3 con perfilómetro Cognex y un Kinova sobre riel para inspección y clasificación.
 
-La alimentación directa de CNC Haas motivó el reto inicial, pero quedó fuera del alcance experimental actual (CC-001). El equipo reporta la demostración del ciclo integrado de MoMA; los programas y registros de los equipos industriales externos no se encuentran íntegramente en este repositorio. Esta distinción se mantiene en toda la documentación.
+La alimentación directa de CNC Haas motivó el reto inicial, pero quedó fuera del alcance experimental actual (CC-001). El equipo reporta la demostración del ciclo integrado de FiLi; los programas y registros de los equipos industriales externos no se encuentran íntegramente en este repositorio. Esta distinción se mantiene en toda la documentación.
 
 ### Guía para evaluación académica
 
@@ -36,6 +36,10 @@ La alimentación directa de CNC Haas motivó el reto inicial, pero quedó fuera 
 | Diseño, fabricación y materiales | [Mecánica](01_Mechanical/README.md) · [CAD](01_Mechanical/CAD/README.md) |
 | Resultados para el artículo | [Ensayos](08_Experimental_Data/README.md) · [Documentación IEEE](09_Documentation/README.md) |
 | Dirección y cierre del proyecto | [11_PMI](11_PMI/README.md) · [Expediente de cierre](11_PMI/08-cierre/README.md) |
+
+### Nomenclatura oficial
+
+**FiLi** es el robot completo (brazo robótico + AMR); **MoMa** designa la categoría *Mobile Manipulator*; **Equipo FiLi** es la autoría colectiva del desarrollo. Los identificadores históricos de software y los nombres de archivos se conservan por compatibilidad y trazabilidad.
 
 ## 2. Arquitectura del sistema
 
@@ -109,7 +113,7 @@ El diseño contempla 35 kg de masa total y 2–5 kg de carga objetivo; no son ma
 
 ## 4. Navegación y mapa del laboratorio
 
-MoMA usa SLAM Toolbox para generar el mapa, AMCL para localizarse sobre él, un EKF para fusionar odometría e IMU y Nav2 con planificador NavFn y controlador MPPI omnidireccional para alcanzar las estaciones.
+FiLi usa SLAM Toolbox para generar el mapa, AMCL para localizarse sobre él, un EKF para fusionar odometría e IMU y Nav2 con planificador NavFn y controlador MPPI omnidireccional para alcanzar las estaciones.
 
 <p align="center">
   <a href="04_ROS2/Mapas/mapa_laboratorio.png"><img src="04_ROS2/Mapas/mapa_laboratorio.png" alt="Mapa de ocupación real del laboratorio generado con SLAM Toolbox" width="680"></a><br>
@@ -158,7 +162,7 @@ El puente MQTT recibe órdenes de inicio/detención y publica estado, paso, cicl
 | AMR y RoboClaw | CSV de banco histórico y firmware de 4 ruedas; PI a 100 Hz nominal, STATE a 50 Hz y watchdog de 250 ms. |
 | Localización y navegación | Mapa y navegación reportada; calibración odométrica y filtro LiDAR con pruebas estáticas documentadas. |
 | Percepción y agarre | Entrenamiento YOLO11n: 202 imágenes, 167/35; mAP@0.5:0.95 = 0.88688 en época 81. Operación integrada reportada. |
-| Integración MQTT | Puente publicado; intercambio y ciclo de MoMA reportados por el equipo. |
+| Integración MQTT | Puente publicado; intercambio y ciclo de FiLi reportados por el equipo. |
 | Celda industrial completa | Alcance y secuencia documentados; programas externos y registros cuantitativos completos no recuperados. |
 
 Los parámetros de código, tolerancias, simulaciones y estimaciones de ingeniería no se presentan como mediciones. Los resultados aislados de una articulación no demuestran precisión cartesiana ni repetibilidad. No se reclama certificación de seguridad, autonomía o capacidad de carga.
@@ -246,7 +250,7 @@ La incorporación de los firmwares y software del 5/12 se conserva en el [PR #19
 
 ## 10. Equipo y colaboración
 
-Trabajo colectivo del Equipo MoMA, Concentración en Sistemas Ciberfísicos, MR3005C.601. La autoría académica completa se conserva en el manuscrito IEEE; los módulos del proyecto se presentan como trabajo del equipo.
+Trabajo colectivo del Equipo FiLi, Concentración en Sistemas Ciberfísicos, MR3005C.601. La autoría académica completa se conserva en el manuscrito IEEE; los módulos del proyecto se presentan como trabajo del equipo.
 
 Se reconoce el apoyo del equipo docente y del socio formador. El [repositorio complementario del equipo](https://github.com/OsmarGonzalez267/Sistemas-Ciber-Fisicos) conserva parte de la evolución del proyecto; la procedencia de los archivos recuperados está documentada en [integración técnica](09_Documentation/integracion-tecnica/README.md).
 
@@ -256,7 +260,7 @@ Se reconoce el apoyo del equipo docente y del socio formador. El [repositorio co
 
 <div align="center">
 
-**MoMA — Proyecto final de Sistemas Ciberfísicos**  
+**FiLi — Proyecto final de Sistemas Ciberfísicos**  
 Documentación técnica y académica · Corte de integración: 5 de diciembre de 2026
 
 </div>

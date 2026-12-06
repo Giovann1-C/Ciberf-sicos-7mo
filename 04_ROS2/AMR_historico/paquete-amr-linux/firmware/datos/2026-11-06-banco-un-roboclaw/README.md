@@ -1,6 +1,6 @@
 # Banco 2026-11-06: FRDM-A-S32K344 + un RoboClaw, dos motores sin rueda
 
-[Inicio de MoMA](../../../../../../README.md) · [Área de documentación](../../../README.md) · [Referencia relacionada](../../../../../../08_Experimental_Data/README.md)
+[Inicio de FiLi](../../../../../../README.md) · [Área de documentación](../../../README.md) · [Referencia relacionada](../../../../../../08_Experimental_Data/README.md)
 
 > **Contexto de la revisión del 5/12/2026:** Registro histórico de banco con un RoboClaw, distribuido con el paquete Linux. No sumar copias del mismo ensayo como repeticiones independientes.
 
