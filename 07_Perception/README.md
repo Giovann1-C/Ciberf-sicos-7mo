@@ -32,8 +32,12 @@ El detector YOLO11n ONNX procesa imágenes de la C270, estima profundidad a part
 | [RESUMEN_IEEE.md](RESUMEN_IEEE.md) | Síntesis técnica para el artículo. |
 | [INDICE_FUENTES.md](INDICE_FUENTES.md) | Inventario y procedencia documental. |
 
+## Entrenamiento y validación
+
+[Registro del entrenamiento YOLO11n](Entrenamiento_YOLO/README.md): 202 imágenes reportadas (167/35), 100 épocas, mejor época 81, precisión 0.99815, recall 1.000, mAP50 1.000 y mAP50–95 0.88688, comprobados en el CSV. No corresponden a un test independiente.
+
 ## Criterios de lectura y validación
 
-Los parámetros son configuración, no errores medidos. No se recuperó dataset ni métricas de entrenamiento. La localización de piezas no sustituye inspección dimensional Cognex.
+Los parámetros son configuración, no errores medidos. Se recuperaron la configuración del dataset y las métricas de las 100 épocas; no las imágenes y etiquetas completas. La localización de piezas no sustituye inspección dimensional Cognex.
 
 Corte de integración: 5/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).

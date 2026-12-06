@@ -25,7 +25,7 @@ La evidencia se organiza por fecha y tipo de prueba. Los CSV originales y result
 |---|---|
 | [Ensayos originales AMR](Ensayos_AMR) | CSV de laboratorio. |
 | [Índice de ensayos](ensayos-amr-indice.md) | Banco histórico y rutas a datos. |
-| [Validación del brazo](filiberto-validacion-preliminar.md) | Dos lecturas y pruebas cualitativas. |
+| [Validación del brazo](brazo-moma-validacion-preliminar.md) | Dos lecturas y pruebas cualitativas. |
 | [Evidencia integrada](moma-evidencias-validacion.md) | Versiones y límites. |
 | [Calidad](registro-controles-calidad.md) | Registros históricos. |
 | [Matriz de aceptación](../11_PMI/08-cierre/matriz-aceptacion.md) | Criterios de evaluación y evidencia. |
@@ -37,3 +37,8 @@ La evidencia se organiza por fecha y tipo de prueba. Los CSV originales y result
 No inferir tasa de éxito, precisión cartesiana, carga ni latencia sin repeticiones y registros. Los videos se conservan por separado.
 
 Corte de integración: 5/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).
+
+## Evidencias incorporadas el 5/12/2026
+
+- [Calibración de odometría](Ensayos_AMR/2026-11-28-calibracion-odometria/README.md): mediciones iniciales y comprobación posterior del giro sin medición física exacta final.
+- [Filtro LiDAR](Ensayos_AMR/2026-11-28-filtro-lidar/README.md): 30 barridos por tópico; promedio de 45.8 puntos internos antes y 0 después, 527.4 externos en ambos. Prueba estática.

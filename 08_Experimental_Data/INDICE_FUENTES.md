@@ -40,10 +40,10 @@ Corte del inventario: commit `b785f5a0821b18453203ffe507880313fb19461e`. Se enla
 
 [Resumen IEEE](RESUMEN_IEEE.md) · [Inventario general](../09_Documentation/inventario-repositorio.csv)
 
-## Documentación de Filiberto
+## Documentación de brazo de MoMA
 
-- [filiberto-validacion-preliminar.md](filiberto-validacion-preliminar.md)
-- [Síntesis IEEE del brazo](../09_Documentation/filiberto-resumen-ieee.md)
+- [brazo-moma-validacion-preliminar.md](brazo-moma-validacion-preliminar.md)
+- [Síntesis IEEE del brazo](../09_Documentation/brazo-moma-resumen-ieee.md)
 
 Documentos posteriores al corte histórico del inventario. Los registros de pruebas son preliminares y requieren sus fuentes originales.
 
@@ -57,3 +57,8 @@ La documentación de control SYNC4 de noviembre corresponde a la etapa inicial; 
 ## Material técnico recuperado de PMI
 
 - [Ensayos AMR y controles](ensayos-amr-indice.md)
+
+## Evidencias incorporadas el 5/12/2026
+
+- [Calibración de odometría](Ensayos_AMR/2026-11-28-calibracion-odometria/README.md): mediciones iniciales y comprobación posterior del giro sin medición física exacta final.
+- [Filtro LiDAR](Ensayos_AMR/2026-11-28-filtro-lidar/README.md): 30 barridos por tópico; promedio de 45.8 puntos internos antes y 0 después, 527.4 externos en ambos. Prueba estática.
