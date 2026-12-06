@@ -2,7 +2,7 @@
 
 [Inicio](../../../README.md) · [Manual del workspace](../../README.md) · [Firmware](../../../firmware/README.md)
 
-URDF y mallas de FiLi, cuatro articulaciones Joint_0 a Joint_3 y herramienta Tool_0.
+URDF y mallas del brazo robótico de FiLi, cuatro articulaciones Joint_0 a Joint_3 y herramienta Tool_0.
 
 ## Archivos y subsecciones
 
