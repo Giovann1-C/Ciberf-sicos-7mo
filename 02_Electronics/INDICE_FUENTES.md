@@ -19,7 +19,7 @@ Corte del inventario: commit `b785f5a0821b18453203ffe507880313fb19461e`. Se enla
 
 [Resumen IEEE](RESUMEN_IEEE.md) · [Inventario general](../09_Documentation/inventario-repositorio.csv)
 
-## Documentación de FiLi
+## Documentación del brazo robótico de FiLi
 
 - [fili-instrumentacion.md](fili-instrumentacion.md)
 - [Síntesis IEEE del brazo](../09_Documentation/fili-resumen-ieee.md)
