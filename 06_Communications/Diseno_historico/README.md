@@ -1,6 +1,6 @@
 # Comunicación
 
-[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../contrato-interfaces-moma.md)
+[Inicio de FiLi](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../contrato-interfaces-moma.md)
 
 > **Contexto de la revisión del 5/12/2026:** Propuestas y decisiones anteriores de comunicación. El contrato actual separa texto a 115200 baud del brazo superior y tramas binarias a 230400 baud del AMR inferior.
 
