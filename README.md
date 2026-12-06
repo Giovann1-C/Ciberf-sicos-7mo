@@ -21,7 +21,7 @@ Tecnológico de Monterrey — Campus Guadalajara · Agosto–diciembre de 2026
 
 ## 1. Resumen del proyecto
 
-MoMA (*Mobile Manipulator*) es un prototipo académico de manipulación móvil que integra una plataforma omnidireccional con cuatro ruedas mecanum, un brazo robótico de cuatro grados de libertad, un gripper con detección de contacto y un sistema de percepción y navegación autónoma. Su propósito es suministrar una pieza cilíndrica entre estaciones de una celda de manufactura inteligente.
+MoMA (*Mobile Manipulator*) es un prototipo académico de manipulación móvil que integra una plataforma omnidireccional con cuatro ruedas mecanum, un brazo robótico de cuatro grados de libertad (FiLi), un gripper con detección de contacto y un sistema de percepción y navegación autónoma. Su propósito es suministrar una pieza cilíndrica entre estaciones de una celda de manufactura inteligente.
 
 El procesamiento de alto nivel corre en una Intel NUC con Ubuntu 24.04 y ROS 2 Jazzy; dos tarjetas FRDM-A-S32K344 (Tláloc) independientes ejecutan el control embebido. El robot detecta la pieza, calcula un objetivo de agarre, planifica y ejecuta el movimiento del brazo, navega a la estación de depósito y comunica la entrega mediante MQTT a FactoryTalk Optix. El proceso industrial contempla además un PLC Allen-Bradley, un UR3 con perfilómetro Cognex y un Kinova sobre riel para inspección y clasificación.
 
@@ -240,7 +240,7 @@ La gestión se conserva en [11_PMI](11_PMI/README.md), organizada por línea bas
 
 ### Artículo IEEE y trazabilidad
 
-El artículo se prepara en IEEE Journal, máximo 15 páginas, con los métodos y resultados esenciales en el manuscrito y el material complementario en GitHub. Consultar [resumen IEEE](09_Documentation/RESUMEN_IEEE.md), [revisión de respaldos](09_Documentation/actualizacion-respaldos-2026-12-05.md) y [evolución de versiones](09_Documentation/brazo-moma-trazabilidad-versiones.md). Los documentos de cada área enlazan su RESUMEN_IEEE e índice de fuentes.
+El artículo se prepara en IEEE Journal, máximo 15 páginas, con los métodos y resultados esenciales en el manuscrito y el material complementario en GitHub. Consultar [resumen IEEE](09_Documentation/RESUMEN_IEEE.md), [revisión de respaldos](09_Documentation/actualizacion-respaldos-2026-12-05.md) y [evolución de versiones](09_Documentation/fili-trazabilidad-versiones.md). Los documentos de cada área enlazan su RESUMEN_IEEE e índice de fuentes.
 
 La incorporación de los firmwares y software del 5/12 se conserva en el [PR #19](https://github.com/Giovann1-C/Ciberf-sicos-7mo/pull/19), commit [c72f329](https://github.com/Giovann1-C/Ciberf-sicos-7mo/commit/c72f3294432d5711eb186969a7b3bb72c4d7ac68). Los 22 fuentes de aplicación se verificaron por hash. La compilación en el equipo objetivo y los resultados físicos posteriores requieren verificación.
 

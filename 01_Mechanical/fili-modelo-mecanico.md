@@ -1,4 +1,4 @@
-# brazo de MoMA — modelo mecánico y articular
+# FiLi — modelo mecánico y articular
 
 Manipulador de cuatro articulaciones rotacionales, cuatro GIM8108-48-D y eslabones de aluminio 6061-T6 mecanizados. Carcasas ABS-PC asignadas en CAD, sin confirmar material físico. El CAD inicial COMPA_FILI contiene base fija y link1–link4. El equipo reporta herramienta intercambiable, dedos flexibles, servo MG996 y sensor resistivo MF01. La alternativa neumática/de vacío quedó como propuesta por costo.
 

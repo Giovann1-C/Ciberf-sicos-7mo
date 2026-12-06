@@ -1,4 +1,4 @@
-# brazo de MoMA — trazabilidad y recuperación de archivos
+# FiLi — trazabilidad y recuperación de archivos
 
 | Fuente | Fecha | Estado |
 |---|---|---|
@@ -13,13 +13,13 @@
 Proyecto S32DS real del brazo, main.c y configuración generada, SDK/RTD; ~/moma_final_ws/filiVS/moma_moveit_bridge.py y lanzador funcional; paquetes fuente, URDF/SRDF, mallas y YAML de MoveIt; CAD autorizado; registros UART/CAN, ROS, encoders y evidencia física. No sustituir originales por reconstrucciones, no subir build/install/log como código fuente. Registrar versión, hash SHA-256 y fecha; revisar licencias, credenciales y permisos antes de publicar. No confundir V3 experimental con V3.1-NC.
 
 ## Enlaces
-- [Mecánica](../01_Mechanical/brazo-moma-modelo-mecanico.md)
-- [Instrumentación](../02_Electronics/brazo-moma-instrumentacion.md)
-- [Firmware y seguridad](../03_Embedded/brazo-moma-firmware-y-seguridad.md)
-- [ROS 2 y MoveIt](../04_ROS2/brazo-moma-moveit-integracion.md)
-- [Comunicaciones](../06_Communications/brazo-moma-uart-can.md)
-- [Validación](../08_Experimental_Data/brazo-moma-validacion-preliminar.md)
-- [Evidencias](../10_Evidence/brazo-moma-evidencias-pendientes.md)
-- [Síntesis IEEE](brazo-moma-resumen-ieee.md)
+- [Mecánica](../01_Mechanical/fili-modelo-mecanico.md)
+- [Instrumentación](../02_Electronics/fili-instrumentacion.md)
+- [Firmware y seguridad](../03_Embedded/fili-firmware-y-seguridad.md)
+- [ROS 2 y MoveIt](../04_ROS2/fili-moveit-integracion.md)
+- [Comunicaciones](../06_Communications/fili-uart-can.md)
+- [Validación](../08_Experimental_Data/fili-validacion-preliminar.md)
+- [Evidencias](../10_Evidence/fili-evidencias-pendientes.md)
+- [Síntesis IEEE](fili-resumen-ieee.md)
 
 **Procedencia:** memoria técnica del 7/11/2026 y sesiones de integración del 10–21/11, contrastadas con el [README técnico del equipo](../09_Documentation/datos-moma-articulo/README.md). No se repitieron ensayos ni se inspeccionó el código instalado. Los archivos y logs originales prevalecen sobre esta síntesis.
