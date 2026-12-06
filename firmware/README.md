@@ -26,7 +26,7 @@ Para el brazo, importar Tlaloc_Cobot en S32 Design Studio y revisar la configura
 
 Para el AMR, importar el proyecto Motores_AMR_IMU y regenerar las dependencias y configuración de NXP con RTD autorizado o utilizar el respaldo privado completo. No es una distribución autónoma compilable sin esas dependencias.
 
-[Contrato de interfaces](../06_Communications/contrato-interfaces-moma.md) · [Revisión de respaldos](../09_Documentation/actualizacion-respaldos-2026-12-05.md) · [Historial](../09_Documentation/filiberto-trazabilidad-versiones.md)
+[Contrato de interfaces](../06_Communications/contrato-interfaces-moma.md) · [Revisión de respaldos](../09_Documentation/actualizacion-respaldos-2026-12-05.md) · [Historial](../09_Documentation/fili-trazabilidad-versiones.md)
 
 ## Archivos y trazabilidad
 
