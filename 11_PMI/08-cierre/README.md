@@ -1,6 +1,6 @@
-# Cierre documental — MoMA
+# Cierre documental — FiLi
 
-[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](matriz-aceptacion.md)
+[Inicio de FiLi](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](matriz-aceptacion.md)
 
 > **Contexto de la revisión del 5/12/2026:** Expediente de cierre de gestión: concentra conciliación, inventario de configuración, criterios de aceptación, riesgos y lecciones aprendidas. No sustituye actas o firmas que no consten en el repositorio.
 

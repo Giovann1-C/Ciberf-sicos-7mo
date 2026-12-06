@@ -1,8 +1,8 @@
 # Seguimiento y Trazabilidad — Resumen ejecutivo
 
-**Proyecto:** Celda ciberfísica de manufactura: MoMa (AMR mecanum + brazo de 4 GDL), cobot sobre riel lineal y visión
+**Proyecto:** Celda ciberfísica de manufactura: FiLi (AMR mecanum + brazo de 4 GDL), cobot sobre riel lineal y visión
 **Curso:** Sistemas ciber-físicos · MR3005C.601 · Módulo 3, Administración de Proyectos
-**Equipo:** Equipo MoMA (cinco integrantes; autoría consignada en el artículo IEEE)
+**Equipo:** Equipo FiLi (cinco integrantes; autoría consignada en el artículo IEEE)
 **Corte de información:** 2026-10-10 · Fase F3 (Fabricación y subensambles, 28 sep – 25 oct)
 
 ---
@@ -104,7 +104,7 @@ Sin proveedor todavía:
 
 | Origen del material | Transformación | Responsable | Destino |
 |---|---|---|---|
-| OC-2026-010: Al 6061-T6 (Metales MarChina) | OF-BRZ-001…005, Haas VF-3, programas O01001–O01005 | Integrante A | Ensamble del brazo → MoMa |
+| OC-2026-010: Al 6061-T6 (Metales MarChina) | OF-BRZ-001…005, Haas VF-3, programas O01001–O01005 | Integrante A | Ensamble del brazo → FiLi |
 | OC-2026-006: tubular de acero cal. 18 (Marsa) | OF-AGV-002, corte y soldadura | Coordinación | OF-AGV-001 (AMR) |
 | OC-2026-004/007: insertos y soportes (Amazon) | — | — | OF-AGV-001 (AMR) |
 | Socio Formador: motores, RoboClaw, batería, LiDAR, cámaras, S32K312 | Recepción sin OC (préstamo) | — | OF-AGV-001 / celda |
