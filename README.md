@@ -7,6 +7,12 @@
 Concentración en Sistemas Ciberfísicos · MR3005C.601  
 Tecnológico de Monterrey — Campus Guadalajara · Agosto–diciembre de 2026
 
+**Equipo FiLi — Autores**
+
+Diego Giovanni Castellanos García · Osmar Artemio González Alatorre  
+Perla Cecilia Rentería Rodríguez · Samuel Sebastián Vázquez Gasca  
+Rodrigo Herrera Baños
+
 <img src="10_Evidence/CAD_y_FEA/moma_isometrica.png" alt="Vista isométrica del ensamble CAD de FiLi" width="720">
 
 *Modelo CAD del manipulador móvil desarrollado por el equipo.*
@@ -250,7 +256,7 @@ La incorporación de los firmwares y software del 5/12 se conserva en el [PR #19
 
 ## 10. Equipo y colaboración
 
-Trabajo colectivo del Equipo FiLi, Concentración en Sistemas Ciberfísicos, MR3005C.601. La autoría académica completa se conserva en el manuscrito IEEE; los módulos del proyecto se presentan como trabajo del equipo.
+Trabajo colectivo del Equipo FiLi, Concentración en Sistemas Ciberfísicos, MR3005C.601. Los autores se presentan en la portada de este repositorio, en el mismo orden que en el manuscrito IEEE. Los módulos, documentos técnicos y resultados del proyecto se atribuyen colectivamente al Equipo FiLi.
 
 Se reconoce el apoyo del equipo docente y del socio formador. El [repositorio complementario del equipo](https://github.com/OsmarGonzalez267/Sistemas-Ciber-Fisicos) conserva parte de la evolución del proyecto; la procedencia de los archivos recuperados está documentada en [integración técnica](09_Documentation/integracion-tecnica/README.md).
 
