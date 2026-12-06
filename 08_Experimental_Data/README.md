@@ -17,7 +17,7 @@ La evidencia se organiza por fecha y tipo de prueba. Los CSV originales y result
 | 07/11 | M2: errores absolutos 0.06° y 0.15° (dos lecturas) |
 | 21/11 | Movimiento físico del brazo, interrupción y recuperación reportados |
 | 28–30/11 | Calibración odométrica, mapeo y navegación reportados |
-| 04/12 | Ciclo MoMA integrado y MQTT reportados; faltan registros completos |
+| 04/12 | Ciclo FiLi integrado y MQTT reportados; faltan registros completos |
 
 ## Contenido y subsecciones
 
