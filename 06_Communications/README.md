@@ -24,7 +24,7 @@ El sistema distingue protocolos seriales, buses de actuadores y la coordinación
 | Recurso | Descripción |
 |---|---|
 | [Contrato actual](contrato-interfaces-moma.md) | Formatos, tópicos, velocidades y control de versiones. |
-| [UART/CAN histórico](brazo-moma-uart-can.md) | Evolución del brazo. |
+| [UART/CAN histórico](fili-uart-can.md) | Evolución del brazo. |
 | [Diseño histórico](Diseno_historico) | Propuestas iniciales. |
 | [Protocolo AMR](../firmware/Motores_AMR_IMU/src/amr_proto.h) | Tipos de tramas. |
 | [Puente ruedas](../MOMA_FILI/src/moma_wheels/moma_wheels/wheel_bridge.py) | Codificación y telemetría ROS. |

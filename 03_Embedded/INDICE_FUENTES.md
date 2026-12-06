@@ -79,10 +79,10 @@ Corte del inventario: commit `b785f5a0821b18453203ffe507880313fb19461e`. Se enla
 
 [Resumen IEEE](RESUMEN_IEEE.md) · [Inventario general](../09_Documentation/inventario-repositorio.csv)
 
-## Documentación de brazo de MoMA
+## Documentación de FiLi
 
-- [brazo-moma-firmware-y-seguridad.md](brazo-moma-firmware-y-seguridad.md)
-- [Síntesis IEEE del brazo](../09_Documentation/brazo-moma-resumen-ieee.md)
+- [fili-firmware-y-seguridad.md](fili-firmware-y-seguridad.md)
+- [Síntesis IEEE del brazo](../09_Documentation/fili-resumen-ieee.md)
 
 Documentos posteriores al corte histórico del inventario. Los registros de pruebas son preliminares y requieren sus fuentes originales.
 
