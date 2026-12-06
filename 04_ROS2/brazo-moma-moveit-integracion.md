@@ -1,4 +1,4 @@
-# Filiberto — ROS 2 y MoveIt 2
+# brazo de MoMA — ROS 2 y MoveIt 2
 
 Intel NUC Ubuntu 24.04, ROS 2 Jazzy, Python/rclpy, PySerial y colcon. MoveIt 2 planifica, RViz visualiza, puente Python controla exclusivamente el enlace serial al brazo y publica realimentación. Tarjeta de ruedas independiente.
 

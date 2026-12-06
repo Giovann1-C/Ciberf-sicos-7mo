@@ -1,4 +1,4 @@
-# Filiberto — validación preliminar
+# brazo de MoMA — validación preliminar
 
 ## Lecturas cuantitativas recuperadas
 Memoria técnica del 7/11: dos desplazamientos individuales M2 ordenados desde ROS 2 y confirmados por encoder.

@@ -1,4 +1,4 @@
-# Filiberto — instrumentación
+# brazo de MoMA — instrumentación
 
 | Elemento | Reportado | Pendiente |
 |---|---|---|

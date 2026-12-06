@@ -21,7 +21,7 @@ Tecnológico de Monterrey — Campus Guadalajara · Agosto–diciembre de 2026
 
 ## 1. Resumen del proyecto
 
-MoMA (*Mobile Manipulator*) es un prototipo académico de manipulación móvil que integra una plataforma omnidireccional con cuatro ruedas mecanum, un brazo robótico de cuatro grados de libertad (Filiberto), un gripper con detección de contacto y un sistema de percepción y navegación autónoma. Su propósito es suministrar una pieza cilíndrica entre estaciones de una celda de manufactura inteligente.
+MoMA (*Mobile Manipulator*) es un prototipo académico de manipulación móvil que integra una plataforma omnidireccional con cuatro ruedas mecanum, un brazo robótico de cuatro grados de libertad, un gripper con detección de contacto y un sistema de percepción y navegación autónoma. Su propósito es suministrar una pieza cilíndrica entre estaciones de una celda de manufactura inteligente.
 
 El procesamiento de alto nivel corre en una Intel NUC con Ubuntu 24.04 y ROS 2 Jazzy; dos tarjetas FRDM-A-S32K344 (Tláloc) independientes ejecutan el control embebido. El robot detecta la pieza, calcula un objetivo de agarre, planifica y ejecuta el movimiento del brazo, navega a la estación de depósito y comunica la entrega mediante MQTT a FactoryTalk Optix. El proceso industrial contempla además un PLC Allen-Bradley, un UR3 con perfilómetro Cognex y un Kinova sobre riel para inspección y clasificación.
 
@@ -147,7 +147,7 @@ La rutina local integra navegación y manipulación, con verificación de agarre
 
 El puente MQTT recibe órdenes de inicio/detención y publica estado, paso, ciclos y entrega. La inspección UR3/Cognex y la clasificación Kinova/riel pertenecen a las estaciones externas.
 
-[Percepción y agarre](07_Perception/README.md) · [Rutina](MOMA_FILI/tools/ruta.py) · [MQTT/Optix](MOMA_FILI/tools/optix_rutina.py).
+[Percepción y agarre](07_Perception/README.md) · [Entrenamiento YOLO](07_Perception/Entrenamiento_YOLO/README.md) · [Rutina](MOMA_FILI/tools/ruta.py) · [MQTT/Optix](MOMA_FILI/tools/optix_rutina.py).
 
 ## 6. Estado y evidencia experimental
 
@@ -156,8 +156,8 @@ El puente MQTT recibe órdenes de inicio/detención y publica estado, paso, cicl
 | Control del brazo y MoveIt 2 | Ejecución física, paro y recuperación reportados por el equipo; fuentes TRJ publicados. |
 | Ensayo articular M2 | Dos lecturas preliminares: error absoluto 0.06° y 0.15°, n = 2. |
 | AMR y RoboClaw | CSV de banco histórico y firmware de 4 ruedas; PI a 100 Hz nominal, STATE a 50 Hz y watchdog de 250 ms. |
-| Localización y navegación | Mapa, configuración y navegación física reportada el 30/11. |
-| Percepción y agarre | Código, modelo ONNX, calibración y operación integrada reportada. |
+| Localización y navegación | Mapa y navegación reportada; calibración odométrica y filtro LiDAR con pruebas estáticas documentadas. |
+| Percepción y agarre | Entrenamiento YOLO11n: 202 imágenes, 167/35; mAP@0.5:0.95 = 0.88688 en época 81. Operación integrada reportada. |
 | Integración MQTT | Puente publicado; intercambio y ciclo de MoMA reportados por el equipo. |
 | Celda industrial completa | Alcance y secuencia documentados; programas externos y registros cuantitativos completos no recuperados. |
 
@@ -171,7 +171,7 @@ Los parámetros de código, tolerancias, simulaciones y estimaciones de ingenier
   <sub>Diseño de rueda y estudio FEA histórico; consultar sus condiciones y versión antes de interpretar resultados.</sub>
 </p>
 
-[Videos de funcionamiento (13 archivos)](10_Evidence/Videos_Funcionamiento/README.md) · [Vistas CAD y FEA](10_Evidence/CAD_y_FEA/) · [Ensayos y datos](08_Experimental_Data/README.md).
+[Videos de funcionamiento (13 archivos)](10_Evidence/Videos_Funcionamiento/README.md) · [Vistas CAD y FEA](10_Evidence/CAD_y_FEA/) · [Ensayos y datos](08_Experimental_Data/README.md) · [Calibración odométrica](08_Experimental_Data/Ensayos_AMR/2026-11-28-calibracion-odometria/README.md) · [Filtro LiDAR](08_Experimental_Data/Ensayos_AMR/2026-11-28-filtro-lidar/README.md).
 
 ## 7. Mapa del repositorio
 
@@ -240,21 +240,15 @@ La gestión se conserva en [11_PMI](11_PMI/README.md), organizada por línea bas
 
 ### Artículo IEEE y trazabilidad
 
-El artículo se prepara en IEEE Journal, máximo 15 páginas, con los métodos y resultados esenciales en el manuscrito y el material complementario en GitHub. Consultar [resumen IEEE](09_Documentation/RESUMEN_IEEE.md), [revisión de respaldos](09_Documentation/actualizacion-respaldos-2026-12-05.md) y [evolución de versiones](09_Documentation/filiberto-trazabilidad-versiones.md). Los documentos de cada área enlazan su RESUMEN_IEEE e índice de fuentes.
+El artículo se prepara en IEEE Journal, máximo 15 páginas, con los métodos y resultados esenciales en el manuscrito y el material complementario en GitHub. Consultar [resumen IEEE](09_Documentation/RESUMEN_IEEE.md), [revisión de respaldos](09_Documentation/actualizacion-respaldos-2026-12-05.md) y [evolución de versiones](09_Documentation/brazo-moma-trazabilidad-versiones.md). Los documentos de cada área enlazan su RESUMEN_IEEE e índice de fuentes.
 
 La incorporación de los firmwares y software del 5/12 se conserva en el [PR #19](https://github.com/Giovann1-C/Ciberf-sicos-7mo/pull/19), commit [c72f329](https://github.com/Giovann1-C/Ciberf-sicos-7mo/commit/c72f3294432d5711eb186969a7b3bb72c4d7ac68). Los 22 fuentes de aplicación se verificaron por hash. La compilación en el equipo objetivo y los resultados físicos posteriores requieren verificación.
 
 ## 10. Equipo y colaboración
 
-Trabajo colectivo de la Concentración en Sistemas Ciberfísicos, MR3005C.601:
+Trabajo colectivo del Equipo MoMA, Concentración en Sistemas Ciberfísicos, MR3005C.601. La autoría académica completa se conserva en el manuscrito IEEE; los módulos del proyecto se presentan como trabajo del equipo.
 
-- Diego Giovanni Castellanos García
-- Osmar Artemio González Alatorre
-- Perla Cecilia Rentería Rodríguez
-- Samuel Sebastián Vázquez Gasca
-- Rodrigo Herrera Baños
-
-Se reconoce el apoyo del equipo docente y del socio formador. El [repositorio complementario de Osmar](https://github.com/OsmarGonzalez267/Sistemas-Ciber-Fisicos) conserva parte de la evolución del proyecto; la procedencia de los archivos recuperados está documentada en [integración técnica](09_Documentation/integracion-tecnica/README.md).
+Se reconoce el apoyo del equipo docente y del socio formador. El [repositorio complementario del equipo](https://github.com/OsmarGonzalez267/Sistemas-Ciber-Fisicos) conserva parte de la evolución del proyecto; la procedencia de los archivos recuperados está documentada en [integración técnica](09_Documentation/integracion-tecnica/README.md).
 
 **Política de publicación:** conservar las fuentes y versiones originales; usar commits y pull requests; no publicar credenciales, configuraciones privadas de red, datos personales innecesarios ni dependencias propietarias sin permiso. No duplicar ZIP, builds o videos. El repositorio se presenta como expediente académico y prototipo experimental, no como producto certificado ni como licencia de redistribución de todos sus componentes.
 
