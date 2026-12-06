@@ -1,0 +1,5 @@
+path: moma_dataset/yolo
+train: images/train
+val: images/val
+names:
+  0: cilindro
