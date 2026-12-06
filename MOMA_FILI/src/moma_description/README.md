@@ -1,4 +1,4 @@
-# Modelo integrado de MoMA
+# Modelo integrado de FiLi
 
 [Inicio](../../../README.md) · [Manual del workspace](../../README.md) · [Firmware](../../../firmware/README.md)
 
