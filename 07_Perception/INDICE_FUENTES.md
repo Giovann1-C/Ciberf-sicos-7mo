@@ -20,3 +20,7 @@ La documentación de control SYNC4 de noviembre corresponde a la etapa inicial; 
 
 - [Diseño inicial de visión](vision-diseno-inicial.md)
 - [Propuesta histórica de módulo](Diseno_historico/README.md)
+
+## Evidencia de entrenamiento
+
+- [Configuración, métricas y figuras](Entrenamiento_YOLO/README.md)

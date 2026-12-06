@@ -52,13 +52,13 @@ Entregado: INTRO, Trazabilidad del proyecto, Evidencia Fotográfica Material 1.
 | # | Tarea | Responsable | Estado |
 |---|---|---|---|
 | 1.1 | Congelar alcance y criterios de aceptación | | pendiente |
-| 1.2 | WBS completo y matriz RACI del equipo | Rodrigo | hecho (confirmar dueño de Navegación ROS2 en junta) |
+| 1.2 | WBS completo y matriz RACI del equipo | Coordinación | hecho (confirmar dueño de Navegación ROS2 en junta) |
 | 1.3 | **BOM preliminar cerrado** (bloquea compras) | | en curso |
 | 1.4 | Cotizar batería LiFePO4 y SBC clase Jetson (únicos de lead largo que sí se compran) | | **URGENTE** |
 | 1.5 | Fichas de proveeduría de los críticos | | pendiente |
 | 1.6 | **Emitir PO de batería y SBC** — riel/LiDAR/I-O ya no requieren PO (los da el profe) | | **antes del 29 sep** |
-| 1.7 | **Evidencia 1 — Anteproyecto (6 %)** | Rodrigo | pendiente |
-| 1.8 | Actividad 3 de M3 (vence 31 ago) | Rodrigo | pendiente |
+| 1.7 | **Evidencia 1 — Anteproyecto (6 %)** | Coordinación | pendiente |
+| 1.8 | Actividad 3 de M3 (vence 31 ago) | Coordinación | pendiente |
 
 ### F2 · Diseño de detalle — S5-7 · 7–27 sep
 CAD completo del chasis mecanum y del riel · Diseño eléctrico 24 V y arnés ·
@@ -116,20 +116,23 @@ llegó.
 
 ---
 
-## ⚠️ Divergencias entre la propuesta y lo que dijo Rodrigo
+## ⚠️ Divergencias entre la propuesta y lo que dijo Coordinación
 
 Hay que resolverlas con el equipo y los profes **esta semana**:
 
 1. **Microcontrolador.** La propuesta dice **STM32** para el lazo de bajo nivel
-   y **Jetson Orin Nano** para ROS 2. Rodrigo dice que usarán **NXP**. El
+   y **Jetson Orin Nano** para ROS 2. Coordinación dice que usarán **NXP**. El
    S32K312 sí puede sustituir al STM32 (y ya lo ven en M4), pero **no puede
    correr ROS 2, SLAM ni Nav2**. Se necesita igual una SBC con Linux. Ya la
    agregué al BOM porque faltaba.
-2. **Ruedas.** La propuesta no especifica mecanum; Rodrigo sí. Mecanum es
+2. **Ruedas.** La propuesta no especifica mecanum; Coordinación sí. Mecanum es
    compatible con Nav2, pero exige **4 motores con encoder controlados
    independientemente** y cinemática omnidireccional — no diferencial. Cambia
    el modelo cinemático y el driver.
 3. **Brazo robótico.** La propuesta asume un **cobot comercial** (UR3e, Doosan,
-   Techman) sobre riel. Rodrigo habla de un **brazo robótico propio** que además
+   Techman) sobre riel. Coordinación habla de un **brazo robótico propio** que además
    funcione como cobot. Fabricar el brazo es un proyecto completo por sí solo.
    **Esta es la decisión de alcance más cara del semestre: hay que cerrarla ya.**
+
+
+Nota de presentación: las responsabilidades históricas se muestran mediante funciones o identificadores genéricos, sin modificar las asignaciones originales conservadas en el historial del proyecto.

@@ -25,7 +25,7 @@ La base mecanum emplea un bastidor soldado de tubular de acero cal. 18. El brazo
 |---|---|
 | [CAD y ensamblajes](CAD) | Modelos y archivos de referencia, procedencia y restricciones. |
 | [Fabricación](Fabricacion) | DXF, fixtures, tolerancias, rueda V7 y simulaciones. |
-| [Modelo del brazo](filiberto-modelo-mecanico.md) | Articulaciones, referencias físicas y límites URDF. |
+| [Modelo del brazo](fili-modelo-mecanico.md) | Articulaciones, referencias físicas y límites URDF. |
 | [Diseño inicial de base](cinematica-mecanum-diseno-inicial.md) | Antecedentes de cinemática. |
 | [Vistas y estudios](../10_Evidence/CAD_y_FEA) | Renders del ensamble y FEA históricos. |
 | [RESUMEN_IEEE.md](RESUMEN_IEEE.md) | Síntesis técnica para el artículo. |

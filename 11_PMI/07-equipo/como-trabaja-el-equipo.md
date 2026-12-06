@@ -6,7 +6,7 @@
 ## El reparto
 
 ```
-   EQUIPO (todos)                RODRIGO              CLAUDE (solo Rodrigo)
+   EQUIPO (todos)                COORDINACIÓN              APOYO DIGITAL (gestión)
    ─────────────                 ────────             ─────────────────────
    GitHub  ──── sube ──────────► lee/valida ────────► lee el repo, indexa
    Notion  ──── captura ───────►                      y detecta avance
@@ -89,7 +89,7 @@ criterio de cada quien.
 | Lunes | Junta de avance. Actualizamos Notion con lo hecho y lo atorado | Todos |
 | Al terminar algo | Subes el archivo a GitHub con el nombre correcto | Quien lo hizo |
 | Al cotizar | Actualizas proveedor, costo y lead time en el BOM | Quien cotiza |
-| Cuando haya que comprar | Se emite la orden y queda registrada | Rodrigo |
+| Cuando haya que comprar | Se emite la orden y queda registrada | la coordinación de gestión |
 | Viernes | Revisión de riesgos y avance contra el plan | Todos |
 
 ---
@@ -98,7 +98,7 @@ criterio de cada quien.
 
 Cuando alguien sube algo a GitHub:
 
-1. Rodrigo corre `python sistema/avance.py` (o le pide a Claude *"revisa el avance"*)
+1. la coordinación de gestión corre `python sistema/avance.py` (o le pide a Claude *"revisa el avance"*)
 2. El sistema baja el repo, cruza los archivos contra el mapa de evidencias
    y propone qué tareas mover
 3. Se aplica, queda **bitácora** de qué archivo movió qué tarea
@@ -110,7 +110,7 @@ promoción a "hecha" exige la palabra de cierre en el nombre, o que una persona 
 confirme. El sistema no adivina.
 
 Si subiste algo que obviamente demuestra una tarea y el tablero no se movió, el
-problema es el patrón, no tu archivo: dile a Rodrigo y se agrega a
+problema es el patrón, no tu archivo: dile a la coordinación de gestión y se agrega a
 `sistema/evidencias.json`.
 
 ---

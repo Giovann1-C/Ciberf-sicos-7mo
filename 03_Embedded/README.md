@@ -24,7 +24,7 @@ El código actual se conserva en firmware/, no en los paquetes de banco de esta 
 | [Firmware inferior actual](../firmware/Motores_AMR_IMU) | 19 fuentes y configuración S32DS. |
 | [AMR histórico](AMR) | Banco, control, diagnóstico, librerías, seguridad y paquetes anteriores. |
 | [Evolución TRJ](moma-evolucion-trayectorias.md) | De SYNC4 a seguimiento continuo. |
-| [Firmware y seguridad histórico](filiberto-firmware-y-seguridad.md) | Base histórica, no reemplaza TRJ actual. |
+| [Firmware y seguridad histórico](fili-firmware-y-seguridad.md) | Base histórica, no reemplaza TRJ actual. |
 | [PI/PD/PID inicial](control-pi-pd-pid-diseno-inicial.md) | Diseño previo de control. |
 | [RESUMEN_IEEE.md](RESUMEN_IEEE.md) | Síntesis técnica para el artículo. |
 | [INDICE_FUENTES.md](INDICE_FUENTES.md) | Inventario y procedencia documental. |

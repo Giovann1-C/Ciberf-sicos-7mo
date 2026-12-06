@@ -3,7 +3,7 @@
 **Proyecto:** Celda ciberfísica de alimentación robotizada para CNC Haas
 **Código:** RETO-MR3005C-601-2026
 **Curso:** Sistemas ciber-físicos · MR3005C.601 · Tec de Monterrey Guadalajara
-**Director de proyecto:** Rodrigo Herrera Baños (A01738608)
+**Director de proyecto:** Coordinación del proyecto
 **Periodo:** 10 ago 2026 – 6 dic 2026 (16 semanas)
 **Versión:** 1.1 · 2026-08-25
 
@@ -168,7 +168,7 @@ cronograma, costo y riesgo. **Ningún cambio se implementa sin registro.**
 
 | ID | Fecha | Cambio | Impacto |
 |---|---|---|---|
-| CC-001 | 2026-10-10 | **La integración con el CNC Haas sale del alcance del Reto** (MTConnect, SMB, handshake por M-códigos). Queda como reto personal opcional de Rodrigo. | Se eliminan los paquetes 1.5.2 y 1.5.4. El módulo I/O Ethernet (`INT-MOD-IO-ETH`) ya no se necesita. La celda cierra en el ciclo AMR + brazo + visión. |
+| CC-001 | 2026-10-10 | **La integración con el CNC Haas sale del alcance del Reto** (MTConnect, SMB, handshake por M-códigos). Queda como extensión opcional fuera del alcance colectivo. | Se eliminan los paquetes 1.5.2 y 1.5.4. El módulo I/O Ethernet (`INT-MOD-IO-ETH`) ya no se necesita. La celda cierra en el ciclo AMR + brazo + visión. |
 | CC-002 | 2026-10-10 | **Driver de motores: RoboClaw ST 2x45A** (2 piezas, 2 canales c/u) en lugar del "driver 4CH" genérico. | El PI corre en el S32K312 y al RoboClaw solo se le manda el duty por Packet Serial. El encoder se lee desde el RoboClaw. |
 | CC-003 | 2026-10-10 | **Ruedas mecanum de fabricación propia** (PETG + rodillos TPU 95A, V6) en lugar de comprarlas. | Sale de la lista de compras sin proveedor. Entra a fabricación, con banco de tolerancias como control de calidad previo. |
 | CC-004 | 2026-10-27 | **Cómputo supervisor: Intel NUC7i3BNK (i3-7100U, 8 GB, Ubuntu 24.04) prestada por la materia** en lugar de la SBC clase Jetson Orin Nano. **ROS 2 Jazzy** en lugar de Humble. | Si la Jetson no se ha comprado, se evitan $12,000 MXN y 5 semanas de lead time. Riesgos: CPU de 2 núcleos justa para SLAM + Nav2 + cámara (medir en F5); es préstamo y hay que confirmar que puede quedar instalada hasta fin de semestre; falta convertidor DC-DC 24 V a ~19 V. Guía: [guía histórica NUC](../../04_ROS2/AMR_historico/navegacion/guia-nuc-ros2.md). |
@@ -282,11 +282,11 @@ liberada, hoja viajera firmada por estación, y bitácora de sintonía de contro
 ## 6.1 Matriz RACI
 
 > R = responsable ejecuta · A = aprueba (dueño del resultado) · C = consultado ·
-> I = informado. Roles confirmados por Rodrigo el 2026-08-29; **1.2.6 Navegación**
-> quedó bajo Rodrigo por defecto porque nadie del equipo la reclamó todavía —
+> I = informado. Roles confirmados por Coordinación el 2026-08-29; **1.2.6 Navegación**
+> quedó bajo Coordinación por defecto porque nadie del equipo la reclamó todavía —
 > confírmenlo en la próxima junta.
 
-| Paquete | Rodrigo | Osmar | Samuel | Giovanni | Perla | Docentes |
+| Paquete | Coordinación | Integrante A | Integrante B | Integrante C | Integrante D | Docentes |
 |---|---|---|---|---|---|---|
 | 1.1 Gestión del proyecto | **A/R** | C | C | C | C | I |
 | 1.2 AMR — estructura, tracción y potencia | **R/A** | | | | | I |
@@ -323,10 +323,10 @@ controladores PI/PD/PID · Visión con OpenCV · Protocolos industriales
 | Avance visual del proyecto | Todo el equipo | Tablero publicado | Continuo |
 | Coordinación diaria | Todo el equipo | Teams | Diario |
 | Junta de avance | Todo el equipo | Teams (grabada) | Semanal, lunes |
-| Reporte de avance | Rodrigo → docentes | Canvas | Por evidencia |
-| Alertas de riesgo | Quien detecta → Rodrigo | Teams, inmediato | Al ocurrir |
+| Reporte de avance | Coordinación → docentes | Canvas | Por evidencia |
+| Alertas de riesgo | Quien detecta → Coordinación | Teams, inmediato | Al ocurrir |
 | Documentos generados | Claude → GitHub | Commit + push | Al generar |
-| Estado del proyecto | Claude → Rodrigo | Brief diario 7:03 am | Diario |
+| Estado del proyecto | Claude → Coordinación | Brief diario 7:03 am | Diario |
 
 ## 7.2 Repositorios de información
 
@@ -375,11 +375,11 @@ espacios.
 | R1 | LiDAR se retrasa 4+ semanas en importación | Alta | Crítico | **Muy alta** | **Mitigar:** comprar antes del 6 sep; preferir distribuidor nacional aunque cueste más. **Contingencia:** desarrollar Nav2 en Gazebo hasta que llegue | Compras |
 | R2 | Riel lineal no llega o no cumple carrera | Media | Crítico | Alta | **Mitigar:** cotizar 2 proveedores. **Contingencia:** reducir carrera a 1.5 m y reubicar handoff | Compras |
 | R3 | Batería LiFePO4 detenida en aduana | Media | Alto | Media | **Mitigar:** distribuidor nacional. **Contingencia:** banco de LiPo con BMS propio | Compras |
-| R4 | Sin acceso al CNC Haas en noviembre | Media | Alto | Alta | **Mitigar:** reservar ventana **ya**. **Contingencia:** agente MTConnect simulado para demostrar la lógica | Rodrigo |
+| R4 | Sin acceso al CNC Haas en noviembre | Media | Alto | Alta | **Mitigar:** reservar ventana **ya**. **Contingencia:** agente MTConnect simulado para demostrar la lógica | Coordinación |
 | R5 | El S32K312 no da ancho de banda para 4 lazos | Media | Medio | Media | **Mitigar:** medir frecuencia de lazo en F3 temprano. **Contingencia:** segundo MCU dedicado | Control |
-| R6 | El equipo no cierra el BOM a tiempo | Alta | Crítico | **Muy alta** | **Mitigar:** fecha límite dura 1 sep; revisión diaria en Notion | Rodrigo |
-| R7 | Fabricar el brazo consume el semestre | Alta | Crítico | **Muy alta** | **Evitar:** decidir cobot comercial vs propio antes del 28 ago | Rodrigo |
-| R8 | Integrantes con carga desigual | Media | Medio | Media | **Mitigar:** RACI explícito y revisión semanal | Rodrigo |
+| R6 | El equipo no cierra el BOM a tiempo | Alta | Crítico | **Muy alta** | **Mitigar:** fecha límite dura 1 sep; revisión diaria en Notion | Coordinación |
+| R7 | Fabricar el brazo consume el semestre | Alta | Crítico | **Muy alta** | **Evitar:** decidir cobot comercial vs propio antes del 28 ago | Coordinación |
+| R8 | Integrantes con carga desigual | Media | Medio | Media | **Mitigar:** RACI explícito y revisión semanal | Coordinación |
 | R9 | Pérdida de trabajo por no versionar | Media | Alto | Media | **Mitigar:** Git desde el día 1, respaldo en Teams | Software |
 | R10 | Falla de seguridad en pruebas con el cobot | Baja | Crítico | Media | **Mitigar:** canal de seguridad separado, paro de emergencia probado antes de cualquier prueba con personas | Todos |
 
@@ -451,7 +451,7 @@ Cada material genera automáticamente su **carpeta de proveeduría** en
 | **Profe Dani (M3)** | Aplicación correcta de PMBOK | Media | Usar el Reto como caso de estudio en cada entrega del módulo |
 | **Laboratorio de manufactura** | Uso seguro del CNC y del espacio | **Alta** | Reservar ventanas con anticipación, cumplir protocolos |
 | **Equipo del proyecto** | Carga justa, aprender, aprobar | Alta | RACI explícito, Notion transparente |
-| **Rodrigo** | Calificación y aprendizaje | Alta | Es el director de proyecto |
+| **Coordinación** | Calificación y aprendizaje | Alta | Es el director de proyecto |
 
 ---
 
@@ -589,12 +589,12 @@ para detectar drift por vibración.
 
 ## 12.2 Qué NO hace Claude
 - **No decide el alcance.** Señala las divergencias; la decisión es del equipo.
-- **No compra ni compromete dinero.** Genera la PO; autoriza Rodrigo.
+- **No compra ni compromete dinero.** Genera la PO; autoriza Coordinación.
 - **No inventa avance.** Sin archivo en el repositorio, la tarea no se mueve.
 - **No promueve a "hecha" por su cuenta** lo que solo demuestra que hubo trabajo:
   eso exige la palabra de cierre en el nombre o la confirmación de una persona.
-- **No sube nada al repositorio solo.** El push lo dispara Rodrigo.
-- **No sustituye al director de proyecto.** Rodrigo aprueba y responde.
+- **No sube nada al repositorio solo.** El push lo dispara Coordinación.
+- **No sustituye al director de proyecto.** Coordinación aprueba y responde.
 - **No lo usa el equipo directamente.** Una sola cuenta, sin compartir.
 
 ## 12.3 Del archivo al avance
@@ -622,13 +622,13 @@ Dos criterios protegen la honestidad del tablero:
 |---|---|---|
 | Al terminar algo | Subir el archivo a GitHub con el nombre correcto | Quien lo hizo |
 | Lunes AM | Junta de avance, actualizar Notion | Equipo |
-| Lunes AM | `revisa el avance` → tablero actualizado | Rodrigo + Claude |
-| Lunes AM | `planea mi semana` + `estado del reto` | Rodrigo + Claude |
+| Lunes AM | `revisa el avance` → tablero actualizado | Coordinación + Claude |
+| Lunes AM | `planea mi semana` + `estado del reto` | Coordinación + Claude |
 | Diario 7:03 | Brief automático con alertas | Claude |
 | Al cotizar | Actualizar BOM en Notion | Quien cotiza |
-| Al aprobar | `emite la PO de X` | Rodrigo + Claude |
+| Al aprobar | `emite la PO de X` | Coordinación + Claude |
 | Tras cada clase | Auto-backup de notas; `procesa mis notas` | Claude |
-| Viernes | Revisión de riesgos y avance vs plan | Rodrigo + Claude |
+| Viernes | Revisión de riesgos y avance vs plan | Coordinación + Claude |
 
 ---
 
@@ -636,7 +636,10 @@ Dos criterios protegen la honestidad del tablero:
 
 | Versión | Fecha | Cambios | Autor |
 |---|---|---|---|
-| 1.0 | 2026-08-25 | Emisión inicial | Rodrigo + Claude |
-| 1.1 | 2026-08-25 | Se incorpora el repositorio de GitHub como fuente de verdad, el tablero de avance, la convención de nombres de archivo y la detección automática de avance por evidencias (§7 y §12) | Rodrigo + Claude |
+| 1.0 | 2026-08-25 | Emisión inicial | Coordinación + Claude |
+| 1.1 | 2026-08-25 | Se incorpora el repositorio de GitHub como fuente de verdad, el tablero de avance, la convención de nombres de archivo y la detección automática de avance por evidencias (§7 y §12) | Coordinación + Claude |
 
 **Próxima revisión obligatoria:** 2026-09-06 (hito H1, emisión de PO críticas).
+
+
+Nota de presentación: las responsabilidades históricas se muestran mediante funciones o identificadores genéricos, sin modificar las asignaciones originales conservadas en el historial del proyecto.

@@ -21,3 +21,8 @@ Se conservan datos originales de banco, registros de control de calidad y eviden
 No presentar una configuración de control como frecuencia medida ni una simulación como ensayo físico.
 
 Fuente adicional: [revisión de los respaldos](../09_Documentation/actualizacion-respaldos-2026-12-05.md).
+
+## Evidencias incorporadas el 5/12/2026
+
+- [Calibración de odometría](Ensayos_AMR/2026-11-28-calibracion-odometria/README.md): mediciones iniciales y comprobación posterior del giro sin medición física exacta final.
+- [Filtro LiDAR](Ensayos_AMR/2026-11-28-filtro-lidar/README.md): 30 barridos por tópico; promedio de 45.8 puntos internos antes y 0 después, 527.4 externos en ambos. Prueba estática.

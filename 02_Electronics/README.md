@@ -22,7 +22,7 @@ La arquitectura usa dos FRDM-A-S32K344 independientes y una Intel NUC. El brazo 
 
 | Recurso | Descripción |
 |---|---|
-| [Instrumentación del brazo](filiberto-instrumentacion.md) | Actuadores, sensores y señales. |
+| [Instrumentación del brazo](fili-instrumentacion.md) | Actuadores, sensores y señales. |
 | [BOM y proveeduría](bom-y-proveeduria.md) | Componentes y registros. |
 | [Arquitectura inicial](arquitectura-computo-diseno-inicial.md) | Propuesta histórica de cómputo. |
 | [Inventario de configuración](../11_PMI/08-cierre/inventario-configuracion.md) | Configuración al cierre. |

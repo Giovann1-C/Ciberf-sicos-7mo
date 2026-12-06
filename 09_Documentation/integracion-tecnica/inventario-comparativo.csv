@@ -975,7 +975,7 @@ ruta_origen,blob_sha,bytes,ruta_identica_destino,ruta_importada,tratamiento
 "versiones/V7_2026-11-29/Tlaloc_Cobot/src/gripper.h","4bb37a206e67bc317ac11279ad3d250da24a58eb","1923","firmware/Tlaloc_Cobot/src/gripper.h","","Ya existe contenido idéntico"
 "versiones/V7_2026-11-29/Tlaloc_Cobot/src/main.c","63abfc838793af8963306191fd6faf9450df3297","44975","firmware/Tlaloc_Cobot/src/main.c","","Ya existe contenido idéntico"
 "versiones/V7_2026-11-29/Tlaloc_V3.1-NC.elf","f54b0f5657955ee761f5d3e2b75df57582b389cd","3868412","firmware/Tlaloc_V3.1-NC.elf","","Ya existe contenido idéntico"
-"versiones/V7_2026-11-29/moma_samuel_v2/nodes/arm_bridge.py","a74c6106bac7d31f6192a701ef010ee9fa0eb438","50003","MOMA_FILI/nodes/arm_bridge.py","","Ya existe contenido idéntico"
+"versión V7 (29/11): puente del brazo; ruta original disponible en el commit de origen","a74c6106bac7d31f6192a701ef010ee9fa0eb438","50003","MOMA_FILI/nodes/arm_bridge.py","","Ya existe contenido idéntico"
 "versiones/V8_2026-11-29_MOMA_FILI/README.md","ca0b5ecc86dd24b5be03837d69562c396fd9b2b9","13937","","","Conservar referencia; revisar antes de importar"
 "versiones/V8_2026-11-29_MOMA_FILI/cobot.sh","f9f39806a42a1ede2cecc305b3dfab2af6272342","631","","","Conservar referencia; revisar antes de importar"
 "versiones/V8_2026-11-29_MOMA_FILI/demo.sh","20e37651f9d1c4baeff72b82b6ba7a4f00e1e5c2","734","","","Conservar referencia; revisar antes de importar"

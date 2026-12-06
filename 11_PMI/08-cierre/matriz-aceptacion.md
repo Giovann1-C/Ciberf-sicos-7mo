@@ -6,9 +6,9 @@ Estados: **Documentado** = fuente existente; **Reportado** = declaración del eq
 |---|---|---|---|
 | Diseño mecánico | CAD y órdenes trazables | [CAD](../../01_Mechanical/CAD/README.md), [OF](../04-fabricacion/ordenes-fabricacion/registro-of.csv) | Documentado |
 | Control ruedas | Respuesta a referencias, watchdog y telemetría | [Ensayos](../../08_Experimental_Data/ensayos-amr-indice.md), [respaldo](../../09_Documentation/actualizacion-respaldos-2026-12-05.md) | Ensayos históricos documentados; configuración nueva revisada |
-| Manipulación | Trayectoria de cuatro articulaciones y agarre | [Validación](../../08_Experimental_Data/filiberto-validacion-preliminar.md), [registros](../../08_Experimental_Data/moma-evidencias-validacion.md) | Reportado; evidencia preliminar |
+| Manipulación | Trayectoria de cuatro articulaciones y agarre | [Validación](../../08_Experimental_Data/fili-validacion-preliminar.md), [registros](../../08_Experimental_Data/moma-evidencias-validacion.md) | Reportado; evidencia preliminar |
 | Navegación | Mapa, localización y desplazamiento entre estaciones | [Mapas](../../04_ROS2/Mapas/README.md), [workspace](../../MOMA_FILI/) | Configuración documentada; operación reportada |
-| Visión | Localización y entrega de objetivo | [Percepción](../../07_Perception/README.md) | Código documentado; métricas no acreditadas |
+| Visión | Localización y entrega de objetivo | [Percepción](../../07_Perception/README.md) | Entrenamiento y métricas de validación documentados; exactitud global y test independiente no acreditados |
 | MQTT | Orden, estado y confirmación de entrega | [Contrato](../../06_Communications/contrato-interfaces-moma.md) | Implementación publicada; logs de ejecución no acreditados |
 | Ciclo integrado | Recoger, transportar, depositar y regresar | README_AI del respaldo; [videos](../../10_Evidence/Videos_Funcionamiento/README.md) | Reportado; sin serie de repeticiones |
 | Celda industrial | Inspección y clasificación enlazadas al ciclo | [Alcance](../../05_Industrial_Control/README.md) | Reportado; programas externos no acreditados |
