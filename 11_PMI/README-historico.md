@@ -65,7 +65,7 @@ Nombres en kebab-case, sin acentos ni espacios: `qa-dinamico-validado.pdf`,
 no `QA Dinámico (final) v3 FINAL.pdf`.
 
 > Si subiste algo que obviamente demuestra una tarea y el tablero no se movió,
-> el problema es el patrón, no tu archivo: avísale a Rodrigo y se agrega a
+> el problema es el patrón, no tu archivo: avísale a Coordinación y se agrega a
 > `11_PMI/herramientas/evidencias.json`.
 
 ---
@@ -174,3 +174,6 @@ de qué archivo movió qué tarea. **Eso es la trazabilidad que evalúa el profe
 
 Detalle completo de cómo trabajamos:
 [`11_PMI/07-equipo/como-trabaja-el-equipo.md`](07-equipo/como-trabaja-el-equipo.md)
+
+
+Nota de presentación: las responsabilidades históricas se muestran mediante funciones o identificadores genéricos, sin modificar las asignaciones originales conservadas en el historial del proyecto.

@@ -2,7 +2,7 @@
 
 **Proyecto:** Celda ciberfísica de manufactura: MoMa (AMR mecanum + brazo de 4 GDL), cobot sobre riel lineal y visión
 **Curso:** Sistemas ciber-físicos · MR3005C.601 · Módulo 3, Administración de Proyectos
-**Equipo:** Perla Cecilia Rentería Rodríguez · Samuel Sebastián Vázquez Gasca · Osmar Artemio González Alatorre · Rodrigo Herrera Baños · Diego Giovanni Castellanos García
+**Equipo:** Equipo MoMA (cinco integrantes; autoría consignada en el artículo IEEE)
 **Corte de información:** 2026-10-10 · Fase F3 (Fabricación y subensambles, 28 sep – 25 oct)
 
 ---
@@ -76,8 +76,8 @@ Esto **eliminó el riesgo de importación** que era la ruta crítica del plan or
 
 | OF | Parte | Responsable | Inicio → Fin | Estado |
 |---|---|---|---|---|
-| OF-2026-BRZ-001…005 | 5 piezas del brazo (Brazo_2, Brazo_3, Brazo4_1, Brazo1_1, Brazo1_2) en CNC Haas VF-3 | Osmar González | 2026-09-30 → 2026-10-07 | Fabricadas, inspección pendiente |
-| OF-2026-AGV-002 | Chasis: bastidor soldado de tubular de acero cal. 18 | Rodrigo Herrera | 2026-10-05 → 2026-10-08 | Fabricado, inspección pendiente |
+| OF-2026-BRZ-001…005 | 5 piezas del brazo (Brazo_2, Brazo_3, Brazo4_1, Brazo1_1, Brazo1_2) en CNC Haas VF-3 | Integrante A | 2026-09-30 → 2026-10-07 | Fabricadas, inspección pendiente |
+| OF-2026-AGV-002 | Chasis: bastidor soldado de tubular de acero cal. 18 | Coordinación | 2026-10-05 → 2026-10-08 | Fabricado, inspección pendiente |
 | OF-2026-AGV-001 | AMR Mecanum, prototipo 1 (ensamble general) | Equipo | 2026-08-25 → **2026-10-18** | Liberada, sin iniciar |
 | *(por abrir)* | Ruedas mecanum impresas (PETG + TPU 95A) | Equipo | — | En validación de tolerancias |
 
@@ -104,8 +104,8 @@ Sin proveedor todavía:
 
 | Origen del material | Transformación | Responsable | Destino |
 |---|---|---|---|
-| OC-2026-010: Al 6061-T6 (Metales MarChina) | OF-BRZ-001…005, Haas VF-3, programas O01001–O01005 | Osmar González | Ensamble del brazo → MoMa |
-| OC-2026-006: tubular de acero cal. 18 (Marsa) | OF-AGV-002, corte y soldadura | Rodrigo Herrera | OF-AGV-001 (AMR) |
+| OC-2026-010: Al 6061-T6 (Metales MarChina) | OF-BRZ-001…005, Haas VF-3, programas O01001–O01005 | Integrante A | Ensamble del brazo → MoMa |
+| OC-2026-006: tubular de acero cal. 18 (Marsa) | OF-AGV-002, corte y soldadura | Coordinación | OF-AGV-001 (AMR) |
 | OC-2026-004/007: insertos y soportes (Amazon) | — | — | OF-AGV-001 (AMR) |
 | Socio Formador: motores, RoboClaw, batería, LiDAR, cámaras, S32K312 | Recepción sin OC (préstamo) | — | OF-AGV-001 / celda |
 
@@ -125,8 +125,8 @@ Sin proveedor todavía:
 
 | Hoja viajera | Operador | Fechas | Cant. buena / scrap | Inspección | Firma de calidad | Dictamen |
 |---|---|---|---|---|---|---|
-| OF-BRZ-001…005 | ✅ Osmar | ✅ 09-30 → 10-07 | ❌ | ❌ op. 40 sin registro | ❌ | **Incompleta** |
-| OF-AGV-002 | ✅ Rodrigo | ✅ 10-05 → 10-08 | ❌ | ❌ op. 50 sin registro | ❌ | **Incompleta** |
+| OF-BRZ-001…005 | ✅ Integrante A | ✅ 09-30 → 10-07 | ❌ | ❌ op. 40 sin registro | ❌ | **Incompleta** |
+| OF-AGV-002 | ✅ Coordinación | ✅ 10-05 → 10-08 | ❌ | ❌ op. 50 sin registro | ❌ | **Incompleta** |
 | OF-AGV-001 | — | — | — | — | — | Sin iniciar |
 
 **Lectura:** las hojas sí registran **quién y cuándo**, pero no **cuánto salió bien ni quién lo liberó**. Las 6 se llenaron de forma posterior, no en la estación. Las 6 piezas fabricadas están **producidas pero no liberadas**.
@@ -148,7 +148,7 @@ Sin proveedor todavía:
 - Registrar el resultado del banco de tolerancias.
 - Cupón de TPU.
 - Conteo de piezas buenas y scrap.
-- Firma de liberación. Rodrigo es el responsable de calidad.
+- Firma de liberación. Coordinación es el responsable de calidad.
 
 ## 5. Alineación con los objetivos
 
@@ -169,3 +169,6 @@ El nuevo cuello de botella **ya no son las compras, sino la integración y el so
 2. Cerrar las inspecciones y firmas de las 6 OF fabricadas.
 3. Iniciar el ensamble del AMR, porque la OF-AGV-001 vence el 2026-10-18.
 4. Asignar responsables a navegación y visión.
+
+
+Nota de presentación: las responsabilidades históricas se muestran mediante funciones o identificadores genéricos, sin modificar las asignaciones originales conservadas en el historial del proyecto.

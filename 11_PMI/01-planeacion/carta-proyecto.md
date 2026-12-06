@@ -2,11 +2,7 @@
 
 ## Encargados del proyecto
 
-- Perla Cecilia Renteria Rodriguez
-- Samuel Sebastián Vázquez Gasca
-- Osmar Artemio González Alatorre
-- Rodrigo Herrera Baños
-- Diego Giovanni Castellanos García
+- Equipo MoMA (cinco integrantes; autoría consignada en el artículo IEEE).
 
 ## Nombre del proyecto
 
@@ -118,3 +114,6 @@ El equipo tendrá acceso a software y herramientas necesarias para desarrollo, s
 - Aumento de costos en el proyecto
 - Problemas al momento de integración
 - Riesgos o falla de seguridad
+
+
+Nota de presentación: las responsabilidades históricas se muestran mediante funciones o identificadores genéricos, sin modificar las asignaciones originales conservadas en el historial del proyecto.

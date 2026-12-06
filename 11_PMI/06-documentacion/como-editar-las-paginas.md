@@ -50,7 +50,7 @@ En `<script id="estado">`, la lista `equipo`. El primer valor (`—`) significa
 «sin asignar», déjalo:
 
 ```json
-"equipo": ["—", "Rodrigo", "Giovanni", "Osmar", "Int. 4"]
+"equipo": ["—", "Coordinación", "Integrante C", "Integrante A", "Int. 4"]
 ```
 
 Cambia `"Int. 4"` por el nombre real y listo.
@@ -121,3 +121,6 @@ copia de seguridad real.
 Compartir el link **fija** la versión de ese momento. Si republicas y el equipo
 sigue viendo lo viejo, entra al menú de compartir de la página y actualiza la
 versión compartida.
+
+
+Nota de presentación: las responsabilidades históricas se muestran mediante funciones o identificadores genéricos, sin modificar las asignaciones originales conservadas en el historial del proyecto.
