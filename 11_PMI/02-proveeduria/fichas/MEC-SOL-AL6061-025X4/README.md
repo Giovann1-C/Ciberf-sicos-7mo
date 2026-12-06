@@ -1,6 +1,6 @@
 # MEC-SOL-AL6061-025X4
 
-[Inicio de MoMA](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../08-cierre/conciliacion-registros.md)
+[Inicio de FiLi](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../08-cierre/conciliacion-registros.md)
 
 > **Contexto de la revisión del 5/12/2026:** Ficha de material de la línea base. No asumir que toda la solera adquirida corresponde a piezas instaladas en la configuración final.
 
