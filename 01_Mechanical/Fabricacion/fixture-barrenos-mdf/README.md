@@ -1,6 +1,6 @@
 # Fixture de barrenado del chasis inferior (MDF 10 mm)
 
-[Inicio de MoMA](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../README.md)
+[Inicio de FiLi](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../README.md)
 
 > **Contexto de la revisión del 5/12/2026:** Documentación del útil de fabricación de barrenos; conservar las geometrías y archivos de corte como antecedentes del proceso.
 

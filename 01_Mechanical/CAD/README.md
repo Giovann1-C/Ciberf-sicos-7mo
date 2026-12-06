@@ -1,8 +1,8 @@
-# CAD de MoMA y modelos de referencia
+# CAD de FiLi y modelos de referencia
 
-[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../10_Evidence/CAD_y_FEA/README.md)
+[Inicio de FiLi](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../10_Evidence/CAD_y_FEA/README.md)
 
-> **Contexto de la revisión del 5/12/2026:** Modelos CAD y archivos de referencia del ensamble de MoMA.
+> **Contexto de la revisión del 5/12/2026:** Modelos CAD y archivos de referencia del ensamble de FiLi.
 
 
 | Archivo | Tipo y origen |

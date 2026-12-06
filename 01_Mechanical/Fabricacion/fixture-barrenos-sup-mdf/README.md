@@ -1,6 +1,6 @@
 # Fixture de barrenado del chasis superior (MDF 10 mm)
 
-[Inicio de MoMA](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../README.md)
+[Inicio de FiLi](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../README.md)
 
 > **Contexto de la revisión del 5/12/2026:** Útil para la placa superior; las dimensiones y archivos de fabricación deben interpretarse según la revisión descrita en este documento.
 
