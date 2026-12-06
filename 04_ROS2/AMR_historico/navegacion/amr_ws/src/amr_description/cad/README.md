@@ -1,6 +1,6 @@
 # Modelo URDF con datos del CAD (2026-11-14)
 
-[Inicio de MoMA](../../../../../../../README.md) · [Área de documentación](../../../../README.md) · [Referencia relacionada](../../../../../../../MOMA_FILI/src/moma_chassis_description/README.md)
+[Inicio de FiLi](../../../../../../../README.md) · [Área de documentación](../../../../README.md) · [Referencia relacionada](../../../../../../../MOMA_FILI/src/moma_chassis_description/README.md)
 
 > **Contexto de la revisión del 5/12/2026:** Modelos y geometría de una etapa anterior de navegación; consultar la descripción actual integrada para el robot de diciembre.
 

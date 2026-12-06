@@ -1,6 +1,6 @@
 # Scripts de la NUC (fase 0)
 
-[Inicio de MoMA](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../../MOMA_FILI/README.md)
+[Inicio de FiLi](../../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../../MOMA_FILI/README.md)
 
 > **Contexto de la revisión del 5/12/2026:** Configuración previa de la NUC. El arranque de la entrega se documenta en el workspace integrado; no ejecutar scripts antiguos sobre una instalación funcional sin revisar sus efectos.
 

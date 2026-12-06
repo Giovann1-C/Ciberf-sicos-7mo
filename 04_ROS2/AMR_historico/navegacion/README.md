@@ -1,6 +1,6 @@
 # Navegación
 
-[Inicio de MoMA](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../MOMA_FILI/README.md)
+[Inicio de FiLi](../../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../../../MOMA_FILI/README.md)
 
 > **Contexto de la revisión del 5/12/2026:** Workspace histórico de desarrollo de navegación; la entrega integrada del robot está en MOMA_FILI. No combinar ambos workspaces.
 
