@@ -1,4 +1,4 @@
-# Contrato de interfaces de MoMA
+# Contrato de interfaces de FiLi
 
 Corte: 5 de diciembre de 2026. Valores de código y configuración, no mediciones de latencia.
 
@@ -15,10 +15,10 @@ Corte: 5 de diciembre de 2026. Valores de código y configuración, no medicione
 
 | Tópico por defecto | Dirección | Datos |
 |---|---|---|
-| amr1/comando | Optix → MoMA | EmpezarRutina, DetenerRutina o Comando INICIAR/DETENER |
-| amr1/rutina | MoMA → Optix | Rutina, Paso, Ciclos, Respuesta, PiezaEntregada |
-| amr1/pieza_entregada | MoMA → Optix | PiezaEntregada=true tras el evento de entrega |
-| amr1/estado | MoMA → Optix | Conectado; last will de desconexión |
+| amr1/comando | Optix → FiLi | EmpezarRutina, DetenerRutina o Comando INICIAR/DETENER |
+| amr1/rutina | FiLi → Optix | Rutina, Paso, Ciclos, Respuesta, PiezaEntregada |
+| amr1/pieza_entregada | FiLi → Optix | PiezaEntregada=true tras el evento de entrega |
+| amr1/estado | FiLi → Optix | Conectado; last will de desconexión |
 
 El puente ignora órdenes de inicio retenidas y evita lanzar dos rutinas simultáneas. Estado aproximadamente cada 0.5 s. QoS 1 no implica ejecución exactamente una vez. Credenciales fuera del repositorio; no ejecutar el puente anterior y el nuevo simultáneamente. La configuración real del broker y el código externo no están en los ZIP.
 

@@ -1,6 +1,6 @@
-# Consolidación de aportaciones del equipo — MoMA
+# Consolidación de aportaciones del equipo — FiLi
 
-[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../actualizacion-respaldos-2026-12-05.md)
+[Inicio de FiLi](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../actualizacion-respaldos-2026-12-05.md)
 
 > **Contexto de la revisión del 5/12/2026:** Índice de integración técnica; utilizar las versiones de entrega y el resumen de actualización como referencia para distinguir los archivos finales de sus antecedentes.
 

@@ -1,6 +1,6 @@
-# Datos técnicos del MoMA (plataforma AMR + brazo) para el artículo
+# Datos técnicos de FiLi (plataforma AMR + brazo) para el artículo
 
-[Inicio de MoMA](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../actualizacion-respaldos-2026-12-05.md)
+[Inicio de FiLi](../../README.md) · [Área de documentación](../README.md) · [Referencia relacionada](../actualizacion-respaldos-2026-12-05.md)
 
 > **Contexto de la revisión del 5/12/2026:** Síntesis técnica del artículo; contrastar parámetros y estados históricos con los respaldos incorporados el 5/12/2026. Los datos originales y la configuración ejecutada prevalecen sobre la síntesis.
 

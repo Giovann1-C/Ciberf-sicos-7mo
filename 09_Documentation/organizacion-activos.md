@@ -1,4 +1,4 @@
-# Organización de activos técnicos de MoMA — 3/12/2026
+# Organización de activos técnicos de FiLi — 3/12/2026
 
 Corte central anterior: `c33dd5f50a9c586c9a74202b61a1ef0d0cc9ee6e`. Fuente complementaria fijada: [commit 87675ce](https://github.com/OsmarGonzalez267/Sistemas-Ciber-Fisicos/commit/87675cee9bb48816a8187f00e9e6896e8ef9e8df). Se compararon los árboles completos (1044 y 721 rutas de archivo, respectivamente); no se inspeccionó cada binario ni se ejecutó software.
 
