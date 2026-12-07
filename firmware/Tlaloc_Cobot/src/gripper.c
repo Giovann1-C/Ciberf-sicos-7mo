@@ -1,3 +1,21 @@
+/*
+ * gripper.c - Gripper del cobot MoMa (ver gripper.h).
+ *
+ * Cierre: avanza en pasos de 2 us vigilando el sensor de fuerza (F = lectura - tara).
+ *
+ * Histeresis (dos umbrales, U arriba y U-H abajo) y confirmacion por lecturas seguidas:
+ *
+ *   F ^
+ *     |        AGARRADO (quieto)
+ *   U +---------------------------  F >= U  durante 3 lecturas -> AGARRADO (deja de cerrar)
+ *     |     banda de histeresis       (no cambia nada: el ruido no lo hace "bailar")
+ * U-H +---------------------------  F <  U-H durante 3 lecturas -> REAPRETANDO (cierra lento
+ *     |                                hasta volver a U; maximo REAPRIETE_MAX_US mas)
+ * U/3 +---------------------------  F <  U/3 durante 3 lecturas -> PIEZA_PERDIDA (se queda quieto)
+ *     +---------------------------> t
+ *
+ * Una lectura suelta (ruido del servo) nunca cambia el estado.
+ */
 #include <stdio.h>
 #include <string.h>
 
@@ -33,7 +51,7 @@
 #define PASO_US             10U         /* abrir y modo angulo: 1.25 us/ms */
 #define PASO_CIERRE_US      2U          /* cierre lento: 844 us en ~3.4 s */
 #define REAPRIETE_MAX_US    100U        /* re-apriete: maximo esto mas alla del primer contacto */
-#define APRIETE_EXTRA_US    44U         /* V8: al detectar la pieza cierra esto mas (~2 grados, 11.1 us/grado) */
+#define APRIETE_EXTRA_US    44U         /* V8: al detectar la pieza cierra esto mas (~4 grados, 11.1 us/grado; antes 22 = 2 grados) */
 
 /* ===================== Sensor ===================== */
 #define CONFIRMAR_LECTURAS  3U          /* lecturas seguidas para cambiar de estado (24 ms) */
