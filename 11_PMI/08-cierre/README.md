@@ -36,3 +36,7 @@ El proyecto evolucionó de una propuesta de alimentación CNC a un manipulador m
 Se declara organizado el expediente documental, no aprobadas las pruebas sin soporte. La aceptación del socio formador/docente, las firmas de calidad y la entrega del IEEE se registrarán mediante evidencia auténtica. Mantener los respaldos privados íntegros y citar el commit utilizado en el artículo. No se asignan fechas reales de cierre ni responsables nuevos sin confirmación.
 
 [Índice PMI](../README.md) · [Inicio](../../README.md)
+
+## Revisión final del 6/12/2026
+
+Consultar [estado de entrega y seguimiento de issues](estado-entrega-2026-12-06.md), que distingue fuentes publicadas, demostraciones reportadas y materiales pendientes. No sustituye el acta de aceptación formal.

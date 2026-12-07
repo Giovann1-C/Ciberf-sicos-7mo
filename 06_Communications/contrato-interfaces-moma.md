@@ -24,6 +24,10 @@ El puente ignora órdenes de inicio retenidas y evita lanzar dos rutinas simult�
 
 ## Control de versión
 
-El comentario histórico de 115200 en amr_config.h no corresponde al valor actual de LPUART6: la configuración generada indica 232558 y el puente indica 230400 nominal. No alterar el código basándose en el comentario. Fuentes: [revisión de respaldos](../09_Documentation/actualizacion-respaldos-2026-12-05.md), [UART/CAN](filiberto-uart-can.md), [workspace](../MOMA_FILI/).
+El comentario histórico de 115200 en amr_config.h no corresponde al valor actual de LPUART6: la configuración generada indica 232558 y el puente indica 230400 nominal. No alterar el código basándose en el comentario. Fuentes: [revisión de respaldos](../09_Documentation/actualizacion-respaldos-2026-12-05.md), [UART/CAN](fili-uart-can.md), [workspace](../MOMA_FILI/).
 
 Los dos puertos son independientes; la placa de AMR inferior usa el doble de la velocidad nominal de la superior. Confirmación del equipo: 5/12/2026. Código: [Tláloc brazo](../firmware/Tlaloc_Cobot/src/), [Tláloc AMR](../firmware/Motores_AMR_IMU/src/), [wheel_bridge](../MOMA_FILI/src/moma_wheels/moma_wheels/wheel_bridge.py).
+
+## Nota de integración final (6/12/2026)
+
+El equipo describe en el manuscrito una topología de dos brokers Mosquitto (local en FiLi y principal compartido con Optix). La aplicación publicada se suscribe a `amr1/comando` (singular), y publica `amr1/pieza_entregada`, `amr1/rutina` y `amr1/estado`. La referencia de red a `amr1/comandos` (plural) corresponde a la descripción del puente; el archivo real de configuración del broker no está disponible aquí para verificar el mapeo. No cambiar los tópicos del código por inferencia. Usar [optix.env.ejemplo](../MOMA_FILI/optix.env.ejemplo) como plantilla sin credenciales.

@@ -21,7 +21,7 @@ Rodrigo Herrera Baños
 
 **[▶ Ver video de funcionamiento de FiLi en YouTube](https://youtu.be/Q15CuhS-AMk)**
 
-[Demostración y evidencias](10_Evidence/README.md) · [Software](MOMA_FILI/README.md) · [Firmware](firmware/README.md) · [Documentación IEEE](09_Documentation/README.md) · [Gestión PMI](11_PMI/README.md)
+[Demostración y evidencias](10_Evidence/README.md) · [Software](MOMA_FILI/README.md) · [Firmware](firmware/README.md) · [Documentación IEEE](09_Documentation/README.md) · [Gestión PMI](11_PMI/README.md) · [README_AI](README_AI.md)
 
 </div>
 
@@ -216,10 +216,11 @@ Las carpetas 01–10 contienen el expediente técnico; 11_PMI contiene gestión 
 | [MOMA_FILI/tools](MOMA_FILI/tools/) | Rutina autónoma, percepción, MQTT, web y utilidades de operación. |
 | [Tlaloc_Cobot](firmware/Tlaloc_Cobot/README.md) | Firmware del brazo, 3 fuentes de aplicación. |
 | [Motores_AMR_IMU](firmware/Motores_AMR_IMU/README.md) | Firmware de la base, 19 fuentes y configuración S32DS. |
+| [Ethernet_Tlaloc](firmware/Ethernet_Tlaloc/README.md) | Desarrollo Ethernet separado; no sustituye los dos enlaces UART de la demostración. |
 
 ### Arranque de referencia
 
-Entorno: Ubuntu 24.04, ROS 2 Jazzy, dependencias de los package.xml, MoveIt 2, Nav2, pyserial, ONNX Runtime y Paho MQTT. Los firmwares requieren S32 Design Studio y dependencias RTD compatibles y autorizadas. El ELF anterior no se considera binario de la revisión actual.
+Entorno: Ubuntu 24.04, ROS 2 Jazzy, dependencias de los package.xml, MoveIt 2, Nav2, pyserial, ONNX Runtime y Paho MQTT. Los firmwares requieren S32 Design Studio y dependencias RTD compatibles y autorizadas. El ELF histórico NC no se considera binario de la revisión V8. Las fuentes finales V8 están publicadas; su ELF definitivo no se encuentra en el árbol público.
 
 ```bash
 git clone https://github.com/Giovann1-C/Ciberf-sicos-7mo.git
@@ -269,6 +270,6 @@ Se reconoce el apoyo del equipo docente y del socio formador. El [repositorio co
 <div align="center">
 
 **FiLi — Proyecto final de Sistemas Ciberfísicos**  
-Documentación técnica y académica · Corte de integración: 5 de diciembre de 2026
+Documentación técnica y académica · Corte de integración: 6 de diciembre de 2026 · [Estado de cierre](11_PMI/08-cierre/estado-entrega-2026-12-06.md)
 
 </div>
