@@ -111,9 +111,9 @@ El enlace de la placa inferior trabaja al doble de la velocidad nominal de la su
 | Motores AMR | 4 CHP 42GP-775, 24 V, 2 RoboClaw 2×45 A. |
 | Control | Intel NUC, 2 NXP FRDM-A-S32K344. |
 | Percepción | RPLIDAR A1, Logitech C270, IMU identificada como MPU-6500 por firmware (confirmar placa física). |
-| Energía | LiFePO4, 24 V / 20 Ah nominales. |
+| Energía | LiFePO4, 24 V / 6 Ah nominales. |
 
-El diseño contempla 35 kg de masa total y 2–5 kg de carga objetivo; no son masa ni carga útil verificadas. Los valores de FEA corresponden a iteraciones históricas y no sustituyen una prueba física.
+El diseño contempla 37 kg de masa total y 2–5 kg de carga objetivo; no son masa ni carga útil verificadas. Los valores de FEA corresponden a iteraciones históricas y no sustituyen una prueba física.
 
 **Documentación:** [CAD y modelos](01_Mechanical/CAD/README.md) · [Fabricación y simulación](01_Mechanical/Fabricacion/) · [Electrónica y BOM](02_Electronics/README.md) · [Datos técnicos](09_Documentation/datos-moma-articulo/README.md).
 

@@ -12,7 +12,7 @@ La arquitectura usa dos FRDM-A-S32K344 independientes y una Intel NUC. El brazo 
 
 | Elemento | Configuración |
 |---|---|
-| Alimentación | LiFePO4 24 V / 20 Ah nominal |
+| Alimentación | LiFePO4 24 V / 6 Ah nominal |
 | NUC | Ubuntu 24.04, ROS 2 Jazzy |
 | Brazo | CAN, PWM PTB13, ADC PTD1 |
 | Base | UART binario 230400; RoboClaw 115200 |

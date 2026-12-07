@@ -78,6 +78,7 @@ Actualizado el mismo día con lo que corre en el robot real (software de la NUC 
 
 ## 8. Baterías y alimentación
 - **LiFePO4 de 24 V y 20 Ah (480 Wh) con BMS integrado** (catálogo: RELiON, entregada por el socio formador). En banco medía 23.6–24.4 V.
+- **Corrección 2026-12-06:** la presentación final del equipo (3/12/2026) reporta **24 V y 6 Ah** y una **masa de diseño de 37 kg**; esos son los valores vigentes. Los cálculos de cargas con 35 kg se conservan como memoria histórica.
 - Distribución actual:
   - 24 V → paro de emergencia → 2 RoboClaw → 4 motores.
   - 24 V → convertidor DC-DC a 5 V para la lógica (MeanWell en el BOM, por cotizar); hay soporte de reguladores en el CAD.
