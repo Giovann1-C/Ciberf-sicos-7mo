@@ -21,6 +21,7 @@ Los materiales visuales se centralizan para facilitar evaluación y reproducció
 | Recurso | Descripción |
 |---|---|
 | [Vistas CAD y FEA](CAD_y_FEA) | Galería de diseño y estudios. |
+| [Presentación final](Presentacion_Final/README.md) | Diapositivas y video de la presentación del 3 de diciembre de 2026. |
 | [Videos](Videos_Funcionamiento/README.md) | Índice de 13 archivos. |
 | [Evidencias pendientes](fili-evidencias-pendientes.md) | Lista histórica de recursos por recopilar. |
 | [Datos experimentales](../08_Experimental_Data/README.md) | Registros cuantitativos. |
