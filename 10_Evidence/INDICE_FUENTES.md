@@ -44,3 +44,8 @@ Documentos posteriores al corte histórico del inventario. Los registros de prue
 
 - [Vistas CAD y FEA](CAD_y_FEA/)
 - [Videos de funcionamiento](Videos_Funcionamiento/README.md)
+
+## Demostración final
+
+- [Presentación final (PDF)](Presentacion_Final/FiLi_Presentacion_Final_2026-12-03.pdf)
+- [Video de funcionamiento de FiLi (YouTube)](https://youtu.be/Q15CuhS-AMk)

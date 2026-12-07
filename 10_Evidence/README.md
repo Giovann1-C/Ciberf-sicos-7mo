@@ -22,6 +22,7 @@ Los materiales visuales se centralizan para facilitar evaluación y reproducció
 |---|---|
 | [Vistas CAD y FEA](CAD_y_FEA) | Galería de diseño y estudios. |
 | [Presentación final](Presentacion_Final/README.md) | Diapositivas y video de la presentación del 3 de diciembre de 2026. |
+| [Video demostrativo](https://youtu.be/Q15CuhS-AMk) | Demostración integrada de FiLi, enlace aportado por el equipo. |
 | [Videos](Videos_Funcionamiento/README.md) | Índice de 13 archivos. |
 | [Evidencias pendientes](fili-evidencias-pendientes.md) | Lista histórica de recursos por recopilar. |
 | [Datos experimentales](../08_Experimental_Data/README.md) | Registros cuantitativos. |
@@ -33,4 +34,4 @@ Los materiales visuales se centralizan para facilitar evaluación y reproducció
 
 Los nombres de los videos no identifican por sí mismos el ensayo ni prueban éxito. Las imágenes CAD/FEA no sustituyen pruebas físicas.
 
-Corte de integración: 5/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).
+Corte de integración: 6/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).

@@ -1,6 +1,6 @@
 # MOMA_FILI · Workspace integrado de FiLi
 
-Base integrada del 30/11/2026, actualizada con el respaldo recibido el 5/12/2026. Une el trabajo del equipo del brazo (filiV5: puente V5, gripper, MoveIt,
+Base integrada del 30/11/2026, actualizada con el respaldo recibido el 5/12/2026 y las estaciones, poses y configuración final del 6/12/2026. Une el trabajo del equipo del brazo (filiV5: puente V5, gripper, MoveIt,
 `moma_horizontal`, demo) con el de la plataforma (chasis, puente de ruedas, Nav2, LiDAR, IMU, cámara),
 la navegación sobre el mapa del laboratorio (AMCL) y la detección de la pieza con la cámara (YOLO).
 Un solo comando arranca todo el robot. En la NUC vive en `~/MOMA_FILI`.
@@ -440,3 +440,7 @@ El puente [optix_rutina.py](tools/optix_rutina.py) recibe órdenes en amr1/coman
 ## Publicación del respaldo — 5/12/2026
 
 Se incorporaron el paquete Xbox, los lanzadores, la rutina MQTT, cambios de web, ruta, visión, estaciones y puente de ruedas. Los fuentes seleccionados coinciden con el respaldo; excepción: `run.sh` usa variables de entorno para que los números de serie USB no queden publicados. Antes de usarlo, exportar `MOMA_ARM_PORT` y `MOMA_WHEEL_PORT` con las rutas locales correctas. Las configuraciones privadas de red, README_AI y copias temporales permanecen en el respaldo privado; las instrucciones de red específicas del laboratorio requieren esos archivos. La regla udev de permisos amplios es opcional y debe revisarse con el administrador antes de instalarla. Se comprobó sintaxis Python/Bash; no se ejecutó ROS ni hardware. [Firmware](../firmware/README.md) · [Revisión](../09_Documentation/actualizacion-respaldos-2026-12-05.md).
+
+## Referencia de entrega
+
+[README_AI público](../README_AI.md) · [Estaciones finales](estaciones.yaml) · [Poses finales](demo_poses.yaml) · [Video demostrativo](https://youtu.be/Q15CuhS-AMk). Los valores YAML vigentes prevalecen sobre las referencias históricas del respaldo. El estado de entrega y las dependencias pendientes de reproducción están en el [expediente de cierre](../11_PMI/08-cierre/estado-entrega-2026-12-06.md).

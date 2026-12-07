@@ -15,12 +15,15 @@ Este directorio reúne la síntesis para el artículo IEEE Journal (máximo 15 p
 | 30/11 | Datos técnicos del CAD y del sistema integrado |
 | 03/12 | Integración, reorganización y alcance |
 | 05/12 | Fuentes reales de ambas NXP, NUC, Xbox, MQTT y configuración |
+| 06/12 | Estaciones y poses finales, fuentes V8, CAM, Ethernet, presentación final y revisión de cierre |
 
 ## Contenido y subsecciones
 
 | Recurso | Descripción |
 |---|---|
 | [Resumen IEEE](RESUMEN_IEEE.md) | Punto de entrada al manuscrito. |
+| [README_AI](../README_AI.md) | Guía técnica pública y declaración de uso de IA. |
+| [Estado de entrega](../11_PMI/08-cierre/estado-entrega-2026-12-06.md) | Avances verificados y materiales por completar. |
 | [Datos técnicos](datos-moma-articulo/README.md) | Hardware, geometría, control y ensayos. |
 | [Revisión de respaldos](actualizacion-respaldos-2026-12-05.md) | Firmware y software incorporados. |
 | [Complemento IEEE](moma-complemento-ieee.md) | Evolución e integración. |
@@ -36,4 +39,4 @@ Este directorio reúne la síntesis para el artículo IEEE Journal (máximo 15 p
 
 El artículo debe conservar referencias a commits, distinguir evidencia y configuración y evitar afirmaciones no respaldadas. No se publica el manuscrito ni material interno sin autorización.
 
-Corte de integración: 5/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).
+Corte de integración: 6/12/2026. [Expediente de cierre PMI](../11_PMI/08-cierre/README.md).
