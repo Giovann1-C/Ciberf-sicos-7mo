@@ -19,6 +19,8 @@ Rodrigo Herrera Baños
 
 **ROS 2 Jazzy · MoveIt 2 · Nav2 · NXP S32K344 · YOLO11n · MQTT**
 
+**[▶ Ver video de funcionamiento de FiLi en YouTube](https://youtu.be/Q15CuhS-AMk)**
+
 [Demostración y evidencias](10_Evidence/README.md) · [Software](MOMA_FILI/README.md) · [Firmware](firmware/README.md) · [Documentación IEEE](09_Documentation/README.md) · [Gestión PMI](11_PMI/README.md)
 
 </div>
@@ -37,7 +39,7 @@ La alimentación directa de CNC Haas motivó el reto inicial, pero quedó fuera 
 
 | Qué se quiere revisar | Dónde comenzar |
 |---|---|
-| Funcionamiento del robot y evidencias | [Videos y vistas CAD](10_Evidence/README.md) · [Matriz de aceptación](11_PMI/08-cierre/matriz-aceptacion.md) |
+| Funcionamiento del robot y evidencias | [Video demostrativo](https://youtu.be/Q15CuhS-AMk) · [Videos y vistas CAD](10_Evidence/README.md) · [Matriz de aceptación](11_PMI/08-cierre/matriz-aceptacion.md) |
 | Arquitectura, control y código | [Workspace NUC](MOMA_FILI/README.md) · [Firmware de ambas NXP](firmware/README.md) |
 | Diseño, fabricación y materiales | [Mecánica](01_Mechanical/README.md) · [CAD](01_Mechanical/CAD/README.md) |
 | Resultados para el artículo | [Ensayos](08_Experimental_Data/README.md) · [Documentación IEEE](09_Documentation/README.md) |
