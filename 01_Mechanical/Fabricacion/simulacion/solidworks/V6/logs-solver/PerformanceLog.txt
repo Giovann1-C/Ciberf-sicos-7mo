@@ -1,0 +1,2 @@
+Number of Contacts: 67
+Number of contact data: 17578
