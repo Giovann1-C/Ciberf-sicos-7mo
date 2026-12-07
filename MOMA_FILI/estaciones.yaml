@@ -7,14 +7,13 @@
 
 estaciones:
   inicio: {x: 0.000, y: 0.000, yaw: 2.4}
-  dejar: {x: 7.120, y: 4.285, yaw: 180.0}
-  recoger: {x: 1.468, y: -0.225, yaw: 0.0}
+  recoger: {x: 1.468, y: -0.225, yaw: -2.0}
+  dejar: {x: 7.120, y: 4.285, yaw: 179.6}
 
 # Que estacion usa cada parte de la rutina (./ruta.sh)
 rutina:
   recoger: recoger
   dejar: dejar
   final: inicio
-
-# Punto FIJO para dejar la pieza (marco del brazo, respecto al robot)
-punto_dejar: {x: 0.000, y: -0.685, z: 0.630}
+# Punto FIJO para dejar la pieza (marco del brazo, respecto al robot). ./ruta.sh fijar_dejar o a mano
+punto_dejar: {x: -0.0910, y: -0.6850, z: 0.6300}

@@ -9,6 +9,10 @@ Sirve para entrar a la NUC desde fuera del laboratorio sin dejar ROS expuesto en
 
 **Primera vez con el robot:** seguir [`GUIA-PRIMERA-PRUEBA.md`](GUIA-PRIMERA-PRUEBA.md).
 
+**Desde la red del Tec** (bloquea WireGuard y SSH hacia fuera): usar [`TAILSCALE.md`](TAILSCALE.md).
+
+**Red de la celda** (módem con UR, Kinova y riel) sin perder el acceso remoto: [`CELDA.md`](CELDA.md).
+
 ```
 Laptop (casa) ──WG──►  VPS con IP pública (10.8.0.1)  ◄──WG── NUC del FiLi (10.8.0.2)
    10.8.0.3                                          (la NUC se conecta sola, keepalive 25 s)
@@ -29,9 +33,12 @@ Laptop (casa) ──WG──►  VPS con IP pública (10.8.0.1)  ◄──WG─�
 | Archivo | Dónde se corre | Para qué |
 |---|---|---|
 | `generar_wg.sh` | cualquier PC, una vez | crea las llaves y `claves/{vps,nuc,laptop}-wg0.conf` |
-| `firewall_nuc.sh` | NUC, una vez (`sudo`) | ufw: entrada bloqueada salvo SSH, y 8765 y 8090 por `wg0` |
+| `firewall_nuc.sh` | NUC, una vez (`sudo`) | ufw: entrada bloqueada salvo SSH; 8765, 8090 y 5903 (VNC) solo por `wg0` y `tailscale0` |
+| `modo_demo.sh` | NUC, en una demo (`sudo`) | abre temporalmente la interfaz web en el WiFi (`on` / `off`) |
+| `celda.sh` + `celda.conf.ejemplo` | NUC | conecta la NUC a la red de la celda sin perder el túnel (ver `CELDA.md`) |
+| `explorar_celda.sh`, `probar_red.sh` | NUC | revisan la red de la celda y que no choque con las subredes del túnel |
 | `../web.sh` | NUC, cada sesión | **interfaz web para controlar el robot** en `10.8.0.2:8090` (ver `../README.md`) |
-| `remoto.sh` | NUC, cada sesión | foxglove_bridge solo en `10.8.0.2:8765` |
+| `remoto.sh` | NUC, cada sesión | foxglove_bridge solo en la IP del túnel (Tailscale o WireGuard), puerto 8765 |
 | `../red.sh` | lo cargan todos los `.sh` | aísla ROS dentro de la NUC |
 | `panel/instalar.sh` | laptop, al cambiar el panel | instala el panel de estado en el VPS |
 

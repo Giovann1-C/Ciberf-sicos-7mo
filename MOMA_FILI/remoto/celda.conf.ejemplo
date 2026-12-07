@@ -1,0 +1,43 @@
+# MoMa - red de la celda de manufactura (modem con el UR, el Kinova y el riel).
+# Copiar a celda.conf (ese archivo NO se sube a git: puede llevar la clave del WiFi) y llenar con los datos reales:
+#   cp remoto/celda.conf.ejemplo remoto/celda.conf
+# Luego:  sudo ./remoto/celda.sh aplicar --simular   (ver que va a hacer)  ->  sudo ./remoto/celda.sh aplicar
+
+# Como se conecta la NUC al modem de la celda:
+#   wifi   = el WiFi del modem (si ya esta guardado en la NUC se reusa con su clave). Sirve si el modem tiene
+#            internet: por ahi tambien sale Headscale (asi es en la celda actual, "juanito").
+#   cable  = la NUC sigue saliendo a internet por el WiFi (hotspot) y el cable es solo red local.
+CELDA_TIPO=cable
+
+# Puerto de la NUC para el cable: eno1 (el de la NUC) o enx00e04c362cb6 (el adaptador USB Realtek)
+CELDA_INTERFAZ=eno1
+
+# Solo si CELDA_TIPO=wifi. Si el WiFi ya esta guardado en la NUC, la clave puede quedar vacia.
+CELDA_WIFI_SSID=""
+CELDA_WIFI_CLAVE=""
+# Prioridad del WiFi de la celda frente a otros guardados (el hotspot GalaxyGio tiene 100): mayor = preferido
+CELDA_PRIORIDAD=110
+
+# Subred de la celda: los puertos de CELDA_PUERTOS_TCP solo se abren para equipos de esta red
+CELDA_SUBRED=192.168.1.0/24
+
+# IP de la NUC en la red de la celda: auto (la da el modem, DHCP) o fija, p. ej. 192.168.1.50/24.
+# El UR con External Control se conecta a UNA IP fija de la PC: si es asi, ponerla fija.
+CELDA_IP=auto
+
+# ¿El modem de la celda tiene internet? (no | si). Aunque tenga, la salida principal sigue siendo el WiFi;
+# si algun dia la NUC solo tiene el modem, poner "si" y CELDA_SALIDA=si.
+CELDA_INTERNET=no
+# Usar el modem como salida a internet (no recomendado si hay WiFi): no | si
+CELDA_SALIDA=no
+
+# Equipos de la celda (nombre=IP), para que probar_red.sh revise que se vean.
+CELDA_EQUIPOS="ur=192.168.1.10 kinova=192.168.1.11 riel=192.168.1.20"
+
+# Puertos TCP que los equipos de la celda abren HACIA la NUC (se permiten solo en la interfaz de la celda).
+#   50001:50004 = UR External Control (ur_robot_driver: reverse, script_sender, trajectory, script_command)
+# Agregar otros separados por espacio si hacen falta (p. ej. 1883 si la NUC es el broker MQTT de la celda).
+CELDA_PUERTOS_TCP="50001:50004"
+
+# Servidor de la red privada (Headscale), para probar el acceso remoto. Ver RED-PRIVADA.local.md
+SERVIDOR_URL="https://IP-CON-GUIONES.sslip.io"

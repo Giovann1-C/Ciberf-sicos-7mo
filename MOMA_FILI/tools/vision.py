@@ -35,13 +35,13 @@ from rclpy.time import Time
 from std_srvs.srv import Trigger
 from tf2_ros import Buffer, TransformListener
 
-PRE_AGARRE = 0.05          # m: aproximacion, este tanto ANTES del punto que ve la camara (2026-12-01; antes 0.15)
+PRE_AGARRE = 0.05          # m: aproximacion, los DEDOS quedan este tanto antes de la pieza (2026-12-01: 0.02 pegaba con la plataforma -> 0.05)
 PASO = 0.03                # m por tramo al acercarse: tramos cortos = casi linea recta
-FONDO = 0.005              # 2026-12-01: -0.10 = desde la aproximacion (12 cm) solo AVANZA 2 cm y cierra
+FONDO = 0.005              # 2026-12-02: los dedos entran 0.5 cm MAS ALLA del centro de la pieza (antes 0)
                            # m que la punta (Tool_0) entra MAS ALLA del centro de la pieza (+ = mas adentro,
                            # - = se queda antes). Ajustar si el gripper cierra muy en la orilla o empuja la pieza.
 LEVANTAR = 0.05            # m
-Z_FIJA = 0.565             # m: altura de la pieza SIEMPRE esta (la camara solo da x, y). None = usar la z de la camara
+Z_FIJA = 0.565             # m: altura del centro de los dedos al agarrar (2026-12-01: 0.550 + ajuste_z 0.015 = 0.565, ya sin ajuste_z). None = usar la z de la camara
 AJUSTE_X = 0.03            # m: se suma a la x de la camara (eje X del AMR, + = hacia el frente). 2026-12-01: quedaba 3 cm corto
 MAX_DESPLAZAMIENTO = 0.02  # m de chasis desde la busqueda
 MAX_GIRO = math.radians(2.0)
