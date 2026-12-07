@@ -103,7 +103,7 @@ class MomaMoveItBridge(Node):
         # guardado), /joint_states publica el limite para que MoveIt acepte el estado inicial.
         p('urdf_lower_deg', [-200.0, -107.41, -157.24, -126.565])
         p('urdf_upper_deg', [200.0, 105.65, 152.1, 125.0])
-        p('clamp_tol_deg', 1.0)
+        p('clamp_tol_deg', 1.0)   # 2026-12-01: 0.5 -> 1.0 (M3 quedaba en 152.75 > 152.1+0.5 al volver a guardado)
         p('waypoint_step_deg', 10.0)
         # True: se envia SOLO el punto final de la trayectoria en un unico SYNC4
         # (la NXP sincroniza los 4 motores = recta en espacio articular).

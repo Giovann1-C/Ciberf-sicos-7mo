@@ -1,3 +1,39 @@
+/*
+ * TLALOC V3.1 - Cobot MoMa: brazo de 4 GDL + gripper.
+ * NXP FRDM-A-S32K344 | motores GIM8108 por CAN0 | UART6 115200 (USB) con el puente ROS 2.
+ *
+ * El brazo se mueve SOLO con trayectorias TRJ: el puente manda todos los puntos, la NXP
+ * interpola (Hermite) y ajusta la velocidad (C1) de los 4 motores cada ~30-60 ms.
+ *
+ * Ordenes por UART (una por linea, terminan en \n):
+ *   PING                     -> PONG
+ *   VERSION                  -> VERSION TLALOC 3.1
+ *   STATUS                   -> STAT M1..M4 + linea SYNC (bloqueo, paro, causa)
+ *   STOP                     -> frena los 4 motores y BLOQUEA (paro enclavado)
+ *   RECOVER                  -> desbloquea si los 4 motores estan quietos y con datos frescos
+ *   TRJ_MODE=SIM | TRJ_MODE=REAL, TRJ_BEGIN=n, TRJ_PT=i,ms,q1,q2,q3,q4,
+ *   TRJ_ARM, TRJ_START, TRJ_HB, TRJ_ABORT        -> trayectoria (seccion TRAYECTORIA)
+ *   GRIP_...                 -> gripper (gripper.h)
+ *
+ * Seguridad (sin cambios desde V2.2):
+ *   - Paro fisico en PTA17 (NC a GND, activo en 1): si se QUITA la GND (boton presionado o
+ *     cable cortado/suelto) -> broadcast C1=0 inmediato y bloqueo. Pull-up interno.
+ *   - Boton RECOVER en PTB20 (NA a GND, activo en 0): hace lo mismo que la orden RECOVER
+ *     (mismas revisiones de seguridad). Hay que soltarlo y volver a apretar para repetir.
+ *   - Cualquier falla (CAN, encoder, seguimiento > 2.5 deg, sin heartbeat 1.2 s) frena y
+ *     BLOQUEA. Solo RECOVER (manual) desbloquea, y solo con los motores quietos.
+ *   - Al encender toma la posicion de cada motor como GUARDADO: encender con el brazo en
+ *     GUARDADO.
+ *
+ * V3.0 (sobre V2.3): integra el gripper y quita lo que el sistema ya no usa (SYNC, SYNC4,
+ * ALL, M#=, VEL, INFO, ACK, CLK_STATUS, TRJ_STATUS y los movimientos B2/C3/DA01).
+ * El control de trayectorias, los paros y RECOVER funcionan igual que en V2.3.
+ * V3.1: gripper con histeresis (GRIP_HIST) y atendido tambien durante las esperas de CAN.
+ * V3.1-NC (2026-11-29): paro invertido. Antes paraba al LLEGAR GND; ahora para al QUITARSE.
+ *   VERSION y el aviso de arranque siguen diciendo 3.1 (protocolo UART identico; los puentes
+ *   leen la version de "TLALOC V3.1:" -> NO poner sufijos como "-NC" antes de los dos puntos).
+ *   + boton fisico de RECOVER en PTB20.
+ */
 #include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>

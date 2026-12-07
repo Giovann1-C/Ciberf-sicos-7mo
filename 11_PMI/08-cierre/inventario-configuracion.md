@@ -10,7 +10,7 @@ Inventario funcional, no inventario de almacén ni BOM valorizado. No altera el 
 | Herramienta | MG996/MG996R, sensor MF01, PWM/ADC | Firmware Tláloc |
 | Base | 4 CHP 42GP-775, 2 RoboClaw 2×45 A | BOM y firmware AMR |
 | Ruedas | Cubiertas y rodillos PETG; ejes y flechas aluminio | Confirmación del equipo 30/11 |
-| Energía | LiFePO4 24 V/20 Ah nominal | Catálogo y documentación |
+| Energía | LiFePO4 24 V/6 Ah nominal | Catálogo y documentación |
 | Sensores | RPLIDAR A1, C270, firmware MPU-6500 (confirmar placa) | ROS y firmware |
 | Software | Nav2/MPPI, SLAM/AMCL, EKF, MoveIt 2, YOLO11n ONNX | MOMA_FILI y respaldo |
 | Interoperabilidad | MQTT/Optix en respaldo; PLC, UR3/Cognex, Kinova externos | README_AI; programas externos no aportados |
